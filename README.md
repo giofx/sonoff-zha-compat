@@ -2,7 +2,7 @@
 
 ![last check](dist/badge-last-check.svg) ![ZHA quirks](dist/badge-merged.svg) ![PR only](dist/badge-pr-only.svg) ![license](dist/badge-license.svg)
 
-**Last check:** 2026-12-26 23:50 UTC · zha-quirks `2.5.1` (ships with HA `2026.12.0`) · dev branch `e8729f67bce1` · 53 open PRs · 25 open issues  
+**Last check:** 2026-12-26 23:52 UTC · zha-quirks `2.5.1` (ships with HA `2026.12.0`) · dev branch `e8729f67bce1` · 53 open PRs · 25 open issues  
 The tracker runs daily via GitHub Actions; the timestamp is stored in [`data/last_check.json`](data/last_check.json) and in `data/devices.json` (`last_checked_at`), so you can always tell how fresh the data is. Changes over time are in [CHANGELOG.md](CHANGELOG.md).
 
 ## Summary
@@ -15,6 +15,9 @@ The tracker runs daily via GitHub Actions; the timestamp is stored in [`data/las
 - No quirk does **not** mean incompatible.
 
 ## 1. Supported in ZHA (native quirk)
+
+<details>
+<summary>Show table — 31 models</summary>
 
 | Model | Description | ZHA since | First HA release | Open PRs (features/fixes) |
 |---|---|---|---|---|
@@ -50,7 +53,12 @@ The tracker runs daily via GitHub Actions; the timestamp is stored in [`data/las
 | `ZBMINIL2` | Zigbee smart switch (no neutral) | 2.3.0 (2026-09-29) | 2026.10.0 | #5704, #5780 |
 | `ZBMINIR2` | Zigbee smart switch | 0.0.125 (2024-11-27) | 2024.12.0 | #5317, #5135, #4903 |
 
+</details>
+
 ## 2. PR-only (not in ZHA yet)
+
+<details>
+<summary>Show table — 25 models, 35 PRs</summary>
 
 | Model | Description | PR | Why still open | Age (d) | Last activity | Approvals |
 |---|---|---|---|---|---|---|
@@ -90,54 +98,59 @@ The tracker runs daily via GitHub Actions; the timestamp is stored in [`data/las
 |  |  | [#5740](https://github.com/zigpy/zha-device-handlers/pull/5740) | Awaiting maintainer review | 39 | 2026-12-21 (other) | 0 |
 | `ZBMicro` | Zigbee USB repeater plug | [#5703](https://github.com/zigpy/zha-device-handlers/pull/5703) | Awaiting maintainer review | 44 | 2026-11-12 (other) | 0 |
 
+</details>
+
 ## 3. Feature gaps in already-supported devices
 
 _Open PRs that add missing functionality or fix behaviour on models ZHA already supports._
 
-### `MINI-ZB2GS`
+<details>
+<summary>Show feature-gap PRs — 12 models</summary>
+
+**`MINI-ZB2GS`**
 
 - [#6054](https://github.com/zigpy/zha-device-handlers/pull/6054) — Add KeepAlive client cluster to SONOFF MINI-ZB2GS (Awaiting maintainer review)
 - [#5651](https://github.com/zigpy/zha-device-handlers/pull/5651) — Add single click, double click, long press and follow on/off triggers for SONOFF MINI-ZB2GS (Awaiting maintainer review)
 - [#4903](https://github.com/zigpy/zha-device-handlers/pull/4903) — Replace "Opening" sensor in Sonoff ZBMINIR2 and MINI-ZB2GS by automation trigger (Awaiting maintainer review)
 
-### `MINI-ZBD`
+**`MINI-ZBD`**
 
 - [#5135](https://github.com/zigpy/zha-device-handlers/pull/5135) — Add inching support for Sonoff ZBMINIR2 / MINI-ZBD (Approved — awaiting merge)
 
-### `MINI-ZBRBS`
+**`MINI-ZBRBS`**
 
 - [#5802](https://github.com/zigpy/zha-device-handlers/pull/5802) — Add single switch mode to SONOFF MINI-ZBRBS quirk (Awaiting maintainer review)
 
-### `S60ZBTPF`
+**`S60ZBTPF`**
 
 - [#4075](https://github.com/zigpy/zha-device-handlers/pull/4075) — Add overload protection settings for Sonoff S60ZBTPF and S60ZBTPG (Merge conflicts)
 - [#5289](https://github.com/zigpy/zha-device-handlers/pull/5289) — Add protection, network LED and energy entities for Sonoff S60ZBTPF (Merge conflicts)
 - [#5068](https://github.com/zigpy/zha-device-handlers/pull/5068) — Add overload protection settings for Sonoff S60ZBTPF (Merge conflicts)
 
-### `S60ZBTPG`
+**`S60ZBTPG`**
 
 - [#4075](https://github.com/zigpy/zha-device-handlers/pull/4075) — Add overload protection settings for Sonoff S60ZBTPF and S60ZBTPG (Merge conflicts)
 - [#5069](https://github.com/zigpy/zha-device-handlers/pull/5069) — Add dedicated SONOFF S60ZBTPG smart plug quirk with overload protection (Merge conflicts)
 
-### `SNZB-01M`
+**`SNZB-01M`**
 
 - [#5889](https://github.com/zigpy/zha-device-handlers/pull/5889) — Add the hold to the SONOFF SNZB-01M button event entities (Awaiting maintainer review)
 
-### `SNZB-02DR2`
+**`SNZB-02DR2`**
 
 - [#5271](https://github.com/zigpy/zha-device-handlers/pull/5271) — Split SONOFF SNZB-02DR2 into a dedicated quirk with external sensor entities (Awaiting maintainer review)
 
-### `SNZB-06P`
+**`SNZB-06P`**
 
 - [#5621](https://github.com/zigpy/zha-device-handlers/pull/5621) — Keep the Sonoff SNZB-06P illumination sensor and stop ZHA reading it (Draft)
 - [#5620](https://github.com/zigpy/zha-device-handlers/pull/5620) — Add report-only attributes to keep the Sonoff SNZB-06P illumination sensor (Awaiting maintainer review)
 
-### `TRV-ZBT`
+**`TRV-ZBT`**
 
 - [#5234](https://github.com/zigpy/zha-device-handlers/pull/5234) — Add quirk for SONOFF TRV-ZBT (Awaiting maintainer review)
 - [#5667](https://github.com/zigpy/zha-device-handlers/pull/5667) — Update Sonoff TRVZB/TRV-ZBT add additional attribute and documentation (Awaiting maintainer review)
 
-### `TRVZB`
+**`TRVZB`**
 
 - [#5900](https://github.com/zigpy/zha-device-handlers/pull/5900) — Program the weekly schedule of the Sonoff TRVZB (Draft)
 - [#5906](https://github.com/zigpy/zha-device-handlers/pull/5906) — Fix the day of the week of the Sonoff TRVZB (Approved — awaiting merge)
@@ -145,25 +158,30 @@ _Open PRs that add missing functionality or fix behaviour on models ZHA already 
 - [#5667](https://github.com/zigpy/zha-device-handlers/pull/5667) — Update Sonoff TRVZB/TRV-ZBT add additional attribute and documentation (Awaiting maintainer review)
 - [#4792](https://github.com/zigpy/zha-device-handlers/pull/4792) — Limit Sonoff TRVZB entities for installed firmware (Draft)
 
-### `ZBMINIL2`
+**`ZBMINIL2`**
 
 - [#5704](https://github.com/zigpy/zha-device-handlers/pull/5704) — Add external trigger mode to Sonoff ZBMINIL2 (Awaiting maintainer review)
 - [#5780](https://github.com/zigpy/zha-device-handlers/pull/5780) — Expose the external switch trigger mode for Sonoff ZBMINI L2 (Awaiting maintainer review)
 
-### `ZBMINIR2`
+**`ZBMINIR2`**
 
 - [#5317](https://github.com/zigpy/zha-device-handlers/pull/5317) — Add inching, power-on delay and action events for Sonoff ZBMINIR2 (Changes requested)
 - [#5135](https://github.com/zigpy/zha-device-handlers/pull/5135) — Add inching support for Sonoff ZBMINIR2 / MINI-ZBD (Approved — awaiting merge)
 - [#4903](https://github.com/zigpy/zha-device-handlers/pull/4903) — Replace "Opening" sensor in Sonoff ZBMINIR2 and MINI-ZB2GS by automation trigger (Awaiting maintainer review)
 
-### Family-wide PRs (not tied to one model)
+**Family-wide PRs (not tied to one model)**
 
 - `ZBM5 (family)` — [#5891](https://github.com/zigpy/zha-device-handlers/pull/5891) — Add fast click switch and double/long press triggers to SONOFF ZBM5 (Awaiting maintainer review)
 - `ZBM5 (family)` — [#5149](https://github.com/zigpy/zha-device-handlers/pull/5149) — Add network LED for Sonoff ZBM5 switches (Merge conflicts)
 - `SWV (family)` — [#5378](https://github.com/zigpy/zha-device-handlers/pull/5378) — Add timed watering support for Sonoff SWV (Awaiting maintainer review)
 - `SWV (family)` — [#5114](https://github.com/zigpy/zha-device-handlers/pull/5114) — Add SONOFF SWV smart water valve (SWV-ZFE/ZFU/ZNE/ZNU) (Awaiting maintainer review)
 
+</details>
+
 ## 4. Open issues and feature requests
+
+<details>
+<summary>Show issues — 25 open</summary>
 
 | Model | Issue | Title | Labels | Updated |
 |---|---|---|---|---|
@@ -193,9 +211,14 @@ _Open PRs that add missing functionality or fix behaviour on models ZHA already 
 | `ZBMINIL2` | [#4338](https://github.com/zigpy/zha-device-handlers/issues/4338) | [Device Support Request] Add quirk for Sonoff ZBMINIL2 | device support request | 2026-04-04 |
 | `SNZB-06P` | [#4348](https://github.com/zigpy/zha-device-handlers/issues/4348) | [Device Support Request] Sonoff SNZB-06P - Light level & Occupancy sensitivity | device support request | 2025-09-18 |
 
+</details>
+
 ## 5. Reference capabilities and gap hints
 
 _Two independent references for what a model can do: eWeLink's CUBE OS database (public JSON behind cube.ewelink.cc/compatibility-check/zigbee, `zigbee2cube/supported_devices.json`) and Zigbee2MQTT's `Exposes` from the zigbee2mqtt.io device docs. 'Gap hints' = a reference capability whose keyword also appears in an open PR/issue title for the model._
+
+<details>
+<summary>Show table — 81 models</summary>
 
 | Model | Status | CUBE capabilities | Z2M exposes | Gap hints (open PR/issue) |
 |---|---|---|---|---|
@@ -280,6 +303,9 @@ _Two independent references for what a model can do: eWeLink's CUBE OS database 
 | `ZBMINIL2` | merged | lqi, power, rssi, startup | Switch, Power-on behavior, External trigger mode | `External trigger mode` → #5704, #5780 |
 | `ZBMINIR2` | merged | inching, lqi, network-led, power, press, rssi, startup, switch-mode, transmit-power@boolean | Switch, Power-on behavior, Network indicator, Turbo mode, Delayed power on state, Delayed power on time, Detach relay mode, External trigger mode … (+2 more) | `inching` → #5135, #5317; `External trigger mode` → #4903; `Inching control set` → #5135, #5317; `Action` → #5317 |
 | `ZBMicro` | pr | inching, lqi, power, rssi, startup, transmit-power | Switch, Power-on behavior, Rf turbo mode, Inching control set | `Rf turbo mode` → #5703 |
+
+</details>
+
 _Full lists are in `data/devices.json` (`cube_capabilities`, `z2m_exposes`)._
 
 ## 6. No quirk and no PR

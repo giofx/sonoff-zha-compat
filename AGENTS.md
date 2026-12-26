@@ -180,7 +180,9 @@ python3 scripts/backfill_first_seen.py                         # only when new m
 - No secrets in the repo; `GITHUB_TOKEN` comes from the environment.
 - License is **Apache-2.0** (`LICENSE`); anything embedding quirk sources must keep the
   attribution in `NOTICE` and the manifest (`dist/bundle_manifest.json`).
-- Keep the README scannable: tables first, long lists at the bottom.
+- Keep the README scannable: long tables are wrapped in `<details><summary>` blocks by
+  the `details()` helper in build.py (GitHub renders them collapsible; blank lines inside
+  the block are required for markdown tables to render).
 - GitHub search API limits: requests with `GITHUB_TOKEN` are fine, but keep
   pagination at 100/page and sleep ~0.5 s between pages.
 

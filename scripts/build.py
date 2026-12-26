@@ -652,6 +652,10 @@ def main() -> int:
     def dcell(d: dict) -> str:
         return d["description"].replace("|", "/") if d["description"] else "—"
 
+    def details(title: str, rows: list[str]) -> list[str]:
+        """Wrap markdown rows in a collapsible <details> block (GitHub-flavoured markdown)."""
+        return ["<details>", f"<summary>{title}</summary>", "", *rows, "", "</details>", ""]
+
     L: list[str] = []
     L.append("# SONOFF × ZHA — quirk status tracker\n")
     L.append(
@@ -684,17 +688,22 @@ def main() -> int:
     L.append("- No quirk does **not** mean incompatible.\n")
 
     L.append("## 1. Supported in ZHA (native quirk)\n")
-    L.append("| Model | Description | ZHA since | First HA release | Open PRs (features/fixes) |")
-    L.append("|---|---|---|---|---|")
+    rows = [
+        "| Model | Description | ZHA since | First HA release | Open PRs (features/fixes) |",
+        "|---|---|---|---|---|",
+    ]
     for d in sorted(merged, key=lambda x: x["model"]):
         fs = d["first_seen"]
         since = f"{fs['version']} ({fs['date']})" if fs else "—"
         prs_txt = ", ".join(f"#{p['number']}" for p in d["prs"]) or "—"
-        L.append(f"| `{d['model']}` | {dcell(d)} | {since} | {d.get('ha_since') or '—'} | {prs_txt} |")
+        rows.append(f"| `{d['model']}` | {dcell(d)} | {since} | {d.get('ha_since') or '—'} | {prs_txt} |")
+    L.extend(details(f"Show table — {len(merged)} models", rows))
 
-    L.append("\n## 2. PR-only (not in ZHA yet)\n")
-    L.append("| Model | Description | PR | Why still open | Age (d) | Last activity | Approvals |")
-    L.append("|---|---|---|---|---|---|---|")
+    L.append("## 2. PR-only (not in ZHA yet)\n")
+    rows = [
+        "| Model | Description | PR | Why still open | Age (d) | Last activity | Approvals |",
+        "|---|---|---|---|---|---|---|",
+    ]
     for d in sorted(pr_only, key=lambda x: x["model"]):
         for i, p in enumerate(d["prs"]):
             model = f"`{d['model']}`" if i == 0 else ""
@@ -705,44 +714,48 @@ def main() -> int:
             who = "author" if p.get("last_activity_is_author") else "other"
             act_txt = f"{act} ({who})" if act != "—" else "—"
             appr = p.get("approvals", 0)
-            L.append(
+            rows.append(
                 f"| {model} | {desc} | [#{p['number']}]({p['url']}) | {why} | "
                 f"{age if age is not None else '—'} | {act_txt} | {appr} |"
             )
+    n_prs = sum(len(d["prs"]) for d in pr_only)
+    L.extend(details(f"Show table — {len(pr_only)} models, {n_prs} PRs", rows))
 
-    L.append("\n## 3. Feature gaps in already-supported devices\n")
+    L.append("## 3. Feature gaps in already-supported devices\n")
     L.append("_Open PRs that add missing functionality or fix behaviour on models ZHA already supports._\n")
+    fg_rows: list[str] = []
     if feature_gaps:
         for d in sorted(feature_gaps, key=lambda x: x["model"]):
-            L.append(f"### `{d['model']}`\n")
+            fg_rows.append(f"**`{d['model']}`**\n")
             for p in d["prs"]:
                 why = p.get("why_open", "")
-                L.append(f"- [#{p['number']}]({p['url']}) — {p['title']} ({why})")
-            L.append("")
+                fg_rows.append(f"- [#{p['number']}]({p['url']}) — {p['title']} ({why})")
+            fg_rows.append("")
     else:
-        L.append("_None at the moment._\n")
+        fg_rows.append("_None at the moment._")
     if family_prs:
-        L.append("### Family-wide PRs (not tied to one model)\n")
+        fg_rows.append("**Family-wide PRs (not tied to one model)**\n")
         for label, fl in family_prs.items():
             for p in fl:
-                L.append(f"- `{label}` — [#{p['number']}]({p['url']}) — {p['title']} ({p.get('why_open', '')})")
-        L.append("")
+                fg_rows.append(
+                    f"- `{label}` — [#{p['number']}]({p['url']}) — {p['title']} ({p.get('why_open', '')})"
+                )
+    L.extend(details(f"Show feature-gap PRs — {len(feature_gaps)} models", fg_rows))
 
     L.append("## 4. Open issues and feature requests\n")
     if issues:
-        L.append("| Model | Issue | Title | Labels | Updated |")
-        L.append("|---|---|---|---|---|")
+        rows = ["| Model | Issue | Title | Labels | Updated |", "|---|---|---|---|---|"]
         for it in sorted(issues, key=lambda x: x["updated_at"], reverse=True):
             ms = [m for m in by_issue if it in by_issue[m]]
             model = ", ".join(f"`{m}`" for m in sorted(ms)) or "—"
             labels = ", ".join(it.get("labels") or []) or "—"
-            L.append(
+            rows.append(
                 f"| {model} | [#{it['number']}]({it['url']}) | {it['title'].replace('|', '/')} | "
                 f"{labels.replace('|', '/')} | {it['updated_at']} |"
             )
+        L.extend(details(f"Show issues — {len(issues)} open", rows))
     else:
-        L.append("_None._")
-    L.append("")
+        L.append("_None._\n")
 
     L.append("## 5. Reference capabilities and gap hints\n")
     L.append(
@@ -753,15 +766,18 @@ def main() -> int:
     )
     ref_models = [d for d in devices if d.get("cube_capabilities") or d.get("z2m_exposes")]
     if ref_models:
-        L.append("| Model | Status | CUBE capabilities | Z2M exposes | Gap hints (open PR/issue) |")
-        L.append("|---|---|---|---|---|")
+        rows = [
+            "| Model | Status | CUBE capabilities | Z2M exposes | Gap hints (open PR/issue) |",
+            "|---|---|---|---|---|",
+        ]
         for d in sorted(ref_models, key=lambda x: x["model"]):
             caps = ", ".join(d["cube_capabilities"] or []) or "—"
             ex = d["z2m_exposes"] or []
             ex_txt = ", ".join(ex[:8]) + (f" … (+{len(ex) - 8} more)" if len(ex) > 8 else "")
             gaps = d.get("gap_hints") or {}
             gaps_txt = "; ".join(f"`{k}` → {', '.join(v)}" for k, v in gaps.items()) or "—"
-            L.append(f"| `{d['model']}` | {d['status']} | {caps} | {ex_txt or '—'} | {gaps_txt} |")
+            rows.append(f"| `{d['model']}` | {d['status']} | {caps} | {ex_txt or '—'} | {gaps_txt} |")
+        L.extend(details(f"Show table — {len(ref_models)} models", rows))
     else:
         L.append("_Reference databases unavailable at the last run._")
     L.append("_Full lists are in `data/devices.json` (`cube_capabilities`, `z2m_exposes`)._\n")
