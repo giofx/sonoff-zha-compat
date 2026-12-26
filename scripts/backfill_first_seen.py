@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Backfill: trova la prima versione di zha-quirks che contiene ogni modello SONOFF.
+"""Backfill: find the first zha-quirks release that ships a quirk for each SONOFF model.
 
-Scarica i wheel da PyPI e fa una ricerca binaria sulla linea temporale delle release
-(una volta aggiunto un modello, resta). Salva data/first_seen.json.
+Downloads wheels from PyPI and binary-searches the release timeline (once a model is
+added it stays). Writes data/first_seen.json. Run once, or when new models show up.
 """
 
 from __future__ import annotations
@@ -15,9 +15,13 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-MODELS_RE = re.compile(r'\(\s*["\'](?:SONOFF|Sonoff)["\']\s*,\s*["\']([^"\']+)["\']\s*\)')
+_MFR = r"(?:SONOFF|Sonoff|eWeLink|Ewelink|EWELINK)"
+MODELS_RE = re.compile(
+    r'(?:QuirkBuilder|applies_to|also_applies_to)\(\s*["\']' + _MFR + r'["\']\s*,\s*["\']([^"\']+)["\']'
+)
+TUPLE_RE = re.compile(r'\(\s*["\']' + _MFR + r'["\']\s*,\s*["\']([^"\']+)["\']\s*\)')
 KW_RE = re.compile(
-    r'manufacturer\s*=\s*["\'](?:SONOFF|Sonoff)["\'][^)]*?model\s*=\s*["\']([^"\']+)["\']', re.S
+    r'manufacturer\s*=\s*["\']' + _MFR + r'["\'][^)]*?model\s*=\s*["\']([^"\']+)["\']', re.S
 )
 
 cache: dict[str, set[str]] = {}
@@ -45,8 +49,8 @@ def models(version: str) -> set[str]:
             for n in zf.namelist():
                 if n.endswith(".py") and "zhaquirks/" in n.replace("\\", "/"):
                     t = zf.read(n).decode("utf-8", "ignore")
-                    found.update(MODELS_RE.findall(t))
-                    found.update(KW_RE.findall(t))
+                    for rx in (MODELS_RE, TUPLE_RE, KW_RE):
+                        found.update(rx.findall(t))
     cache[version] = found
     return found
 
