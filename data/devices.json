@@ -1,0 +1,1012 @@
+{
+  "generated_at": "2026-12-26T18:13:41+00:00",
+  "zha_quirks_version": "2.5.1",
+  "summary": {
+    "merged": 25,
+    "pr_only": 27,
+    "no_quirk": 43,
+    "open_prs": 53,
+    "z2m_models": 91
+  },
+  "devices": [
+    {
+      "model": "01MINIZB",
+      "status": "none",
+      "in_dev": false,
+      "prs": []
+    },
+    {
+      "model": "BASIC-ZB1GSP",
+      "status": "pr",
+      "in_dev": false,
+      "prs": [
+        {
+          "number": 5033,
+          "title": "Add SONOFF BASIC-ZB1GSP smart plug",
+          "updated_at": "2026-11-06",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/5033"
+        }
+      ]
+    },
+    {
+      "model": "BASICZBR3",
+      "status": "none",
+      "in_dev": false,
+      "prs": []
+    },
+    {
+      "model": "CAM-Router",
+      "status": "none",
+      "in_dev": false,
+      "prs": []
+    },
+    {
+      "model": "CK-TLSR8656-SS5-01(7000)",
+      "status": "none",
+      "in_dev": false,
+      "prs": []
+    },
+    {
+      "model": "CK-TLSR8656-SS5-01(7002)",
+      "status": "none",
+      "in_dev": false,
+      "prs": []
+    },
+    {
+      "model": "CK-TLSR8656-SS5-01(7003)",
+      "status": "none",
+      "in_dev": false,
+      "prs": []
+    },
+    {
+      "model": "CK-TLSR8656-SS5-01(7014)",
+      "status": "none",
+      "in_dev": false,
+      "prs": []
+    },
+    {
+      "model": "CK-TLSR8656-SS5-01(7037)",
+      "status": "none",
+      "in_dev": false,
+      "prs": []
+    },
+    {
+      "model": "CK-TLSR8656-Z123SE24DY-01(7037)",
+      "status": "none",
+      "in_dev": false,
+      "prs": []
+    },
+    {
+      "model": "Cuber ZLI Router",
+      "status": "none",
+      "in_dev": false,
+      "prs": []
+    },
+    {
+      "model": "DONGLE-E_R",
+      "status": "pr",
+      "in_dev": false,
+      "prs": [
+        {
+          "number": 5564,
+          "title": "Remove broken light entities for Sonoff Dongle-E router",
+          "updated_at": "2026-11-14",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/5564"
+        }
+      ]
+    },
+    {
+      "model": "DS01",
+      "status": "none",
+      "in_dev": false,
+      "prs": []
+    },
+    {
+      "model": "Dongle-LMG21_ZBRouter",
+      "status": "merged",
+      "in_dev": true,
+      "prs": []
+    },
+    {
+      "model": "Dongle-MP10_ZBRouter",
+      "status": "none",
+      "in_dev": false,
+      "prs": []
+    },
+    {
+      "model": "Dongle-M_ZBRouter",
+      "status": "none",
+      "in_dev": false,
+      "prs": []
+    },
+    {
+      "model": "Dongle-PMG24_ZBRouter",
+      "status": "pr",
+      "in_dev": false,
+      "prs": [
+        {
+          "number": 5565,
+          "title": "Remove broken light entity for Sonoff Dongle-PMG24 router",
+          "updated_at": "2026-11-17",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/5565"
+        }
+      ]
+    },
+    {
+      "model": "Dongle-PP10",
+      "status": "none",
+      "in_dev": false,
+      "prs": []
+    },
+    {
+      "model": "KF-01",
+      "status": "none",
+      "in_dev": false,
+      "prs": []
+    },
+    {
+      "model": "KF01",
+      "status": "none",
+      "in_dev": false,
+      "prs": []
+    },
+    {
+      "model": "MG1_5RZ",
+      "status": "none",
+      "in_dev": false,
+      "prs": []
+    },
+    {
+      "model": "MINI-ZB1GP",
+      "status": "pr",
+      "in_dev": false,
+      "prs": [
+        {
+          "number": 5186,
+          "title": "Add SONOFF MINI-ZB1GSP, MINI-ZB1GS and MINI-ZB1GP support",
+          "updated_at": "2026-12-23",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/5186"
+        },
+        {
+          "number": 5155,
+          "title": "Add SONOFF MINI-ZB1GP + MINI-ZB1GSP quirk",
+          "updated_at": "2026-12-18",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/5155"
+        }
+      ]
+    },
+    {
+      "model": "MINI-ZB1GS",
+      "status": "pr",
+      "in_dev": false,
+      "prs": [
+        {
+          "number": 5186,
+          "title": "Add SONOFF MINI-ZB1GSP, MINI-ZB1GS and MINI-ZB1GP support",
+          "updated_at": "2026-12-23",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/5186"
+        }
+      ]
+    },
+    {
+      "model": "MINI-ZB1GSP",
+      "status": "pr",
+      "in_dev": false,
+      "prs": [
+        {
+          "number": 5186,
+          "title": "Add SONOFF MINI-ZB1GSP, MINI-ZB1GS and MINI-ZB1GP support",
+          "updated_at": "2026-12-23",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/5186"
+        },
+        {
+          "number": 5155,
+          "title": "Add SONOFF MINI-ZB1GP + MINI-ZB1GSP quirk",
+          "updated_at": "2026-12-18",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/5155"
+        }
+      ]
+    },
+    {
+      "model": "MINI-ZB2GS",
+      "status": "merged",
+      "in_dev": true,
+      "prs": [
+        {
+          "number": 6054,
+          "title": "Add KeepAlive client cluster to SONOFF MINI-ZB2GS",
+          "updated_at": "2026-12-23",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/6054"
+        },
+        {
+          "number": 5651,
+          "title": "Add single click, double click, long press and follow on/off triggers for SONOFF MINI-ZB2GS",
+          "updated_at": "2026-12-03",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/5651"
+        },
+        {
+          "number": 4903,
+          "title": "Replace \"Opening\" sensor in Sonoff ZBMINIR2 and MINI-ZB2GS by automation trigger",
+          "updated_at": "2026-10-30",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/4903"
+        }
+      ]
+    },
+    {
+      "model": "MINI-ZB2GS-L",
+      "status": "merged",
+      "in_dev": true,
+      "prs": []
+    },
+    {
+      "model": "MINI-ZBD",
+      "status": "merged",
+      "in_dev": true,
+      "prs": [
+        {
+          "number": 5135,
+          "title": "Add inching support for Sonoff ZBMINIR2 / MINI-ZBD",
+          "updated_at": "2026-12-23",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/5135"
+        }
+      ]
+    },
+    {
+      "model": "MINI-ZBDIM",
+      "status": "pr",
+      "in_dev": false,
+      "prs": [
+        {
+          "number": 5759,
+          "title": "Add Sonoff MINI-ZBDIM dimmer",
+          "updated_at": "2026-12-19",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/5759"
+        },
+        {
+          "number": 4492,
+          "title": "Add Sonoff MINI-ZBDIM dimmer",
+          "updated_at": "2026-10-08",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/4492"
+        }
+      ]
+    },
+    {
+      "model": "MINI-ZBRBS",
+      "status": "merged",
+      "in_dev": true,
+      "prs": [
+        {
+          "number": 5802,
+          "title": "Add single switch mode to SONOFF MINI-ZBRBS quirk",
+          "updated_at": "2026-11-25",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/5802"
+        }
+      ]
+    },
+    {
+      "model": "MS01",
+      "status": "none",
+      "in_dev": false,
+      "prs": []
+    },
+    {
+      "model": "MSO1",
+      "status": "none",
+      "in_dev": false,
+      "prs": []
+    },
+    {
+      "model": "NSPanelP-Router",
+      "status": "none",
+      "in_dev": false,
+      "prs": []
+    },
+    {
+      "model": "S26R2ZB",
+      "status": "none",
+      "in_dev": false,
+      "prs": []
+    },
+    {
+      "model": "S31 Lite zb",
+      "status": "none",
+      "in_dev": false,
+      "prs": []
+    },
+    {
+      "model": "S40LITE",
+      "status": "none",
+      "in_dev": false,
+      "prs": []
+    },
+    {
+      "model": "S60ZBTPF",
+      "status": "merged",
+      "in_dev": true,
+      "prs": [
+        {
+          "number": 4075,
+          "title": "Add overload protection settings for Sonoff S60ZBTPF and S60ZBTPG",
+          "updated_at": "2026-09-30",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/4075"
+        },
+        {
+          "number": 5289,
+          "title": "Add protection, network LED and energy entities for Sonoff S60ZBTPF",
+          "updated_at": "2026-08-31",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/5289"
+        },
+        {
+          "number": 5068,
+          "title": "Add overload protection settings for Sonoff S60ZBTPF",
+          "updated_at": "2026-07-16",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/5068"
+        }
+      ]
+    },
+    {
+      "model": "S60ZBTPG",
+      "status": "merged",
+      "in_dev": true,
+      "prs": [
+        {
+          "number": 4075,
+          "title": "Add overload protection settings for Sonoff S60ZBTPF and S60ZBTPG",
+          "updated_at": "2026-09-30",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/4075"
+        },
+        {
+          "number": 5069,
+          "title": "Add dedicated SONOFF S60ZBTPG smart plug quirk with overload protection",
+          "updated_at": "2026-07-16",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/5069"
+        }
+      ]
+    },
+    {
+      "model": "S61SZBTPB",
+      "status": "pr",
+      "in_dev": false,
+      "prs": [
+        {
+          "number": 5298,
+          "title": "Add SONOFF S61SZBTPB quirk",
+          "updated_at": "2026-11-25",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/5298"
+        }
+      ]
+    },
+    {
+      "model": "SA-028-1",
+      "status": "none",
+      "in_dev": false,
+      "prs": []
+    },
+    {
+      "model": "SA-029-1",
+      "status": "none",
+      "in_dev": false,
+      "prs": []
+    },
+    {
+      "model": "SNZB-01",
+      "status": "none",
+      "in_dev": false,
+      "prs": []
+    },
+    {
+      "model": "SNZB-01M",
+      "status": "merged",
+      "in_dev": true,
+      "prs": [
+        {
+          "number": 5889,
+          "title": "Add the hold to the SONOFF SNZB-01M button event entities",
+          "updated_at": "2026-12-03",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/5889"
+        }
+      ]
+    },
+    {
+      "model": "SNZB-01P",
+      "status": "none",
+      "in_dev": false,
+      "prs": []
+    },
+    {
+      "model": "SNZB-02",
+      "status": "none",
+      "in_dev": false,
+      "prs": []
+    },
+    {
+      "model": "SNZB-02B",
+      "status": "pr",
+      "in_dev": false,
+      "prs": [
+        {
+          "number": 5340,
+          "title": "Add Sonoff SNZB-02B and SNZB-02UL temperature and humidity sensors",
+          "updated_at": "2026-12-12",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/5340"
+        },
+        {
+          "number": 5783,
+          "title": "Add Sonoff SNZB-02B support",
+          "updated_at": "2026-11-27",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/5783"
+        }
+      ]
+    },
+    {
+      "model": "SNZB-02D",
+      "status": "merged",
+      "in_dev": true,
+      "prs": []
+    },
+    {
+      "model": "SNZB-02DR2",
+      "status": "merged",
+      "in_dev": true,
+      "prs": [
+        {
+          "number": 5271,
+          "title": "Split SONOFF SNZB-02DR2 into a dedicated quirk with external sensor entities",
+          "updated_at": "2026-12-15",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/5271"
+        }
+      ]
+    },
+    {
+      "model": "SNZB-02LD",
+      "status": "merged",
+      "in_dev": true,
+      "prs": []
+    },
+    {
+      "model": "SNZB-02M",
+      "status": "pr",
+      "in_dev": false,
+      "prs": [
+        {
+          "number": 5955,
+          "title": "Add Sonoff SNZB-02M temperature, humidity and pressure sensor",
+          "updated_at": "2026-12-10",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/5955"
+        },
+        {
+          "number": 4263,
+          "title": "Add Sonoff SNZB-02P, SNZB-02M and SNZB-04PR2 quirks",
+          "updated_at": "2026-11-19",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/4263"
+        }
+      ]
+    },
+    {
+      "model": "SNZB-02P",
+      "status": "pr",
+      "in_dev": false,
+      "prs": [
+        {
+          "number": 4263,
+          "title": "Add Sonoff SNZB-02P, SNZB-02M and SNZB-04PR2 quirks",
+          "updated_at": "2026-11-19",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/4263"
+        }
+      ]
+    },
+    {
+      "model": "SNZB-02UL",
+      "status": "pr",
+      "in_dev": false,
+      "prs": [
+        {
+          "number": 5340,
+          "title": "Add Sonoff SNZB-02B and SNZB-02UL temperature and humidity sensors",
+          "updated_at": "2026-12-12",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/5340"
+        }
+      ]
+    },
+    {
+      "model": "SNZB-02WD",
+      "status": "merged",
+      "in_dev": true,
+      "prs": []
+    },
+    {
+      "model": "SNZB-03",
+      "status": "none",
+      "in_dev": false,
+      "prs": []
+    },
+    {
+      "model": "SNZB-03P",
+      "status": "none",
+      "in_dev": false,
+      "prs": []
+    },
+    {
+      "model": "SNZB-03PR2",
+      "status": "pr",
+      "in_dev": false,
+      "prs": [
+        {
+          "number": 4714,
+          "title": "Add quirk for SONOFF SNZB-03PR2 motion sensor",
+          "updated_at": "2026-12-17",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/4714"
+        }
+      ]
+    },
+    {
+      "model": "SNZB-04",
+      "status": "none",
+      "in_dev": false,
+      "prs": []
+    },
+    {
+      "model": "SNZB-04P",
+      "status": "none",
+      "in_dev": false,
+      "prs": []
+    },
+    {
+      "model": "SNZB-04PR2",
+      "status": "pr",
+      "in_dev": false,
+      "prs": [
+        {
+          "number": 5131,
+          "title": "Add SONOFF SNZB-04PR2 tamper quirk",
+          "updated_at": "2026-12-20",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/5131"
+        },
+        {
+          "number": 5690,
+          "title": "Add Sonoff SNZB-04PR2 tamper quirk",
+          "updated_at": "2026-12-12",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/5690"
+        },
+        {
+          "number": 4263,
+          "title": "Add Sonoff SNZB-02P, SNZB-02M and SNZB-04PR2 quirks",
+          "updated_at": "2026-11-19",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/4263"
+        }
+      ]
+    },
+    {
+      "model": "SNZB-05P",
+      "status": "none",
+      "in_dev": false,
+      "prs": []
+    },
+    {
+      "model": "SNZB-06P",
+      "status": "merged",
+      "in_dev": true,
+      "prs": [
+        {
+          "number": 5621,
+          "title": "Keep the Sonoff SNZB-06P illumination sensor and stop ZHA reading it",
+          "updated_at": "2026-11-24",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/5621"
+        },
+        {
+          "number": 5620,
+          "title": "Add report-only attributes to keep the Sonoff SNZB-06P illumination sensor",
+          "updated_at": "2026-11-14",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/5620"
+        }
+      ]
+    },
+    {
+      "model": "SNZB-06P24",
+      "status": "pr",
+      "in_dev": false,
+      "prs": [
+        {
+          "number": 4907,
+          "title": "Add Sonoff SNZB-06P24 presence sensor",
+          "updated_at": "2026-12-08",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/4907"
+        }
+      ]
+    },
+    {
+      "model": "SNZB-09P",
+      "status": "pr",
+      "in_dev": false,
+      "prs": [
+        {
+          "number": 5136,
+          "title": "Add Sonoff SNZB-09P SenseGuard Indoor Siren",
+          "updated_at": "2026-12-08",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/5136"
+        }
+      ]
+    },
+    {
+      "model": "SNZB-SSZ2N",
+      "status": "pr",
+      "in_dev": false,
+      "prs": [
+        {
+          "number": 5997,
+          "title": "Add SONOFF SNZB-SSZ2N quirk",
+          "updated_at": "2026-12-18",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/5997"
+        }
+      ]
+    },
+    {
+      "model": "SNZT-02B",
+      "status": "none",
+      "in_dev": false,
+      "prs": []
+    },
+    {
+      "model": "SNZT-03P",
+      "status": "pr",
+      "in_dev": false,
+      "prs": [
+        {
+          "number": 5418,
+          "title": "Add SONOFF SNZT-03P motion sensor quirk",
+          "updated_at": "2026-10-08",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/5418"
+        }
+      ]
+    },
+    {
+      "model": "SNZT-04P",
+      "status": "pr",
+      "in_dev": false,
+      "prs": [
+        {
+          "number": 5419,
+          "title": "Add SONOFF SNZT-04P contact sensor quirk",
+          "updated_at": "2026-10-08",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/5419"
+        }
+      ]
+    },
+    {
+      "model": "SS-Z2N",
+      "status": "none",
+      "in_dev": false,
+      "prs": []
+    },
+    {
+      "model": "SWV",
+      "status": "merged",
+      "in_dev": true,
+      "prs": []
+    },
+    {
+      "model": "SWV (famiglia)",
+      "status": "pr",
+      "in_dev": false,
+      "prs": [
+        {
+          "number": 5378,
+          "title": "Add timed watering support for Sonoff SWV",
+          "updated_at": "2026-11-13",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/5378"
+        },
+        {
+          "number": 5114,
+          "title": "Add SONOFF SWV smart water valve (SWV-ZFE/ZFU/ZNE/ZNU)",
+          "updated_at": "2026-10-01",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/5114"
+        }
+      ]
+    },
+    {
+      "model": "SWV-ZF2",
+      "status": "pr",
+      "in_dev": false,
+      "prs": [
+        {
+          "number": 5110,
+          "title": "Add Sonoff dual-channel water valve (SWV-ZF2E and variants)",
+          "updated_at": "2026-07-30",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/5110"
+        }
+      ]
+    },
+    {
+      "model": "SWV-ZFE",
+      "status": "pr",
+      "in_dev": false,
+      "prs": [
+        {
+          "number": 4927,
+          "title": "Add Sonoff SWV-ZFE smart water valve",
+          "updated_at": "2026-12-02",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/4927"
+        },
+        {
+          "number": 5114,
+          "title": "Add SONOFF SWV smart water valve (SWV-ZFE/ZFU/ZNE/ZNU)",
+          "updated_at": "2026-10-01",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/5114"
+        },
+        {
+          "number": 5258,
+          "title": "Add SONOFF SWV-ZFE/SWV-ZFU (Hydro ONE) flow-meter valve quirk",
+          "updated_at": "2026-08-17",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/5258"
+        }
+      ]
+    },
+    {
+      "model": "SWV-ZFU",
+      "status": "pr",
+      "in_dev": false,
+      "prs": [
+        {
+          "number": 5258,
+          "title": "Add SONOFF SWV-ZFE/SWV-ZFU (Hydro ONE) flow-meter valve quirk",
+          "updated_at": "2026-08-17",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/5258"
+        }
+      ]
+    },
+    {
+      "model": "SWV-ZNE",
+      "status": "none",
+      "in_dev": false,
+      "prs": []
+    },
+    {
+      "model": "SWV-ZNU",
+      "status": "none",
+      "in_dev": false,
+      "prs": []
+    },
+    {
+      "model": "TH01",
+      "status": "none",
+      "in_dev": false,
+      "prs": []
+    },
+    {
+      "model": "TH03-z",
+      "status": "merged",
+      "in_dev": true,
+      "prs": []
+    },
+    {
+      "model": "TP-WGZBA",
+      "status": "pr",
+      "in_dev": false,
+      "prs": [
+        {
+          "number": 5201,
+          "title": "Add SONOFF TP-WGZBA thermostat support",
+          "updated_at": "2026-12-20",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/5201"
+        }
+      ]
+    },
+    {
+      "model": "TRV-ZBL",
+      "status": "pr",
+      "in_dev": false,
+      "prs": [
+        {
+          "number": 6015,
+          "title": "Add Sonoff TRV-ZBL quirk support",
+          "updated_at": "2026-12-21",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/6015"
+        },
+        {
+          "number": 5740,
+          "title": "Add SONOFF TRV-ZBL thermostatic radiator valve support",
+          "updated_at": "2026-12-21",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/5740"
+        }
+      ]
+    },
+    {
+      "model": "TRV-ZBT",
+      "status": "merged",
+      "in_dev": true,
+      "prs": [
+        {
+          "number": 5234,
+          "title": "Add quirk for SONOFF TRV-ZBT",
+          "updated_at": "2026-12-24",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/5234"
+        },
+        {
+          "number": 5667,
+          "title": "Update Sonoff TRVZB/TRV-ZBT add additional attribute and documentation",
+          "updated_at": "2026-11-28",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/5667"
+        }
+      ]
+    },
+    {
+      "model": "TRVZB",
+      "status": "merged",
+      "in_dev": true,
+      "prs": [
+        {
+          "number": 5900,
+          "title": "Program the weekly schedule of the Sonoff TRVZB",
+          "updated_at": "2026-12-05",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/5900"
+        },
+        {
+          "number": 5906,
+          "title": "Fix the day of the week of the Sonoff TRVZB",
+          "updated_at": "2026-12-05",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/5906"
+        },
+        {
+          "number": 5868,
+          "title": "Use 0x6013 for Sonoff TRVZB adaptive mode on firmware 1.4.9",
+          "updated_at": "2026-11-30",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/5868"
+        },
+        {
+          "number": 5667,
+          "title": "Update Sonoff TRVZB/TRV-ZBT add additional attribute and documentation",
+          "updated_at": "2026-11-28",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/5667"
+        },
+        {
+          "number": 4792,
+          "title": "Limit Sonoff TRVZB entities for installed firmware",
+          "updated_at": "2026-08-01",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/4792"
+        }
+      ]
+    },
+    {
+      "model": "WB-01",
+      "status": "none",
+      "in_dev": false,
+      "prs": []
+    },
+    {
+      "model": "WB01",
+      "status": "none",
+      "in_dev": false,
+      "prs": []
+    },
+    {
+      "model": "Z111PL0H-1JX",
+      "status": "none",
+      "in_dev": false,
+      "prs": []
+    },
+    {
+      "model": "ZBCurtain",
+      "status": "none",
+      "in_dev": false,
+      "prs": []
+    },
+    {
+      "model": "ZBM5 (famiglia)",
+      "status": "pr",
+      "in_dev": false,
+      "prs": [
+        {
+          "number": 5891,
+          "title": "Add fast click switch and double/long press triggers to SONOFF ZBM5",
+          "updated_at": "2026-12-15",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/5891"
+        },
+        {
+          "number": 5149,
+          "title": "Add network LED for Sonoff ZBM5 switches",
+          "updated_at": "2026-11-06",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/5149"
+        }
+      ]
+    },
+    {
+      "model": "ZBM5-1C-120",
+      "status": "merged",
+      "in_dev": true,
+      "prs": []
+    },
+    {
+      "model": "ZBM5-1C-80/86",
+      "status": "merged",
+      "in_dev": true,
+      "prs": []
+    },
+    {
+      "model": "ZBM5-2C-120",
+      "status": "merged",
+      "in_dev": true,
+      "prs": []
+    },
+    {
+      "model": "ZBM5-2C-80/86",
+      "status": "merged",
+      "in_dev": true,
+      "prs": []
+    },
+    {
+      "model": "ZBM5-3C-120",
+      "status": "merged",
+      "in_dev": true,
+      "prs": []
+    },
+    {
+      "model": "ZBM5-3C-80/86",
+      "status": "merged",
+      "in_dev": true,
+      "prs": []
+    },
+    {
+      "model": "ZBMINI-L",
+      "status": "none",
+      "in_dev": false,
+      "prs": []
+    },
+    {
+      "model": "ZBMINIL2",
+      "status": "merged",
+      "in_dev": true,
+      "prs": [
+        {
+          "number": 5704,
+          "title": "Add external trigger mode to Sonoff ZBMINIL2",
+          "updated_at": "2026-12-02",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/5704"
+        },
+        {
+          "number": 5780,
+          "title": "Expose the external switch trigger mode for Sonoff ZBMINI L2",
+          "updated_at": "2026-11-22",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/5780"
+        }
+      ]
+    },
+    {
+      "model": "ZBMINIR2",
+      "status": "merged",
+      "in_dev": true,
+      "prs": [
+        {
+          "number": 5317,
+          "title": "Add inching, power-on delay and action events for Sonoff ZBMINIR2",
+          "updated_at": "2026-12-26",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/5317"
+        },
+        {
+          "number": 5135,
+          "title": "Add inching support for Sonoff ZBMINIR2 / MINI-ZBD",
+          "updated_at": "2026-12-23",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/5135"
+        },
+        {
+          "number": 4903,
+          "title": "Replace \"Opening\" sensor in Sonoff ZBMINIR2 and MINI-ZB2GS by automation trigger",
+          "updated_at": "2026-10-30",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/4903"
+        }
+      ]
+    },
+    {
+      "model": "ZBMicro",
+      "status": "pr",
+      "in_dev": false,
+      "prs": [
+        {
+          "number": 5703,
+          "title": "Add Sonoff ZBMicro turbo mode quirk",
+          "updated_at": "2026-11-12",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/5703"
+        }
+      ]
+    }
+  ]
+}
