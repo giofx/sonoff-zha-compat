@@ -1,11 +1,11 @@
 {
   "generated_at": "2026-12-26",
-  "last_checked_at": "2026-12-26T19:14:47Z",
+  "last_checked_at": "2026-12-26T23:34:39Z",
   "zha_quirks_version": "2.5.1",
   "zha_quirks_dev_commit": "e8729f67bce1",
   "summary": {
     "merged": 31,
-    "pr_only": 27,
+    "pr_only": 25,
     "no_quirk": 37,
     "needs_quirk": 4,
     "standard_zcl": 27,
@@ -14,8 +14,10 @@
     "open_issues": 25,
     "feature_gap_models": 12,
     "cube_models": 43,
-    "cube_gap_models": 3
+    "expose_models": 69,
+    "gap_models": 21
   },
+  "ha_current": "2026.12.0",
   "devices": [
     {
       "model": "01MINIZB",
@@ -25,12 +27,14 @@
       "category": "device",
       "needs_quirk": false,
       "first_seen": null,
+      "ha_since": null,
       "cube_capabilities": [
         "lqi",
         "power",
         "rssi"
       ],
-      "cube_gaps": null,
+      "z2m_exposes": null,
+      "gap_hints": null,
       "prs": [],
       "issues": []
     },
@@ -42,8 +46,40 @@
       "category": "device",
       "needs_quirk": true,
       "first_seen": null,
+      "ha_since": null,
       "cube_capabilities": null,
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Switch",
+        "Power-on behavior",
+        "Inching control set",
+        "Network indicator",
+        "Power",
+        "Current",
+        "Voltage",
+        "Energy today",
+        "Export energy today",
+        "Energy this month",
+        "Export energy this month",
+        "Energy yesterday",
+        "Total energy",
+        "Total export energy",
+        "Outlet control protect",
+        "Ac current max overload enable",
+        "Ac current max overload",
+        "Ac voltage max overload enable",
+        "Ac voltage max overload",
+        "Ac power max overload enable",
+        "Ac power max overload",
+        "Consumption records",
+        "Consumption records dst",
+        "Read consumption records",
+        "Read electricity records",
+        "Read all electricity records",
+        "Electricity records",
+        "All electricity records",
+        "Clear history"
+      ],
+      "gap_hints": null,
       "prs": [
         {
           "number": 5033,
@@ -51,10 +87,24 @@
           "updated_at": "2026-11-06",
           "created_at": "2026-05-25",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/5033",
+          "labels": [
+            "new quirk",
+            "bot: needs changes",
+            "bot: 2.0 migration needed",
+            "bot: needs maintainer"
+          ],
           "why_open": "Awaiting maintainer review",
           "days_open": 215,
           "mergeable_state": "blocked",
-          "draft": false
+          "draft": false,
+          "author": "1775939187",
+          "comments": 1,
+          "approvals": 0,
+          "changes_requested": 0,
+          "last_activity_at": "2026-05-25",
+          "last_activity_by": "codecov[bot]",
+          "last_activity_is_author": false,
+          "days_since_activity": 215
         }
       ],
       "issues": []
@@ -67,12 +117,16 @@
       "category": "device",
       "needs_quirk": false,
       "first_seen": null,
+      "ha_since": null,
       "cube_capabilities": [
         "lqi",
         "power",
         "rssi"
       ],
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Switch"
+      ],
+      "gap_hints": null,
       "prs": [],
       "issues": [
         {
@@ -80,7 +134,12 @@
           "title": "[BUG] HA Green/Sonoff BASICZBR3: Incorrect action behavior",
           "updated_at": "2026-11-09",
           "created_at": "2025-07-04",
-          "url": "https://github.com/zigpy/zha-device-handlers/issues/4163"
+          "url": "https://github.com/zigpy/zha-device-handlers/issues/4163",
+          "labels": [
+            "support",
+            "possible bug",
+            "bot: likely invalid"
+          ]
         }
       ]
     },
@@ -92,8 +151,10 @@
       "category": "bridge",
       "needs_quirk": null,
       "first_seen": null,
+      "ha_since": null,
       "cube_capabilities": null,
-      "cube_gaps": null,
+      "z2m_exposes": null,
+      "gap_hints": null,
       "prs": [],
       "issues": []
     },
@@ -108,8 +169,14 @@
         "version": "1.0.0",
         "date": "2026-02-25"
       },
+      "ha_since": "2026.3.0",
       "cube_capabilities": null,
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Battery",
+        "Voltage",
+        "Action"
+      ],
+      "gap_hints": null,
       "prs": [],
       "issues": []
     },
@@ -121,8 +188,15 @@
       "category": "device",
       "needs_quirk": false,
       "first_seen": null,
+      "ha_since": null,
       "cube_capabilities": null,
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Battery",
+        "Voltage",
+        "Occupancy",
+        "Battery low"
+      ],
+      "gap_hints": null,
       "prs": [],
       "issues": []
     },
@@ -134,8 +208,15 @@
       "category": "device",
       "needs_quirk": false,
       "first_seen": null,
+      "ha_since": null,
       "cube_capabilities": null,
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Battery",
+        "Voltage",
+        "Contact",
+        "Battery low"
+      ],
+      "gap_hints": null,
       "prs": [],
       "issues": []
     },
@@ -147,8 +228,15 @@
       "category": "device",
       "needs_quirk": false,
       "first_seen": null,
+      "ha_since": null,
       "cube_capabilities": null,
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Battery",
+        "Temperature",
+        "Humidity",
+        "Voltage"
+      ],
+      "gap_hints": null,
       "prs": [],
       "issues": []
     },
@@ -160,8 +248,15 @@
       "category": "device",
       "needs_quirk": false,
       "first_seen": null,
+      "ha_since": null,
       "cube_capabilities": null,
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Battery",
+        "Voltage",
+        "Carbon monoxide",
+        "Co"
+      ],
+      "gap_hints": null,
       "prs": [],
       "issues": []
     },
@@ -173,8 +268,15 @@
       "category": "device",
       "needs_quirk": false,
       "first_seen": null,
+      "ha_since": null,
       "cube_capabilities": null,
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Battery",
+        "Voltage",
+        "Carbon monoxide",
+        "Co"
+      ],
+      "gap_hints": null,
       "prs": [],
       "issues": []
     },
@@ -186,8 +288,10 @@
       "category": "bridge",
       "needs_quirk": null,
       "first_seen": null,
+      "ha_since": null,
       "cube_capabilities": null,
-      "cube_gaps": null,
+      "z2m_exposes": null,
+      "gap_hints": null,
       "prs": [],
       "issues": []
     },
@@ -199,11 +303,13 @@
       "category": "bridge",
       "needs_quirk": null,
       "first_seen": null,
+      "ha_since": null,
       "cube_capabilities": [
         "lqi",
         "rssi"
       ],
-      "cube_gaps": null,
+      "z2m_exposes": null,
+      "gap_hints": null,
       "prs": [
         {
           "number": 5564,
@@ -211,10 +317,26 @@
           "updated_at": "2026-11-14",
           "created_at": "2026-10-27",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/5564",
+          "labels": [
+            "new quirk",
+            "bot: ready",
+            "bot: 2.0 migration done",
+            "bot: small PR",
+            "bot: needs maintainer",
+            "bot-watch: fix"
+          ],
           "why_open": "Awaiting maintainer review",
           "days_open": 60,
           "mergeable_state": "blocked",
-          "draft": false
+          "draft": false,
+          "author": "zigpy-review-bot",
+          "comments": 1,
+          "approvals": 0,
+          "changes_requested": 0,
+          "last_activity_at": "2026-10-27",
+          "last_activity_by": "codecov[bot]",
+          "last_activity_is_author": false,
+          "days_since_activity": 60
         }
       ],
       "issues": []
@@ -230,6 +352,7 @@
         "version": "0.0.110",
         "date": "2024-01-30"
       },
+      "ha_since": "2024.2.0",
       "cube_capabilities": [
         "battery",
         "contact",
@@ -238,7 +361,13 @@
         "rssi",
         "temperature"
       ],
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Battery",
+        "Voltage",
+        "Contact",
+        "Battery low"
+      ],
+      "gap_hints": null,
       "prs": [],
       "issues": []
     },
@@ -253,8 +382,10 @@
         "version": "2.4.0",
         "date": "2026-10-28"
       },
+      "ha_since": "2026.11.0",
       "cube_capabilities": null,
-      "cube_gaps": null,
+      "z2m_exposes": null,
+      "gap_hints": null,
       "prs": [],
       "issues": []
     },
@@ -266,8 +397,10 @@
       "category": "bridge",
       "needs_quirk": null,
       "first_seen": null,
+      "ha_since": null,
       "cube_capabilities": null,
-      "cube_gaps": null,
+      "z2m_exposes": null,
+      "gap_hints": null,
       "prs": [],
       "issues": []
     },
@@ -279,8 +412,10 @@
       "category": "bridge",
       "needs_quirk": null,
       "first_seen": null,
+      "ha_since": null,
       "cube_capabilities": null,
-      "cube_gaps": null,
+      "z2m_exposes": null,
+      "gap_hints": null,
       "prs": [],
       "issues": []
     },
@@ -292,8 +427,10 @@
       "category": "bridge",
       "needs_quirk": null,
       "first_seen": null,
+      "ha_since": null,
       "cube_capabilities": null,
-      "cube_gaps": null,
+      "z2m_exposes": null,
+      "gap_hints": null,
       "prs": [
         {
           "number": 5565,
@@ -301,10 +438,25 @@
           "updated_at": "2026-11-17",
           "created_at": "2026-10-27",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/5565",
+          "labels": [
+            "new quirk",
+            "bot: 2.0 migration done",
+            "bot: small PR",
+            "bot: unclear",
+            "bot-watch: fix"
+          ],
           "why_open": "Awaiting maintainer review",
           "days_open": 60,
           "mergeable_state": "blocked",
-          "draft": false
+          "draft": false,
+          "author": "zigpy-review-bot",
+          "comments": 1,
+          "approvals": 0,
+          "changes_requested": 0,
+          "last_activity_at": "2026-10-27",
+          "last_activity_by": "codecov[bot]",
+          "last_activity_is_author": false,
+          "days_since_activity": 60
         }
       ],
       "issues": []
@@ -317,8 +469,10 @@
       "category": "bridge",
       "needs_quirk": null,
       "first_seen": null,
+      "ha_since": null,
       "cube_capabilities": null,
-      "cube_gaps": null,
+      "z2m_exposes": null,
+      "gap_hints": null,
       "prs": [],
       "issues": []
     },
@@ -330,13 +484,15 @@
       "category": "device",
       "needs_quirk": false,
       "first_seen": null,
+      "ha_since": null,
       "cube_capabilities": [
         "battery",
         "lqi",
         "press",
         "rssi"
       ],
-      "cube_gaps": null,
+      "z2m_exposes": null,
+      "gap_hints": null,
       "prs": [],
       "issues": []
     },
@@ -348,13 +504,15 @@
       "category": "device",
       "needs_quirk": false,
       "first_seen": null,
+      "ha_since": null,
       "cube_capabilities": [
         "battery",
         "lqi",
         "press",
         "rssi"
       ],
-      "cube_gaps": null,
+      "z2m_exposes": null,
+      "gap_hints": null,
       "prs": [],
       "issues": []
     },
@@ -366,8 +524,15 @@
       "category": "device",
       "needs_quirk": false,
       "first_seen": null,
+      "ha_since": null,
       "cube_capabilities": null,
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Occupancy",
+        "Occupied to unoccupied delay",
+        "Unoccupied to occupied delay",
+        "Occupancy sensitivity"
+      ],
+      "gap_hints": null,
       "prs": [],
       "issues": []
     },
@@ -379,8 +544,25 @@
       "category": "device",
       "needs_quirk": true,
       "first_seen": null,
+      "ha_since": null,
       "cube_capabilities": null,
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Network indicator",
+        "Turbo mode",
+        "Power",
+        "Current",
+        "Voltage",
+        "Energy today",
+        "Export energy today",
+        "Energy this month",
+        "Export energy this month",
+        "Total energy",
+        "Total export energy",
+        "Metering communication error",
+        "Electrical Status",
+        "Electrical Monitoring"
+      ],
+      "gap_hints": null,
       "prs": [
         {
           "number": 5186,
@@ -388,10 +570,25 @@
           "updated_at": "2026-12-23",
           "created_at": "2026-07-20",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/5186",
+          "labels": [
+            "new quirk",
+            "bot: needs changes",
+            "bot: 2.0 migration needed",
+            "bot: huge PR",
+            "bot: needs maintainer"
+          ],
           "why_open": "Awaiting maintainer review",
           "days_open": 159,
           "mergeable_state": "blocked",
-          "draft": false
+          "draft": false,
+          "author": "1775939187",
+          "comments": 2,
+          "approvals": 0,
+          "changes_requested": 0,
+          "last_activity_at": "2026-11-16",
+          "last_activity_by": "GitMensch",
+          "last_activity_is_author": false,
+          "days_since_activity": 40
         },
         {
           "number": 5155,
@@ -399,10 +596,25 @@
           "updated_at": "2026-12-18",
           "created_at": "2026-07-06",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/5155",
+          "labels": [
+            "new quirk",
+            "bot: nearly ready",
+            "bot: 2.0 migration done",
+            "bot: huge PR",
+            "bot: needs maintainer"
+          ],
           "why_open": "Awaiting maintainer review",
           "days_open": 173,
           "mergeable_state": "blocked",
-          "draft": false
+          "draft": false,
+          "author": "040medien",
+          "comments": 76,
+          "approvals": 0,
+          "changes_requested": 0,
+          "last_activity_at": "2026-12-16",
+          "last_activity_by": "bober2000",
+          "last_activity_is_author": false,
+          "days_since_activity": 10
         }
       ],
       "issues": []
@@ -415,8 +627,22 @@
       "category": "device",
       "needs_quirk": true,
       "first_seen": null,
+      "ha_since": null,
       "cube_capabilities": null,
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Switch",
+        "Power-on behavior",
+        "Network indicator",
+        "Turbo mode",
+        "Inching control set",
+        "Delayed power on state",
+        "Delayed power on time",
+        "External trigger mode",
+        "Detach relay mode",
+        "Device overheated",
+        "Action"
+      ],
+      "gap_hints": null,
       "prs": [
         {
           "number": 5186,
@@ -424,10 +650,25 @@
           "updated_at": "2026-12-23",
           "created_at": "2026-07-20",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/5186",
+          "labels": [
+            "new quirk",
+            "bot: needs changes",
+            "bot: 2.0 migration needed",
+            "bot: huge PR",
+            "bot: needs maintainer"
+          ],
           "why_open": "Awaiting maintainer review",
           "days_open": 159,
           "mergeable_state": "blocked",
-          "draft": false
+          "draft": false,
+          "author": "1775939187",
+          "comments": 2,
+          "approvals": 0,
+          "changes_requested": 0,
+          "last_activity_at": "2026-11-16",
+          "last_activity_by": "GitMensch",
+          "last_activity_is_author": false,
+          "days_since_activity": 40
         }
       ],
       "issues": []
@@ -440,8 +681,37 @@
       "category": "device",
       "needs_quirk": true,
       "first_seen": null,
+      "ha_since": null,
       "cube_capabilities": null,
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Switch",
+        "Power-on behavior",
+        "Network indicator",
+        "Turbo mode",
+        "Inching control set",
+        "Delayed power on state",
+        "Delayed power on time",
+        "External trigger mode",
+        "Detach relay mode",
+        "Power",
+        "Current",
+        "Voltage",
+        "Frequency",
+        "Today runtime",
+        "Lifetime",
+        "Energy today",
+        "Export energy today",
+        "Energy this month",
+        "Export energy this month",
+        "Total energy",
+        "Total export energy",
+        "Device overheated",
+        "Metering communication error",
+        "Electrical Status",
+        "Power protector",
+        "Action"
+      ],
+      "gap_hints": null,
       "prs": [
         {
           "number": 5186,
@@ -449,10 +719,25 @@
           "updated_at": "2026-12-23",
           "created_at": "2026-07-20",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/5186",
+          "labels": [
+            "new quirk",
+            "bot: needs changes",
+            "bot: 2.0 migration needed",
+            "bot: huge PR",
+            "bot: needs maintainer"
+          ],
           "why_open": "Awaiting maintainer review",
           "days_open": 159,
           "mergeable_state": "blocked",
-          "draft": false
+          "draft": false,
+          "author": "1775939187",
+          "comments": 2,
+          "approvals": 0,
+          "changes_requested": 0,
+          "last_activity_at": "2026-11-16",
+          "last_activity_by": "GitMensch",
+          "last_activity_is_author": false,
+          "days_since_activity": 40
         },
         {
           "number": 5155,
@@ -460,10 +745,25 @@
           "updated_at": "2026-12-18",
           "created_at": "2026-07-06",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/5155",
+          "labels": [
+            "new quirk",
+            "bot: nearly ready",
+            "bot: 2.0 migration done",
+            "bot: huge PR",
+            "bot: needs maintainer"
+          ],
           "why_open": "Awaiting maintainer review",
           "days_open": 173,
           "mergeable_state": "blocked",
-          "draft": false
+          "draft": false,
+          "author": "040medien",
+          "comments": 76,
+          "approvals": 0,
+          "changes_requested": 0,
+          "last_activity_at": "2026-12-16",
+          "last_activity_by": "bober2000",
+          "last_activity_is_author": false,
+          "days_since_activity": 10
         }
       ],
       "issues": [
@@ -472,14 +772,23 @@
           "title": "[BUG] SONOFF MINI-ZB1GSP repeatedly becomes unavailable after firmware 0x00001207 update",
           "updated_at": "2026-11-24",
           "created_at": "2026-11-22",
-          "url": "https://github.com/zigpy/zha-device-handlers/issues/5782"
+          "url": "https://github.com/zigpy/zha-device-handlers/issues/5782",
+          "labels": [
+            "needs more information",
+            "waiting for reply",
+            "possible bug",
+            "bot: unclear"
+          ]
         },
         {
           "number": 5208,
           "title": "SONOFF MINI-ZB1GSP",
           "updated_at": "2026-09-13",
           "created_at": "2026-07-27",
-          "url": "https://github.com/zigpy/zha-device-handlers/issues/5208"
+          "url": "https://github.com/zigpy/zha-device-handlers/issues/5208",
+          "labels": [
+            "device support request"
+          ]
         }
       ]
     },
@@ -494,8 +803,38 @@
         "version": "1.1.0",
         "date": "2026-03-25"
       },
+      "ha_since": "2026.4.0",
       "cube_capabilities": null,
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Action",
+        "Switch (l1 endpoint)",
+        "Switch (l2 endpoint)",
+        "Power-on behavior (enum, l1 endpoint)",
+        "Power-on behavior (enum, l2 endpoint)",
+        "External trigger mode (enum, l1 endpoint)",
+        "External trigger mode (enum, l2 endpoint)",
+        "Detach relay mode",
+        "Inching control set (composite, l1 endpoint)",
+        "Inching control set (composite, l2 endpoint)",
+        "Network indicator",
+        "Turbo mode",
+        "Delayed power on state channel 1 (binary, l1 endpoint)",
+        "Delayed power on state channel 2 (binary, l2 endpoint)",
+        "Delayed power on time (numeric, l1 endpoint)",
+        "Delayed power on time (numeric, l2 endpoint)",
+        "Programmable stepper seq1",
+        "Programmable stepper seq2",
+        "Programmable stepper seq3",
+        "Programmable stepper seq4"
+      ],
+      "gap_hints": {
+        "External trigger mode (enum, l1 endpoint)": [
+          "#4903"
+        ],
+        "External trigger mode (enum, l2 endpoint)": [
+          "#4903"
+        ]
+      },
       "prs": [
         {
           "number": 6054,
@@ -503,10 +842,24 @@
           "updated_at": "2026-12-23",
           "created_at": "2026-12-22",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/6054",
+          "labels": [
+            "bugfix",
+            "bot: ready",
+            "bot: 2.0 migration done",
+            "bot: small PR"
+          ],
           "why_open": "Awaiting maintainer review",
           "days_open": 4,
           "mergeable_state": "blocked",
-          "draft": false
+          "draft": false,
+          "author": "jGleitz",
+          "comments": 2,
+          "approvals": 0,
+          "changes_requested": 0,
+          "last_activity_at": "2026-12-22",
+          "last_activity_by": "codecov[bot]",
+          "last_activity_is_author": false,
+          "days_since_activity": 4
         },
         {
           "number": 5651,
@@ -514,10 +867,24 @@
           "updated_at": "2026-12-03",
           "created_at": "2026-11-03",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/5651",
+          "labels": [
+            "enhancement",
+            "bot: needs changes",
+            "bot: 2.0 migration done",
+            "bot: needs maintainer"
+          ],
           "why_open": "Awaiting maintainer review",
           "days_open": 53,
           "mergeable_state": "blocked",
-          "draft": false
+          "draft": false,
+          "author": "z-qj",
+          "comments": 1,
+          "approvals": 0,
+          "changes_requested": 0,
+          "last_activity_at": "2026-11-03",
+          "last_activity_by": "codecov[bot]",
+          "last_activity_is_author": false,
+          "days_since_activity": 53
         },
         {
           "number": 4903,
@@ -525,10 +892,27 @@
           "updated_at": "2026-10-30",
           "created_at": "2026-04-05",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/4903",
+          "labels": [
+            "enhancement",
+            "breaking change",
+            "needs reviewer answer",
+            "bot: needs changes",
+            "bot: 2.0 migration done",
+            "bot: small PR",
+            "bot: needs maintainer"
+          ],
           "why_open": "Awaiting maintainer review",
           "days_open": 265,
           "mergeable_state": "blocked",
-          "draft": false
+          "draft": false,
+          "author": "uschindler",
+          "comments": 4,
+          "approvals": 0,
+          "changes_requested": 0,
+          "last_activity_at": "2026-07-06",
+          "last_activity_by": "uschindler",
+          "last_activity_is_author": true,
+          "days_since_activity": 173
         }
       ],
       "issues": []
@@ -544,8 +928,23 @@
         "version": "1.2.0",
         "date": "2026-04-29"
       },
+      "ha_since": "2026.5.0",
       "cube_capabilities": null,
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Action",
+        "Switch (l1 endpoint)",
+        "Switch (l2 endpoint)",
+        "Power-on behavior (enum, l1 endpoint)",
+        "Power-on behavior (enum, l2 endpoint)",
+        "External trigger mode (enum, l1 endpoint)",
+        "External trigger mode (enum, l2 endpoint)",
+        "Detach relay mode",
+        "Delayed power on state channel 1 (binary, l1 endpoint)",
+        "Delayed power on state channel 2 (binary, l2 endpoint)",
+        "Delayed power on time (numeric, l1 endpoint)",
+        "Delayed power on time (numeric, l2 endpoint)"
+      ],
+      "gap_hints": null,
       "prs": [],
       "issues": []
     },
@@ -560,8 +959,25 @@
         "version": "1.2.0",
         "date": "2026-04-29"
       },
+      "ha_since": "2026.5.0",
       "cube_capabilities": null,
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Switch",
+        "Power-on behavior",
+        "Network indicator",
+        "Turbo mode",
+        "Delayed power on state",
+        "Delayed power on time",
+        "Detach relay mode",
+        "External trigger mode",
+        "Inching control set",
+        "Action"
+      ],
+      "gap_hints": {
+        "Inching control set": [
+          "#5135"
+        ]
+      },
       "prs": [
         {
           "number": 5135,
@@ -569,10 +985,24 @@
           "updated_at": "2026-12-23",
           "created_at": "2026-06-30",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/5135",
-          "why_open": "Changes requested",
+          "labels": [
+            "enhancement",
+            "bot: ready",
+            "bot: 2.0 migration done",
+            "bot: needs maintainer"
+          ],
+          "why_open": "Approved — awaiting merge",
           "days_open": 179,
           "mergeable_state": "blocked",
-          "draft": false
+          "draft": false,
+          "author": "clemencov",
+          "comments": 4,
+          "approvals": 1,
+          "changes_requested": 0,
+          "last_activity_at": "2026-12-23",
+          "last_activity_by": "lysanntranvouez",
+          "last_activity_is_author": false,
+          "days_since_activity": 3
         }
       ],
       "issues": []
@@ -585,8 +1015,33 @@
       "category": "device",
       "needs_quirk": true,
       "first_seen": null,
+      "ha_since": null,
       "cube_capabilities": null,
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Light",
+        "Power-on behavior",
+        "Current",
+        "Voltage",
+        "Power",
+        "Delayed power on state",
+        "Delayed power on time",
+        "Inching control set",
+        "External trigger mode",
+        "Set calibration action",
+        "Calibration status",
+        "Calibration progress",
+        "Min brightness threshold",
+        "Max brightness threshold",
+        "Level for calibration",
+        "Dimmer transition time",
+        "Dimming light rate"
+      ],
+      "gap_hints": {
+        "Dimmer transition time": [
+          "#4492",
+          "#5759"
+        ]
+      },
       "prs": [
         {
           "number": 5759,
@@ -594,10 +1049,24 @@
           "updated_at": "2026-12-19",
           "created_at": "2026-11-20",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/5759",
+          "labels": [
+            "new quirk",
+            "bot: needs changes",
+            "bot: 2.0 migration needed",
+            "bot: needs maintainer"
+          ],
           "why_open": "Awaiting maintainer review",
           "days_open": 36,
           "mergeable_state": "blocked",
-          "draft": false
+          "draft": false,
+          "author": "1775939187",
+          "comments": 5,
+          "approvals": 0,
+          "changes_requested": 0,
+          "last_activity_at": "2026-12-19",
+          "last_activity_by": "ThomasLohner",
+          "last_activity_is_author": false,
+          "days_since_activity": 7
         },
         {
           "number": 4492,
@@ -605,10 +1074,25 @@
           "updated_at": "2026-10-08",
           "created_at": "2025-11-14",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/4492",
+          "labels": [
+            "new quirk",
+            "priority: medium",
+            "bot: needs changes",
+            "bot: 2.0 migration needed",
+            "bot: needs maintainer"
+          ],
           "why_open": "Awaiting maintainer review",
           "days_open": 407,
           "mergeable_state": "blocked",
-          "draft": false
+          "draft": false,
+          "author": "yanggx24",
+          "comments": 9,
+          "approvals": 0,
+          "changes_requested": 0,
+          "last_activity_at": "2026-10-08",
+          "last_activity_by": "amadorpozo",
+          "last_activity_is_author": false,
+          "days_since_activity": 79
         }
       ],
       "issues": [
@@ -617,7 +1101,10 @@
           "title": "[Device Support Request] Sonoff MINI-ZBDIM",
           "updated_at": "2026-12-19",
           "created_at": "2026-04-01",
-          "url": "https://github.com/zigpy/zha-device-handlers/issues/4890"
+          "url": "https://github.com/zigpy/zha-device-handlers/issues/4890",
+          "labels": [
+            "device support request"
+          ]
         }
       ]
     },
@@ -632,8 +1119,21 @@
         "version": "1.1.0",
         "date": "2026-03-25"
       },
+      "ha_since": "2026.4.0",
       "cube_capabilities": null,
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Cover",
+        "Motor travel calibration action",
+        "Motor travel calibration status",
+        "Moving",
+        "External trigger mode",
+        "Single switch mode"
+      ],
+      "gap_hints": {
+        "Single switch mode": [
+          "#5802"
+        ]
+      },
       "prs": [
         {
           "number": 5802,
@@ -641,10 +1141,23 @@
           "updated_at": "2026-11-25",
           "created_at": "2026-11-25",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/5802",
+          "labels": [
+            "enhancement",
+            "bot: needs changes",
+            "bot: 2.0 migration done"
+          ],
           "why_open": "Awaiting maintainer review",
           "days_open": 31,
           "mergeable_state": "blocked",
-          "draft": false
+          "draft": false,
+          "author": "EmbLyhong",
+          "comments": 1,
+          "approvals": 0,
+          "changes_requested": 0,
+          "last_activity_at": "2026-11-25",
+          "last_activity_by": "codecov[bot]",
+          "last_activity_is_author": false,
+          "days_since_activity": 31
         }
       ],
       "issues": []
@@ -657,13 +1170,20 @@
       "category": "device",
       "needs_quirk": false,
       "first_seen": null,
+      "ha_since": null,
       "cube_capabilities": [
         "battery",
         "lqi",
         "motion",
         "rssi"
       ],
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Identify",
+        "Battery",
+        "Occupancy",
+        "Battery low"
+      ],
+      "gap_hints": null,
       "prs": [],
       "issues": []
     },
@@ -675,13 +1195,15 @@
       "category": "device",
       "needs_quirk": false,
       "first_seen": null,
+      "ha_since": null,
       "cube_capabilities": [
         "battery",
         "lqi",
         "motion",
         "rssi"
       ],
-      "cube_gaps": null,
+      "z2m_exposes": null,
+      "gap_hints": null,
       "prs": [],
       "issues": []
     },
@@ -693,11 +1215,13 @@
       "category": "bridge",
       "needs_quirk": null,
       "first_seen": null,
+      "ha_since": null,
       "cube_capabilities": [
         "lqi",
         "rssi"
       ],
-      "cube_gaps": null,
+      "z2m_exposes": null,
+      "gap_hints": null,
       "prs": [],
       "issues": []
     },
@@ -709,12 +1233,16 @@
       "category": "device",
       "needs_quirk": false,
       "first_seen": null,
+      "ha_since": null,
       "cube_capabilities": [
         "lqi",
         "power",
         "rssi"
       ],
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Switch"
+      ],
+      "gap_hints": null,
       "prs": [],
       "issues": []
     },
@@ -726,12 +1254,14 @@
       "category": "device",
       "needs_quirk": false,
       "first_seen": null,
+      "ha_since": null,
       "cube_capabilities": [
         "lqi",
         "power",
         "rssi"
       ],
-      "cube_gaps": null,
+      "z2m_exposes": null,
+      "gap_hints": null,
       "prs": [],
       "issues": []
     },
@@ -743,12 +1273,14 @@
       "category": "device",
       "needs_quirk": false,
       "first_seen": null,
+      "ha_since": null,
       "cube_capabilities": [
         "lqi",
         "power",
         "rssi"
       ],
-      "cube_gaps": null,
+      "z2m_exposes": null,
+      "gap_hints": null,
       "prs": [],
       "issues": []
     },
@@ -763,13 +1295,50 @@
         "version": "1.0.1",
         "date": "2026-03-04"
       },
+      "ha_since": "2026.3.0",
       "cube_capabilities": [
         "lqi",
         "power",
         "rssi",
         "startup"
       ],
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Energy",
+        "Switch",
+        "Power-on behavior",
+        "Network indicator",
+        "Current",
+        "Voltage",
+        "Power",
+        "Energy yesterday",
+        "Energy today",
+        "Energy this month",
+        "Inching control set",
+        "Outlet control protect",
+        "Overload protection"
+      ],
+      "gap_hints": {
+        "Energy": [
+          "#5289"
+        ],
+        "Network indicator": [
+          "#5289"
+        ],
+        "Energy yesterday": [
+          "#5289"
+        ],
+        "Energy today": [
+          "#5289"
+        ],
+        "Energy this month": [
+          "#5289"
+        ],
+        "Overload protection": [
+          "#4075",
+          "#5068",
+          "#5289"
+        ]
+      },
       "prs": [
         {
           "number": 4075,
@@ -777,10 +1346,26 @@
           "updated_at": "2026-09-30",
           "created_at": "2025-05-19",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/4075",
+          "labels": [
+            "new quirk",
+            "needs review",
+            "needs reviewer answer",
+            "bot: needs changes",
+            "bot: 2.0 migration needed",
+            "bot: needs maintainer"
+          ],
           "why_open": "Merge conflicts",
           "days_open": 586,
           "mergeable_state": "dirty",
-          "draft": false
+          "draft": false,
+          "author": "Gatsby-2024",
+          "comments": 16,
+          "approvals": 0,
+          "changes_requested": 0,
+          "last_activity_at": "2026-09-30",
+          "last_activity_by": "couto",
+          "last_activity_is_author": false,
+          "days_since_activity": 87
         },
         {
           "number": 5289,
@@ -788,10 +1373,24 @@
           "updated_at": "2026-08-31",
           "created_at": "2026-08-29",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/5289",
+          "labels": [
+            "enhancement",
+            "bot: needs changes",
+            "bot: 2.0 migration done",
+            "bot: needs maintainer"
+          ],
           "why_open": "Merge conflicts",
           "days_open": 119,
           "mergeable_state": "dirty",
-          "draft": false
+          "draft": false,
+          "author": "Havarius",
+          "comments": 1,
+          "approvals": 0,
+          "changes_requested": 0,
+          "last_activity_at": "2026-08-29",
+          "last_activity_by": "codecov[bot]",
+          "last_activity_is_author": false,
+          "days_since_activity": 119
         },
         {
           "number": 5068,
@@ -799,10 +1398,26 @@
           "updated_at": "2026-07-16",
           "created_at": "2026-06-08",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/5068",
+          "labels": [
+            "enhancement",
+            "priority: medium",
+            "manufacturer",
+            "bot: needs changes",
+            "bot: 2.0 migration needed",
+            "bot: needs maintainer"
+          ],
           "why_open": "Merge conflicts",
           "days_open": 201,
           "mergeable_state": "dirty",
-          "draft": false
+          "draft": false,
+          "author": "1775939187",
+          "comments": 1,
+          "approvals": 0,
+          "changes_requested": 0,
+          "last_activity_at": "2026-06-08",
+          "last_activity_by": "codecov[bot]",
+          "last_activity_is_author": false,
+          "days_since_activity": 201
         }
       ],
       "issues": []
@@ -818,13 +1433,34 @@
         "version": "1.0.1",
         "date": "2026-03-04"
       },
+      "ha_since": "2026.3.0",
       "cube_capabilities": [
         "lqi",
         "power",
         "rssi",
         "startup"
       ],
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Energy",
+        "Switch",
+        "Power-on behavior",
+        "Network indicator",
+        "Current",
+        "Voltage",
+        "Power",
+        "Energy yesterday",
+        "Energy today",
+        "Energy this month",
+        "Inching control set",
+        "Outlet control protect",
+        "Overload protection"
+      ],
+      "gap_hints": {
+        "Overload protection": [
+          "#4075",
+          "#5069"
+        ]
+      },
       "prs": [
         {
           "number": 4075,
@@ -832,10 +1468,26 @@
           "updated_at": "2026-09-30",
           "created_at": "2025-05-19",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/4075",
+          "labels": [
+            "new quirk",
+            "needs review",
+            "needs reviewer answer",
+            "bot: needs changes",
+            "bot: 2.0 migration needed",
+            "bot: needs maintainer"
+          ],
           "why_open": "Merge conflicts",
           "days_open": 586,
           "mergeable_state": "dirty",
-          "draft": false
+          "draft": false,
+          "author": "Gatsby-2024",
+          "comments": 16,
+          "approvals": 0,
+          "changes_requested": 0,
+          "last_activity_at": "2026-09-30",
+          "last_activity_by": "couto",
+          "last_activity_is_author": false,
+          "days_since_activity": 87
         },
         {
           "number": 5069,
@@ -843,10 +1495,25 @@
           "updated_at": "2026-07-16",
           "created_at": "2026-06-08",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/5069",
+          "labels": [
+            "new quirk",
+            "priority: medium",
+            "manufacturer",
+            "bot: needs changes",
+            "bot: 2.0 migration needed"
+          ],
           "why_open": "Merge conflicts",
           "days_open": 201,
           "mergeable_state": "dirty",
-          "draft": false
+          "draft": false,
+          "author": "1775939187",
+          "comments": 1,
+          "approvals": 0,
+          "changes_requested": 0,
+          "last_activity_at": "2026-06-08",
+          "last_activity_by": "codecov[bot]",
+          "last_activity_is_author": false,
+          "days_since_activity": 201
         }
       ],
       "issues": []
@@ -859,8 +1526,33 @@
       "category": "device",
       "needs_quirk": true,
       "first_seen": null,
+      "ha_since": null,
       "cube_capabilities": null,
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Switch",
+        "Power-on behavior",
+        "Network indicator",
+        "Power",
+        "Current",
+        "Voltage",
+        "Total energy consumption",
+        "Energy today",
+        "Energy month",
+        "Energy yesterday",
+        "Outlet control protect",
+        "Ac current max overload enable",
+        "Ac current max overload",
+        "Ac voltage max overload enable",
+        "Ac voltage max overload",
+        "Ac power max overload enable",
+        "Ac power max overload",
+        "Consumption records",
+        "Consumption records dst",
+        "Read consumption records",
+        "Clear history",
+        "Inching control set"
+      ],
+      "gap_hints": null,
       "prs": [
         {
           "number": 5298,
@@ -868,10 +1560,23 @@
           "updated_at": "2026-11-25",
           "created_at": "2026-09-03",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/5298",
+          "labels": [
+            "new quirk",
+            "bot: needs changes",
+            "bot: 2.0 migration done"
+          ],
           "why_open": "Awaiting maintainer review",
           "days_open": 114,
           "mergeable_state": "blocked",
-          "draft": false
+          "draft": false,
+          "author": "EmbLyhong",
+          "comments": 1,
+          "approvals": 0,
+          "changes_requested": 0,
+          "last_activity_at": "2026-09-03",
+          "last_activity_by": "codecov[bot]",
+          "last_activity_is_author": false,
+          "days_since_activity": 114
         }
       ],
       "issues": []
@@ -884,13 +1589,15 @@
       "category": "device",
       "needs_quirk": false,
       "first_seen": null,
+      "ha_since": null,
       "cube_capabilities": [
         "lqi",
         "power",
         "rssi",
         "startup"
       ],
-      "cube_gaps": null,
+      "z2m_exposes": null,
+      "gap_hints": null,
       "prs": [],
       "issues": []
     },
@@ -902,13 +1609,15 @@
       "category": "device",
       "needs_quirk": false,
       "first_seen": null,
+      "ha_since": null,
       "cube_capabilities": [
         "lqi",
         "power",
         "rssi",
         "startup"
       ],
-      "cube_gaps": null,
+      "z2m_exposes": null,
+      "gap_hints": null,
       "prs": [],
       "issues": []
     },
@@ -920,13 +1629,19 @@
       "category": "device",
       "needs_quirk": false,
       "first_seen": null,
+      "ha_since": null,
       "cube_capabilities": [
         "battery",
         "lqi",
         "press",
         "rssi"
       ],
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Battery",
+        "Voltage",
+        "Action"
+      ],
+      "gap_hints": null,
       "prs": [],
       "issues": []
     },
@@ -941,8 +1656,13 @@
         "version": "1.1.1",
         "date": "2026-04-01"
       },
+      "ha_since": "2026.4.0",
       "cube_capabilities": null,
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Battery",
+        "Action"
+      ],
+      "gap_hints": null,
       "prs": [
         {
           "number": 5889,
@@ -950,10 +1670,26 @@
           "updated_at": "2026-12-03",
           "created_at": "2026-12-03",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/5889",
+          "labels": [
+            "new feature",
+            "bot: ready",
+            "bot: 2.0 migration done",
+            "bot: small PR",
+            "bot: unrequested PR",
+            "bot-watch: fix"
+          ],
           "why_open": "Awaiting maintainer review",
           "days_open": 23,
           "mergeable_state": "blocked",
-          "draft": false
+          "draft": false,
+          "author": "zigpy-review-bot",
+          "comments": 1,
+          "approvals": 0,
+          "changes_requested": 0,
+          "last_activity_at": "2026-12-03",
+          "last_activity_by": "codecov[bot]",
+          "last_activity_is_author": false,
+          "days_since_activity": 23
         }
       ],
       "issues": []
@@ -969,13 +1705,19 @@
         "version": "0.0.108",
         "date": "2023-12-20"
       },
+      "ha_since": "2024.1.0",
       "cube_capabilities": [
         "battery",
         "lqi",
         "press",
         "rssi"
       ],
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Battery",
+        "Voltage",
+        "Action"
+      ],
+      "gap_hints": null,
       "prs": [],
       "issues": []
     },
@@ -987,6 +1729,7 @@
       "category": "device",
       "needs_quirk": false,
       "first_seen": null,
+      "ha_since": null,
       "cube_capabilities": [
         "battery",
         "humidity",
@@ -994,7 +1737,13 @@
         "rssi",
         "temperature"
       ],
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Battery",
+        "Temperature",
+        "Humidity",
+        "Voltage"
+      ],
+      "gap_hints": null,
       "prs": [],
       "issues": [
         {
@@ -1002,7 +1751,12 @@
           "title": "[BUG] HA Green/Sonoff SNZB-02 - Temperature not updating",
           "updated_at": "2026-11-09",
           "created_at": "2025-07-05",
-          "url": "https://github.com/zigpy/zha-device-handlers/issues/4167"
+          "url": "https://github.com/zigpy/zha-device-handlers/issues/4167",
+          "labels": [
+            "support",
+            "possible bug",
+            "bot: likely invalid"
+          ]
         }
       ]
     },
@@ -1014,8 +1768,18 @@
       "category": "device",
       "needs_quirk": true,
       "first_seen": null,
+      "ha_since": null,
       "cube_capabilities": null,
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Battery",
+        "Temperature",
+        "Humidity",
+        "Dew point",
+        "Vpd",
+        "Temperature calibration",
+        "Humidity calibration"
+      ],
+      "gap_hints": null,
       "prs": [
         {
           "number": 5340,
@@ -1023,10 +1787,25 @@
           "updated_at": "2026-12-12",
           "created_at": "2026-09-14",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/5340",
+          "labels": [
+            "new quirk",
+            "bot: needs changes",
+            "bot: 2.0 migration needed",
+            "bot: huge PR",
+            "bot: needs maintainer"
+          ],
           "why_open": "Merge conflicts",
           "days_open": 103,
           "mergeable_state": "dirty",
-          "draft": false
+          "draft": false,
+          "author": "Qiu-A-Qiu",
+          "comments": 8,
+          "approvals": 1,
+          "changes_requested": 0,
+          "last_activity_at": "2026-12-12",
+          "last_activity_by": "muccitod",
+          "last_activity_is_author": false,
+          "days_since_activity": 14
         },
         {
           "number": 5783,
@@ -1034,10 +1813,25 @@
           "updated_at": "2026-11-27",
           "created_at": "2026-11-22",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/5783",
+          "labels": [
+            "new quirk",
+            "smash",
+            "bot: ready",
+            "bot: 2.0 migration done",
+            "bot: needs maintainer"
+          ],
           "why_open": "Awaiting maintainer review",
           "days_open": 34,
           "mergeable_state": "blocked",
-          "draft": false
+          "draft": false,
+          "author": "soosp",
+          "comments": 1,
+          "approvals": 0,
+          "changes_requested": 0,
+          "last_activity_at": "2026-11-22",
+          "last_activity_by": "codecov[bot]",
+          "last_activity_is_author": false,
+          "days_since_activity": 34
         }
       ],
       "issues": []
@@ -1053,6 +1847,7 @@
         "version": "0.0.135",
         "date": "2025-03-26"
       },
+      "ha_since": "2025.4.0",
       "cube_capabilities": [
         "battery",
         "humidity",
@@ -1063,7 +1858,19 @@
         "thermostat-mode-detect/humidity",
         "thermostat-mode-detect/temperature"
       ],
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Battery",
+        "Temperature",
+        "Humidity",
+        "Comfort temperature min",
+        "Comfort temperature max",
+        "Comfort humidity min",
+        "Comfort humidity max",
+        "Temperature units",
+        "Temperature calibration",
+        "Humidity calibration"
+      ],
+      "gap_hints": null,
       "prs": [],
       "issues": []
     },
@@ -1078,8 +1885,35 @@
         "version": "1.0.0",
         "date": "2026-02-25"
       },
+      "ha_since": "2026.3.0",
       "cube_capabilities": null,
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Battery",
+        "Voltage",
+        "Temperature",
+        "Humidity",
+        "Remote source status",
+        "Source 1 temperature",
+        "Source 1 temperature state",
+        "Source 1 humidity",
+        "Source 1 humidity state",
+        "Source 2 temperature",
+        "Source 2 temperature state",
+        "Source 2 humidity",
+        "Source 2 humidity state",
+        "Comfort temperature min",
+        "Comfort temperature max",
+        "Comfort humidity min",
+        "Comfort humidity max",
+        "Temperature units",
+        "Temperature calibration",
+        "Humidity calibration"
+      ],
+      "gap_hints": {
+        "Remote source status": [
+          "#5832"
+        ]
+      },
       "prs": [
         {
           "number": 5271,
@@ -1087,10 +1921,25 @@
           "updated_at": "2026-12-15",
           "created_at": "2026-08-21",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/5271",
+          "labels": [
+            "new quirk",
+            "bot: needs changes",
+            "bot: 2.0 migration done",
+            "bot: huge PR",
+            "bot: needs maintainer"
+          ],
           "why_open": "Awaiting maintainer review",
           "days_open": 127,
           "mergeable_state": "blocked",
-          "draft": false
+          "draft": false,
+          "author": "viys",
+          "comments": 8,
+          "approvals": 0,
+          "changes_requested": 0,
+          "last_activity_at": "2026-11-30",
+          "last_activity_by": "domfe",
+          "last_activity_is_author": false,
+          "days_since_activity": 26
         }
       ],
       "issues": [
@@ -1099,7 +1948,10 @@
           "title": "[Device Support Request] SONOFF SNZB-02DR2 (AirGuard TH) firmware 1.0.5 – remote sources (EXT1/EXT2) humidity and slot 2 not writable",
           "updated_at": "2026-11-25",
           "created_at": "2026-11-25",
-          "url": "https://github.com/zigpy/zha-device-handlers/issues/5832"
+          "url": "https://github.com/zigpy/zha-device-handlers/issues/5832",
+          "labels": [
+            "device support request"
+          ]
         }
       ]
     },
@@ -1114,6 +1966,7 @@
         "version": "2.1.0",
         "date": "2026-06-24"
       },
+      "ha_since": "2026.7.0",
       "cube_capabilities": [
         "battery",
         "identify",
@@ -1121,7 +1974,13 @@
         "rssi",
         "temperature"
       ],
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Battery",
+        "Temperature",
+        "Temperature units",
+        "Temperature calibration"
+      ],
+      "gap_hints": null,
       "prs": [],
       "issues": []
     },
@@ -1133,8 +1992,27 @@
       "category": "device",
       "needs_quirk": true,
       "first_seen": null,
+      "ha_since": null,
       "cube_capabilities": null,
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Battery",
+        "Temperature",
+        "Humidity",
+        "Pressure",
+        "Dew point",
+        "Vpd",
+        "Temperature calibration",
+        "Humidity calibration",
+        "Pressure calibration"
+      ],
+      "gap_hints": {
+        "Pressure": [
+          "#5955"
+        ],
+        "Pressure calibration": [
+          "#5955"
+        ]
+      },
       "prs": [
         {
           "number": 5955,
@@ -1142,10 +2020,25 @@
           "updated_at": "2026-12-10",
           "created_at": "2026-12-09",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/5955",
+          "labels": [
+            "new quirk",
+            "bot: ready",
+            "bot: 2.0 migration done",
+            "bot: needs maintainer",
+            "bot-watch: review"
+          ],
           "why_open": "Awaiting maintainer review",
           "days_open": 17,
           "mergeable_state": "blocked",
-          "draft": false
+          "draft": false,
+          "author": "3jam3",
+          "comments": 7,
+          "approvals": 0,
+          "changes_requested": 0,
+          "last_activity_at": "2026-12-10",
+          "last_activity_by": "3jam3",
+          "last_activity_is_author": true,
+          "days_since_activity": 16
         },
         {
           "number": 4263,
@@ -1153,10 +2046,27 @@
           "updated_at": "2026-11-19",
           "created_at": "2025-08-14",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/4263",
+          "labels": [
+            "new quirk",
+            "needs review",
+            "needs reviewer answer",
+            "manufacturer",
+            "bot: needs changes",
+            "bot: 2.0 migration needed",
+            "bot: needs maintainer"
+          ],
           "why_open": "Awaiting maintainer review",
           "days_open": 499,
           "mergeable_state": "blocked",
-          "draft": false
+          "draft": false,
+          "author": "laity-w-sudo",
+          "comments": 9,
+          "approvals": 0,
+          "changes_requested": 0,
+          "last_activity_at": "2026-11-19",
+          "last_activity_by": "L1512191",
+          "last_activity_is_author": false,
+          "days_since_activity": 37
         }
       ],
       "issues": []
@@ -1169,6 +2079,7 @@
       "category": "device",
       "needs_quirk": true,
       "first_seen": null,
+      "ha_since": null,
       "cube_capabilities": [
         "battery",
         "humidity",
@@ -1179,7 +2090,14 @@
         "thermostat-mode-detect/humidity",
         "thermostat-mode-detect/temperature"
       ],
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Battery",
+        "Temperature",
+        "Humidity",
+        "Temperature calibration",
+        "Humidity calibration"
+      ],
+      "gap_hints": null,
       "prs": [
         {
           "number": 4263,
@@ -1187,10 +2105,27 @@
           "updated_at": "2026-11-19",
           "created_at": "2025-08-14",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/4263",
+          "labels": [
+            "new quirk",
+            "needs review",
+            "needs reviewer answer",
+            "manufacturer",
+            "bot: needs changes",
+            "bot: 2.0 migration needed",
+            "bot: needs maintainer"
+          ],
           "why_open": "Awaiting maintainer review",
           "days_open": 499,
           "mergeable_state": "blocked",
-          "draft": false
+          "draft": false,
+          "author": "laity-w-sudo",
+          "comments": 9,
+          "approvals": 0,
+          "changes_requested": 0,
+          "last_activity_at": "2026-11-19",
+          "last_activity_by": "L1512191",
+          "last_activity_is_author": false,
+          "days_since_activity": 37
         }
       ],
       "issues": []
@@ -1203,8 +2138,33 @@
       "category": "device",
       "needs_quirk": true,
       "first_seen": null,
+      "ha_since": null,
       "cube_capabilities": null,
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Battery",
+        "Temperature",
+        "Humidity",
+        "Dew point",
+        "Vpd",
+        "Remote sensors state",
+        "Remote temperature",
+        "Remote humidity",
+        "Remote pressure",
+        "Periodic weather updates",
+        "Weather",
+        "Comfort temperature min",
+        "Comfort temperature max",
+        "Temperature units",
+        "Comfort humidity min",
+        "Comfort humidity max",
+        "Temperature calibration",
+        "Humidity calibration"
+      ],
+      "gap_hints": {
+        "Remote sensors state": [
+          "#5340"
+        ]
+      },
       "prs": [
         {
           "number": 5340,
@@ -1212,10 +2172,25 @@
           "updated_at": "2026-12-12",
           "created_at": "2026-09-14",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/5340",
+          "labels": [
+            "new quirk",
+            "bot: needs changes",
+            "bot: 2.0 migration needed",
+            "bot: huge PR",
+            "bot: needs maintainer"
+          ],
           "why_open": "Merge conflicts",
           "days_open": 103,
           "mergeable_state": "dirty",
-          "draft": false
+          "draft": false,
+          "author": "Qiu-A-Qiu",
+          "comments": 8,
+          "approvals": 1,
+          "changes_requested": 0,
+          "last_activity_at": "2026-12-12",
+          "last_activity_by": "muccitod",
+          "last_activity_is_author": false,
+          "days_since_activity": 14
         }
       ],
       "issues": []
@@ -1231,6 +2206,7 @@
         "version": "0.0.140",
         "date": "2025-07-30"
       },
+      "ha_since": "2025.8.0",
       "cube_capabilities": [
         "battery",
         "humidity",
@@ -1239,7 +2215,16 @@
         "rssi",
         "temperature"
       ],
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Battery",
+        "Voltage",
+        "Temperature",
+        "Humidity",
+        "Temperature units",
+        "Temperature calibration",
+        "Humidity calibration"
+      ],
+      "gap_hints": null,
       "prs": [],
       "issues": []
     },
@@ -1251,13 +2236,20 @@
       "category": "device",
       "needs_quirk": false,
       "first_seen": null,
+      "ha_since": null,
       "cube_capabilities": [
         "battery",
         "lqi",
         "motion",
         "rssi"
       ],
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Battery",
+        "Voltage",
+        "Occupancy",
+        "Battery low"
+      ],
+      "gap_hints": null,
       "prs": [],
       "issues": []
     },
@@ -1272,6 +2264,7 @@
         "version": "2.5.0",
         "date": "2026-11-25"
       },
+      "ha_since": "2026.12.0",
       "cube_capabilities": [
         "battery",
         "identify",
@@ -1280,7 +2273,14 @@
         "motion",
         "rssi"
       ],
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Occupancy",
+        "Motion timeout",
+        "Illumination",
+        "Battery",
+        "Voltage"
+      ],
+      "gap_hints": null,
       "prs": [],
       "issues": [
         {
@@ -1288,7 +2288,10 @@
           "title": "Remove the IAS Zone motion entity from the Sonoff SNZB-03P quirk after a transition period",
           "updated_at": "2026-11-27",
           "created_at": "2026-11-25",
-          "url": "https://github.com/zigpy/zha-device-handlers/issues/5810"
+          "url": "https://github.com/zigpy/zha-device-handlers/issues/5810",
+          "labels": [
+            "breaking change"
+          ]
         }
       ]
     },
@@ -1300,8 +2303,20 @@
       "category": "device",
       "needs_quirk": true,
       "first_seen": null,
+      "ha_since": null,
       "cube_capabilities": null,
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Occupancy",
+        "Illuminance",
+        "Battery",
+        "Detection Duration",
+        "Illumination calibration"
+      ],
+      "gap_hints": {
+        "Illuminance": [
+          "#5429"
+        ]
+      },
       "prs": [
         {
           "number": 4714,
@@ -1309,10 +2324,26 @@
           "updated_at": "2026-12-17",
           "created_at": "2026-02-02",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/4714",
+          "labels": [
+            "new quirk",
+            "priority: medium",
+            "manufacturer",
+            "bot: nearly ready",
+            "bot: 2.0 migration done",
+            "bot: needs maintainer"
+          ],
           "why_open": "Awaiting maintainer review",
           "days_open": 327,
           "mergeable_state": "blocked",
-          "draft": false
+          "draft": false,
+          "author": "viys",
+          "comments": 9,
+          "approvals": 0,
+          "changes_requested": 0,
+          "last_activity_at": "2026-12-16",
+          "last_activity_by": "3jam3",
+          "last_activity_is_author": false,
+          "days_since_activity": 10
         }
       ],
       "issues": [
@@ -1321,7 +2352,10 @@
           "title": "[Device Support Request] SONOFF SNZB-03PR2 (SenseGuard PIR motion + illuminance)",
           "updated_at": "2026-10-09",
           "created_at": "2026-10-09",
-          "url": "https://github.com/zigpy/zha-device-handlers/issues/5429"
+          "url": "https://github.com/zigpy/zha-device-handlers/issues/5429",
+          "labels": [
+            "device support request"
+          ]
         }
       ]
     },
@@ -1333,13 +2367,20 @@
       "category": "device",
       "needs_quirk": false,
       "first_seen": null,
+      "ha_since": null,
       "cube_capabilities": [
         "battery",
         "contact",
         "lqi",
         "rssi"
       ],
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Battery",
+        "Voltage",
+        "Contact",
+        "Battery low"
+      ],
+      "gap_hints": null,
       "prs": [],
       "issues": [
         {
@@ -1347,7 +2388,13 @@
           "title": "[BUG] Sonoff SNZB-04P and SNZB-04 (DS01) becoming unavailable",
           "updated_at": "2026-11-09",
           "created_at": "2025-08-01",
-          "url": "https://github.com/zigpy/zha-device-handlers/issues/4222"
+          "url": "https://github.com/zigpy/zha-device-handlers/issues/4222",
+          "labels": [
+            "waiting for reply",
+            "support",
+            "possible bug",
+            "bot: likely invalid"
+          ]
         }
       ]
     },
@@ -1362,6 +2409,7 @@
         "version": "0.0.135",
         "date": "2025-03-26"
       },
+      "ha_since": "2025.4.0",
       "cube_capabilities": [
         "battery",
         "contact",
@@ -1369,7 +2417,14 @@
         "rssi",
         "tamper-alert"
       ],
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Contact",
+        "Battery low",
+        "Tamper",
+        "Battery",
+        "Voltage"
+      ],
+      "gap_hints": null,
       "prs": [],
       "issues": [
         {
@@ -1377,7 +2432,13 @@
           "title": "[BUG] Sonoff SNZB-04P and SNZB-04 (DS01) becoming unavailable",
           "updated_at": "2026-11-09",
           "created_at": "2025-08-01",
-          "url": "https://github.com/zigpy/zha-device-handlers/issues/4222"
+          "url": "https://github.com/zigpy/zha-device-handlers/issues/4222",
+          "labels": [
+            "waiting for reply",
+            "support",
+            "possible bug",
+            "bot: likely invalid"
+          ]
         }
       ]
     },
@@ -1389,8 +2450,21 @@
       "category": "device",
       "needs_quirk": false,
       "first_seen": null,
+      "ha_since": null,
       "cube_capabilities": null,
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Contact",
+        "Battery low",
+        "Tamper",
+        "Battery",
+        "Voltage"
+      ],
+      "gap_hints": {
+        "Tamper": [
+          "#5131",
+          "#5690"
+        ]
+      },
       "prs": [
         {
           "number": 5131,
@@ -1398,10 +2472,25 @@
           "updated_at": "2026-12-20",
           "created_at": "2026-06-29",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/5131",
+          "labels": [
+            "new quirk",
+            "bot: nearly ready",
+            "bot: 2.0 migration needed",
+            "bot: small PR",
+            "bot: needs maintainer"
+          ],
           "why_open": "Awaiting maintainer review",
           "days_open": 180,
           "mergeable_state": "blocked",
-          "draft": false
+          "draft": false,
+          "author": "phipz",
+          "comments": 5,
+          "approvals": 0,
+          "changes_requested": 0,
+          "last_activity_at": "2026-11-09",
+          "last_activity_by": "jabla",
+          "last_activity_is_author": false,
+          "days_since_activity": 47
         },
         {
           "number": 5690,
@@ -1409,10 +2498,24 @@
           "updated_at": "2026-12-12",
           "created_at": "2026-11-09",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/5690",
+          "labels": [
+            "new quirk",
+            "bot: ready",
+            "bot: 2.0 migration done",
+            "bot: needs maintainer"
+          ],
           "why_open": "Awaiting maintainer review",
           "days_open": 47,
           "mergeable_state": "blocked",
-          "draft": false
+          "draft": false,
+          "author": "jabla",
+          "comments": 7,
+          "approvals": 0,
+          "changes_requested": 0,
+          "last_activity_at": "2026-12-12",
+          "last_activity_by": "ahatzz11",
+          "last_activity_is_author": false,
+          "days_since_activity": 14
         },
         {
           "number": 4263,
@@ -1420,10 +2523,27 @@
           "updated_at": "2026-11-19",
           "created_at": "2025-08-14",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/4263",
+          "labels": [
+            "new quirk",
+            "needs review",
+            "needs reviewer answer",
+            "manufacturer",
+            "bot: needs changes",
+            "bot: 2.0 migration needed",
+            "bot: needs maintainer"
+          ],
           "why_open": "Awaiting maintainer review",
           "days_open": 499,
           "mergeable_state": "blocked",
-          "draft": false
+          "draft": false,
+          "author": "laity-w-sudo",
+          "comments": 9,
+          "approvals": 0,
+          "changes_requested": 0,
+          "last_activity_at": "2026-11-19",
+          "last_activity_by": "L1512191",
+          "last_activity_is_author": false,
+          "days_since_activity": 37
         }
       ],
       "issues": []
@@ -1436,13 +2556,19 @@
       "category": "device",
       "needs_quirk": false,
       "first_seen": null,
+      "ha_since": null,
       "cube_capabilities": [
         "battery",
         "lqi",
         "rssi",
         "water-leak"
       ],
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Battery",
+        "Water leak",
+        "Battery low"
+      ],
+      "gap_hints": null,
       "prs": [],
       "issues": []
     },
@@ -1457,14 +2583,36 @@
         "version": "0.0.110",
         "date": "2024-01-30"
       },
+      "ha_since": "2024.2.0",
       "cube_capabilities": [
         "illumination-level",
         "lqi",
         "motion",
         "rssi"
       ],
-      "cube_gaps": {
+      "z2m_exposes": [
+        "Occupancy",
+        "Occupancy timeout",
+        "Occupancy sensitivity",
+        "Illumination"
+      ],
+      "gap_hints": {
         "illumination-level": [
+          "#5473",
+          "#5620",
+          "#5621",
+          "#5710"
+        ],
+        "Occupancy": [
+          "#4348"
+        ],
+        "Occupancy timeout": [
+          "#4348"
+        ],
+        "Occupancy sensitivity": [
+          "#4348"
+        ],
+        "Illumination": [
           "#5473",
           "#5620",
           "#5621",
@@ -1478,10 +2626,25 @@
           "updated_at": "2026-11-24",
           "created_at": "2026-10-29",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/5621",
+          "labels": [
+            "bugfix",
+            "bot: ready",
+            "bot: 2.0 migration done",
+            "bot: needs maintainer",
+            "bot-watch: fix"
+          ],
           "why_open": "Draft",
           "days_open": 58,
           "mergeable_state": "blocked",
-          "draft": true
+          "draft": true,
+          "author": "zigpy-review-bot",
+          "comments": 1,
+          "approvals": 0,
+          "changes_requested": 0,
+          "last_activity_at": "2026-10-29",
+          "last_activity_by": "codecov[bot]",
+          "last_activity_is_author": false,
+          "days_since_activity": 58
         },
         {
           "number": 5620,
@@ -1489,10 +2652,25 @@
           "updated_at": "2026-11-14",
           "created_at": "2026-10-29",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/5620",
+          "labels": [
+            "bugfix",
+            "bot: ready",
+            "bot: 2.0 migration done",
+            "bot: needs maintainer",
+            "bot-watch: fix"
+          ],
           "why_open": "Awaiting maintainer review",
           "days_open": 58,
           "mergeable_state": "blocked",
-          "draft": false
+          "draft": false,
+          "author": "zigpy-review-bot",
+          "comments": 2,
+          "approvals": 0,
+          "changes_requested": 0,
+          "last_activity_at": "2026-11-13",
+          "last_activity_by": "zigpy-review-bot",
+          "last_activity_is_author": true,
+          "days_since_activity": 43
         }
       ],
       "issues": [
@@ -1501,21 +2679,34 @@
           "title": "SONOFF SNZB-06P (fw 1.0.6 / 0x00001006): illumination entity never updates, last_illumination_state (0xFC11/0x2001) marked unsupported",
           "updated_at": "2026-11-13",
           "created_at": "2026-11-13",
-          "url": "https://github.com/zigpy/zha-device-handlers/issues/5710"
+          "url": "https://github.com/zigpy/zha-device-handlers/issues/5710",
+          "labels": [
+            "duplicate",
+            "bot: PR open"
+          ]
         },
         {
           "number": 5473,
           "title": "[BUG] SONOFF SNZB-06P – Last illumination state disappears in ZHA (UNSUPPORTED_ATTRIBUTE 0x2001)",
           "updated_at": "2026-10-29",
           "created_at": "2026-10-19",
-          "url": "https://github.com/zigpy/zha-device-handlers/issues/5473"
+          "url": "https://github.com/zigpy/zha-device-handlers/issues/5473",
+          "labels": [
+            "waiting for reply",
+            "possible bug",
+            "bot: needs maintainer",
+            "bot: PR open"
+          ]
         },
         {
           "number": 4348,
           "title": "[Device Support Request] Sonoff SNZB-06P - Light level & Occupancy sensitivity",
           "updated_at": "2025-09-18",
           "created_at": "2025-09-18",
-          "url": "https://github.com/zigpy/zha-device-handlers/issues/4348"
+          "url": "https://github.com/zigpy/zha-device-handlers/issues/4348",
+          "labels": [
+            "device support request"
+          ]
         }
       ]
     },
@@ -1527,8 +2718,25 @@
       "category": "device",
       "needs_quirk": true,
       "first_seen": null,
+      "ha_since": null,
       "cube_capabilities": null,
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Illuminance",
+        "Occupancy",
+        "Occupancy timeout",
+        "Zone 1 (0m-1m)",
+        "Zone 2 (1m-1.5m)",
+        "Zone 3 (1.5m-2m)",
+        "Zone 4 (2m-2.5m)",
+        "Zone 5 (2.5m-3m)",
+        "Zone 6 (3m-3.5m)",
+        "Zone 7 (3.5m-4m)",
+        "Illuminance calibration",
+        "Fine-tune Sensitivity",
+        "Spatial learning",
+        "Spatial learning state"
+      ],
+      "gap_hints": null,
       "prs": [
         {
           "number": 4907,
@@ -1536,10 +2744,25 @@
           "updated_at": "2026-12-08",
           "created_at": "2026-04-07",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/4907",
+          "labels": [
+            "new quirk",
+            "priority: medium",
+            "manufacturer",
+            "bot: needs changes",
+            "bot: 2.0 migration done"
+          ],
           "why_open": "Awaiting maintainer review",
           "days_open": 263,
           "mergeable_state": "blocked",
-          "draft": false
+          "draft": false,
+          "author": "Oniums",
+          "comments": 7,
+          "approvals": 0,
+          "changes_requested": 0,
+          "last_activity_at": "2026-10-24",
+          "last_activity_by": "Oniums",
+          "last_activity_is_author": true,
+          "days_since_activity": 63
         }
       ],
       "issues": []
@@ -1552,19 +2775,50 @@
       "category": "device",
       "needs_quirk": true,
       "first_seen": null,
+      "ha_since": null,
       "cube_capabilities": null,
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Siren on",
+        "Power supply mode",
+        "Battery",
+        "Alarm sound enable",
+        "Alarm light enable",
+        "Tamper",
+        "Alarm sound type",
+        "Alarm volume level",
+        "Alarm duration"
+      ],
+      "gap_hints": {
+        "Siren on": [
+          "#5136",
+          "#5310"
+        ]
+      },
       "prs": [
         {
           "number": 5136,
           "title": "Add Sonoff SNZB-09P SenseGuard Indoor Siren",
-          "updated_at": "2026-12-08",
+          "updated_at": "2026-12-26",
           "created_at": "2026-07-02",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/5136",
+          "labels": [
+            "new quirk",
+            "bot: needs changes",
+            "bot: 2.0 migration done",
+            "bot: needs maintainer"
+          ],
           "why_open": "Awaiting maintainer review",
           "days_open": 177,
           "mergeable_state": "blocked",
-          "draft": false
+          "draft": false,
+          "author": "Oniums",
+          "comments": 17,
+          "approvals": 0,
+          "changes_requested": 0,
+          "last_activity_at": "2026-11-16",
+          "last_activity_by": "dimkin-eu",
+          "last_activity_is_author": false,
+          "days_since_activity": 40
         }
       ],
       "issues": [
@@ -1573,7 +2827,8 @@
           "title": "[Device Support Request] SONOFF SNZB-09P Zigbee Siren - no quirk, strobe/tone non-functional via standard IAS WD",
           "updated_at": "2026-10-29",
           "created_at": "2026-09-07",
-          "url": "https://github.com/zigpy/zha-device-handlers/issues/5310"
+          "url": "https://github.com/zigpy/zha-device-handlers/issues/5310",
+          "labels": []
         }
       ]
     },
@@ -1585,8 +2840,10 @@
       "category": "device",
       "needs_quirk": false,
       "first_seen": null,
+      "ha_since": null,
       "cube_capabilities": null,
-      "cube_gaps": null,
+      "z2m_exposes": null,
+      "gap_hints": null,
       "prs": [
         {
           "number": 5997,
@@ -1594,10 +2851,25 @@
           "updated_at": "2026-12-18",
           "created_at": "2026-12-13",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/5997",
+          "labels": [
+            "new quirk",
+            "bot: ready",
+            "bot: 2.0 migration done",
+            "bot: needs maintainer",
+            "bot-watch: review"
+          ],
           "why_open": "Awaiting maintainer review",
           "days_open": 13,
           "mergeable_state": "blocked",
-          "draft": false
+          "draft": false,
+          "author": "3jam3",
+          "comments": 10,
+          "approvals": 0,
+          "changes_requested": 0,
+          "last_activity_at": "2026-12-14",
+          "last_activity_by": "3jam3",
+          "last_activity_is_author": true,
+          "days_since_activity": 12
         }
       ],
       "issues": []
@@ -1610,8 +2882,18 @@
       "category": "device",
       "needs_quirk": true,
       "first_seen": null,
+      "ha_since": null,
       "cube_capabilities": null,
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Battery",
+        "Temperature",
+        "Humidity",
+        "Dew point",
+        "Vpd",
+        "Temperature calibration",
+        "Humidity calibration"
+      ],
+      "gap_hints": null,
       "prs": [],
       "issues": []
     },
@@ -1623,8 +2905,16 @@
       "category": "device",
       "needs_quirk": true,
       "first_seen": null,
+      "ha_since": null,
       "cube_capabilities": null,
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Occupancy",
+        "Illuminance",
+        "Battery",
+        "Detection Duration",
+        "Illumination calibration"
+      ],
+      "gap_hints": null,
       "prs": [
         {
           "number": 5418,
@@ -1632,10 +2922,24 @@
           "updated_at": "2026-10-08",
           "created_at": "2026-10-08",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/5418",
+          "labels": [
+            "new quirk",
+            "bot: nearly ready",
+            "bot: 2.0 migration needed",
+            "bot: needs maintainer"
+          ],
           "why_open": "Awaiting maintainer review",
           "days_open": 79,
           "mergeable_state": "blocked",
-          "draft": false
+          "draft": false,
+          "author": "Oniums",
+          "comments": 1,
+          "approvals": 0,
+          "changes_requested": 0,
+          "last_activity_at": "2026-10-08",
+          "last_activity_by": "codecov[bot]",
+          "last_activity_is_author": false,
+          "days_since_activity": 79
         }
       ],
       "issues": []
@@ -1648,8 +2952,14 @@
       "category": "device",
       "needs_quirk": false,
       "first_seen": null,
+      "ha_since": null,
       "cube_capabilities": null,
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Contact",
+        "Tamper",
+        "Battery"
+      ],
+      "gap_hints": null,
       "prs": [
         {
           "number": 5419,
@@ -1657,10 +2967,24 @@
           "updated_at": "2026-10-08",
           "created_at": "2026-10-08",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/5419",
+          "labels": [
+            "new quirk",
+            "bot: nearly ready",
+            "bot: 2.0 migration needed",
+            "bot: small PR"
+          ],
           "why_open": "Awaiting maintainer review",
           "days_open": 79,
           "mergeable_state": "blocked",
-          "draft": false
+          "draft": false,
+          "author": "Oniums",
+          "comments": 1,
+          "approvals": 0,
+          "changes_requested": 0,
+          "last_activity_at": "2026-10-08",
+          "last_activity_by": "codecov[bot]",
+          "last_activity_is_author": false,
+          "days_since_activity": 79
         }
       ],
       "issues": []
@@ -1673,8 +2997,35 @@
       "category": "device",
       "needs_quirk": true,
       "first_seen": null,
+      "ha_since": null,
       "cube_capabilities": null,
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Refresh measurements",
+        "Battery",
+        "Temperature",
+        "Soil moisture",
+        "Temperature calibration",
+        "Humidity calibration",
+        "Measure interval",
+        "Comfort temperature min",
+        "Comfort temperature max",
+        "Soil temperature status",
+        "Comfort humidity min",
+        "Comfort humidity max",
+        "Soil moisture status",
+        "Frost protection temperature",
+        "Frost risk status",
+        "Temperature threshold enable",
+        "Humidity threshold enable",
+        "Frost threshold enable",
+        "Temperature max in hour",
+        "Temperature min in hour",
+        "Temperature aver in hour",
+        "Humidity max in hour",
+        "Humidity min in hour",
+        "Humidity aver in hour"
+      ],
+      "gap_hints": null,
       "prs": [],
       "issues": []
     },
@@ -1689,6 +3040,7 @@
         "version": "0.0.125",
         "date": "2024-11-27"
       },
+      "ha_since": "2024.12.0",
       "cube_capabilities": [
         "battery",
         "fault",
@@ -1699,60 +3051,24 @@
         "power",
         "rssi"
       ],
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Flow",
+        "Battery",
+        "Switch",
+        "Current device status",
+        "Auto close when water shortage",
+        "Cyclic timed irrigation",
+        "Cyclic quantitative irrigation",
+        "Real time irrigation duration",
+        "Real time irrigation volume",
+        "Irrigation start time",
+        "Irrigation end time",
+        "Daily irrigation volume",
+        "Valve work state"
+      ],
+      "gap_hints": null,
       "prs": [],
       "issues": []
-    },
-    {
-      "model": "SWV (family)",
-      "status": "pr",
-      "in_dev": false,
-      "description": "",
-      "category": "device",
-      "needs_quirk": false,
-      "first_seen": null,
-      "cube_capabilities": null,
-      "cube_gaps": null,
-      "prs": [
-        {
-          "number": 5378,
-          "title": "Add timed watering support for Sonoff SWV",
-          "updated_at": "2026-11-13",
-          "created_at": "2026-09-25",
-          "url": "https://github.com/zigpy/zha-device-handlers/pull/5378",
-          "why_open": "Awaiting maintainer review",
-          "days_open": 92,
-          "mergeable_state": "blocked",
-          "draft": false
-        },
-        {
-          "number": 5114,
-          "title": "Add SONOFF SWV smart water valve (SWV-ZFE/ZFU/ZNE/ZNU)",
-          "updated_at": "2026-10-01",
-          "created_at": "2026-06-23",
-          "url": "https://github.com/zigpy/zha-device-handlers/pull/5114",
-          "why_open": "Awaiting maintainer review",
-          "days_open": 186,
-          "mergeable_state": "blocked",
-          "draft": false
-        }
-      ],
-      "issues": [
-        {
-          "number": 4340,
-          "title": "[Device Support Request] Sonoff SWV Smart Water Valve - timer function",
-          "updated_at": "2026-12-13",
-          "created_at": "2025-09-11",
-          "url": "https://github.com/zigpy/zha-device-handlers/issues/4340"
-        },
-        {
-          "number": 3298,
-          "title": "[Device Support Request] Sonoff SWV-BSP Smart Water Valve",
-          "updated_at": "2026-08-11",
-          "created_at": "2024-08-11",
-          "url": "https://github.com/zigpy/zha-device-handlers/issues/3298"
-        }
-      ]
     },
     {
       "model": "SWV-ZF2",
@@ -1762,8 +3078,58 @@
       "category": "device",
       "needs_quirk": true,
       "first_seen": null,
+      "ha_since": null,
       "cube_capabilities": null,
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Flow",
+        "Battery",
+        "Switch (1 endpoint)",
+        "Switch (2 endpoint)",
+        "Child lock",
+        "Valve abnormal state",
+        "Water flow unit",
+        "Irrigation duration",
+        "Irrigation mode",
+        "Irrigation amount",
+        "Fail safe",
+        "Irrigation plan settings (composite, 1 endpoint)",
+        "Irrigation plan settings (composite, 2 endpoint)",
+        "Irrigation plan report (composite, 1 endpoint)",
+        "Irrigation plan report (composite, 2 endpoint)",
+        "Irrigation plan remove (composite, 1 endpoint)",
+        "Irrigation plan remove (composite, 2 endpoint)",
+        "Irrigation plan removed report (numeric, 1 endpoint)",
+        "Irrigation plan removed report (numeric, 2 endpoint)",
+        "Irrigation schedule status (composite, 1 endpoint)",
+        "Irrigation schedule status (composite, 2 endpoint)",
+        "Actual irrigation amount (numeric, 1 endpoint)",
+        "Actual irrigation amount (numeric, 2 endpoint)",
+        "Rain delay",
+        "Rain delay end datetime",
+        "Seasonal watering adjustment",
+        "Valve alarm settings",
+        "Real time irrigation duration (numeric, 1 endpoint)",
+        "Real time irrigation duration (numeric, 2 endpoint)",
+        "Real time irrigation volume",
+        "Hour irrigation duration (numeric, 1 endpoint)",
+        "Hour irrigation duration (numeric, 2 endpoint)",
+        "Hour irrigation volume",
+        "24 hours records",
+        "30 days records",
+        "180 days records",
+        "Read irrigation history"
+      ],
+      "gap_hints": {
+        "Valve abnormal state": [
+          "#5110"
+        ],
+        "Water flow unit": [
+          "#5110"
+        ],
+        "Valve alarm settings": [
+          "#5110"
+        ]
+      },
       "prs": [
         {
           "number": 5110,
@@ -1771,10 +3137,25 @@
           "updated_at": "2026-07-30",
           "created_at": "2026-06-22",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/5110",
+          "labels": [
+            "new quirk",
+            "bot: needs changes",
+            "bot: 2.0 migration needed",
+            "bot: huge PR",
+            "bot: needs maintainer"
+          ],
           "why_open": "Awaiting maintainer review",
           "days_open": 187,
           "mergeable_state": "blocked",
-          "draft": false
+          "draft": false,
+          "author": "yezi289",
+          "comments": 2,
+          "approvals": 0,
+          "changes_requested": 0,
+          "last_activity_at": "2026-07-30",
+          "last_activity_by": "yezi289",
+          "last_activity_is_author": true,
+          "days_since_activity": 149
         }
       ],
       "issues": []
@@ -1787,8 +3168,92 @@
       "category": "device",
       "needs_quirk": true,
       "first_seen": null,
+      "ha_since": null,
       "cube_capabilities": null,
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Battery",
+        "Switch",
+        "Child lock",
+        "Valve abnormal state",
+        "Water flow unit",
+        "Irrigation duration",
+        "Irrigation mode",
+        "Irrigation amount",
+        "Fail safe",
+        "Irrigation plan settings",
+        "Irrigation plan report",
+        "Irrigation plan remove",
+        "Irrigation schedule status",
+        "Actual irrigation amount",
+        "Rain delay",
+        "Rain delay end datetime",
+        "Seasonal watering adjustment",
+        "Valve alarm settings",
+        "Real time irrigation duration",
+        "Real time irrigation volume",
+        "Hour irrigation duration",
+        "Hour irrigation volume",
+        "24 hours records",
+        "30 days records",
+        "180 days records",
+        "Read irrigation history"
+      ],
+      "gap_hints": {
+        "Valve abnormal state": [
+          "#4927",
+          "#5114",
+          "#5258"
+        ],
+        "Water flow unit": [
+          "#4927",
+          "#5114",
+          "#5258"
+        ],
+        "Irrigation duration": [
+          "#5434"
+        ],
+        "Irrigation mode": [
+          "#5434"
+        ],
+        "Irrigation amount": [
+          "#5434"
+        ],
+        "Irrigation plan settings": [
+          "#5434"
+        ],
+        "Irrigation plan report": [
+          "#5434"
+        ],
+        "Irrigation plan remove": [
+          "#5434"
+        ],
+        "Irrigation schedule status": [
+          "#5434"
+        ],
+        "Actual irrigation amount": [
+          "#5434"
+        ],
+        "Valve alarm settings": [
+          "#4927",
+          "#5114",
+          "#5258"
+        ],
+        "Real time irrigation duration": [
+          "#5434"
+        ],
+        "Real time irrigation volume": [
+          "#5434"
+        ],
+        "Hour irrigation duration": [
+          "#5434"
+        ],
+        "Hour irrigation volume": [
+          "#5434"
+        ],
+        "Read irrigation history": [
+          "#5434"
+        ]
+      },
       "prs": [
         {
           "number": 4927,
@@ -1796,10 +3261,25 @@
           "updated_at": "2026-12-02",
           "created_at": "2026-04-16",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/4927",
+          "labels": [
+            "new quirk",
+            "bot: needs changes",
+            "bot: 2.0 migration needed",
+            "bot: huge PR",
+            "bot: needs maintainer"
+          ],
           "why_open": "Awaiting maintainer review",
           "days_open": 254,
           "mergeable_state": "blocked",
-          "draft": false
+          "draft": false,
+          "author": "FraserKillip",
+          "comments": 33,
+          "approvals": 0,
+          "changes_requested": 0,
+          "last_activity_at": "2026-09-28",
+          "last_activity_by": "lboue",
+          "last_activity_is_author": false,
+          "days_since_activity": 89
         },
         {
           "number": 5114,
@@ -1807,10 +3287,25 @@
           "updated_at": "2026-10-01",
           "created_at": "2026-06-23",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/5114",
+          "labels": [
+            "new quirk",
+            "bot: needs changes",
+            "bot: 2.0 migration needed",
+            "bot: huge PR",
+            "bot: needs maintainer"
+          ],
           "why_open": "Awaiting maintainer review",
           "days_open": 186,
           "mergeable_state": "blocked",
-          "draft": false
+          "draft": false,
+          "author": "laity-w-sudo",
+          "comments": 6,
+          "approvals": 0,
+          "changes_requested": 0,
+          "last_activity_at": "2026-10-01",
+          "last_activity_by": "RecklessMaker",
+          "last_activity_is_author": false,
+          "days_since_activity": 86
         },
         {
           "number": 5258,
@@ -1818,10 +3313,24 @@
           "updated_at": "2026-08-17",
           "created_at": "2026-08-17",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/5258",
+          "labels": [
+            "new quirk",
+            "bot: needs changes",
+            "bot: 2.0 migration done",
+            "bot: needs maintainer"
+          ],
           "why_open": "Merge conflicts",
           "days_open": 131,
           "mergeable_state": "dirty",
-          "draft": false
+          "draft": false,
+          "author": "joel",
+          "comments": 1,
+          "approvals": 0,
+          "changes_requested": 0,
+          "last_activity_at": "2026-08-17",
+          "last_activity_by": "codecov[bot]",
+          "last_activity_is_author": false,
+          "days_since_activity": 131
         }
       ],
       "issues": [
@@ -1830,7 +3339,10 @@
           "title": "[Device Support Request] SONOFF SWV-ZFE – Support device-native irrigation timer in ZHA",
           "updated_at": "2026-10-10",
           "created_at": "2026-10-10",
-          "url": "https://github.com/zigpy/zha-device-handlers/issues/5434"
+          "url": "https://github.com/zigpy/zha-device-handlers/issues/5434",
+          "labels": [
+            "device support request"
+          ]
         }
       ]
     },
@@ -1842,8 +3354,47 @@
       "category": "device",
       "needs_quirk": true,
       "first_seen": null,
+      "ha_since": null,
       "cube_capabilities": null,
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Battery",
+        "Switch",
+        "Child lock",
+        "Valve abnormal state",
+        "Water flow unit",
+        "Irrigation duration",
+        "Irrigation mode",
+        "Irrigation amount",
+        "Fail safe",
+        "Irrigation plan settings",
+        "Irrigation plan report",
+        "Irrigation plan remove",
+        "Irrigation schedule status",
+        "Actual irrigation amount",
+        "Rain delay",
+        "Rain delay end datetime",
+        "Seasonal watering adjustment",
+        "Valve alarm settings",
+        "Real time irrigation duration",
+        "Real time irrigation volume",
+        "Hour irrigation duration",
+        "Hour irrigation volume",
+        "24 hours records",
+        "30 days records",
+        "180 days records",
+        "Read irrigation history"
+      ],
+      "gap_hints": {
+        "Valve abnormal state": [
+          "#5258"
+        ],
+        "Water flow unit": [
+          "#5258"
+        ],
+        "Valve alarm settings": [
+          "#5258"
+        ]
+      },
       "prs": [
         {
           "number": 5258,
@@ -1851,10 +3402,24 @@
           "updated_at": "2026-08-17",
           "created_at": "2026-08-17",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/5258",
+          "labels": [
+            "new quirk",
+            "bot: needs changes",
+            "bot: 2.0 migration done",
+            "bot: needs maintainer"
+          ],
           "why_open": "Merge conflicts",
           "days_open": 131,
           "mergeable_state": "dirty",
-          "draft": false
+          "draft": false,
+          "author": "joel",
+          "comments": 1,
+          "approvals": 0,
+          "changes_requested": 0,
+          "last_activity_at": "2026-08-17",
+          "last_activity_by": "codecov[bot]",
+          "last_activity_is_author": false,
+          "days_since_activity": 131
         }
       ],
       "issues": []
@@ -1867,8 +3432,28 @@
       "category": "device",
       "needs_quirk": true,
       "first_seen": null,
+      "ha_since": null,
       "cube_capabilities": null,
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Battery",
+        "Switch",
+        "Child lock",
+        "Irrigation duration",
+        "Irrigation plan settings",
+        "Irrigation plan report",
+        "Irrigation plan remove",
+        "Irrigation schedule status",
+        "Rain delay",
+        "Rain delay end datetime",
+        "Seasonal watering adjustment",
+        "Real time irrigation duration",
+        "Hour irrigation duration",
+        "24 hours records",
+        "30 days records",
+        "180 days records",
+        "Read irrigation history"
+      ],
+      "gap_hints": null,
       "prs": [],
       "issues": []
     },
@@ -1880,8 +3465,28 @@
       "category": "device",
       "needs_quirk": true,
       "first_seen": null,
+      "ha_since": null,
       "cube_capabilities": null,
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Battery",
+        "Switch",
+        "Child lock",
+        "Irrigation duration",
+        "Irrigation plan settings",
+        "Irrigation plan report",
+        "Irrigation plan remove",
+        "Irrigation schedule status",
+        "Rain delay",
+        "Rain delay end datetime",
+        "Seasonal watering adjustment",
+        "Real time irrigation duration",
+        "Hour irrigation duration",
+        "24 hours records",
+        "30 days records",
+        "180 days records",
+        "Read irrigation history"
+      ],
+      "gap_hints": null,
       "prs": [],
       "issues": []
     },
@@ -1893,6 +3498,7 @@
       "category": "device",
       "needs_quirk": false,
       "first_seen": null,
+      "ha_since": null,
       "cube_capabilities": [
         "battery",
         "contact",
@@ -1901,7 +3507,13 @@
         "rssi",
         "temperature"
       ],
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Battery",
+        "Temperature",
+        "Humidity",
+        "Voltage"
+      ],
+      "gap_hints": null,
       "prs": [],
       "issues": []
     },
@@ -1916,8 +3528,10 @@
         "version": "0.0.131",
         "date": "2025-01-28"
       },
+      "ha_since": "2025.2.0",
       "cube_capabilities": null,
-      "cube_gaps": null,
+      "z2m_exposes": null,
+      "gap_hints": null,
       "prs": [],
       "issues": []
     },
@@ -1929,8 +3543,51 @@
       "category": "device",
       "needs_quirk": true,
       "first_seen": null,
+      "ha_since": null,
       "cube_capabilities": null,
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Climate",
+        "Child lock",
+        "Open window",
+        "Open window detected",
+        "Frost protection temperature",
+        "Schedule active group",
+        "Schedule group to edit",
+        "Weekly schedule sunday",
+        "Weekly schedule monday",
+        "Weekly schedule tuesday",
+        "Weekly schedule wednesday",
+        "Weekly schedule thursday",
+        "Weekly schedule friday",
+        "Weekly schedule saturday",
+        "Temporary mode mode",
+        "Temporary mode duration",
+        "Temporary mode target temperature",
+        "Temperature sensor",
+        "External temperature",
+        "Minimum heating start threshold",
+        "Maximum heating stop threshold",
+        "Hydronic underfloor heating relay output",
+        "Boiler dry contact output",
+        "NTC temperature",
+        "NTC sensor status",
+        "NTC overheat protection",
+        "NTC overheat protection temperature",
+        "Radar detection",
+        "Radar sensitivity",
+        "Radar do not disturb",
+        "Radar do not disturb period",
+        "Standby brightness",
+        "Active brightness",
+        "Night mode",
+        "Night mode period",
+        "Night brightness",
+        "Bluetooth pairing",
+        "Read temperature control history",
+        "Temperature control history",
+        "Factory reset"
+      ],
+      "gap_hints": null,
       "prs": [
         {
           "number": 5201,
@@ -1938,10 +3595,25 @@
           "updated_at": "2026-12-20",
           "created_at": "2026-07-24",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/5201",
+          "labels": [
+            "new quirk",
+            "bot: needs changes",
+            "bot: 2.0 migration done",
+            "bot: huge PR",
+            "bot: needs maintainer"
+          ],
           "why_open": "Awaiting maintainer review",
           "days_open": 155,
           "mergeable_state": "blocked",
-          "draft": false
+          "draft": false,
+          "author": "viys",
+          "comments": 29,
+          "approvals": 0,
+          "changes_requested": 0,
+          "last_activity_at": "2026-12-20",
+          "last_activity_by": "jeverley",
+          "last_activity_is_author": false,
+          "days_since_activity": 6
         }
       ],
       "issues": [
@@ -1950,7 +3622,11 @@
           "title": "Wandthermostat Sonoff TP-WGZBA Home Assitant ZHA Custom",
           "updated_at": "2026-12-11",
           "created_at": "2026-12-11",
-          "url": "https://github.com/zigpy/zha-device-handlers/issues/5979"
+          "url": "https://github.com/zigpy/zha-device-handlers/issues/5979",
+          "labels": [
+            "custom quirk available",
+            "bot: PR open"
+          ]
         }
       ]
     },
@@ -1962,8 +3638,70 @@
       "category": "device",
       "needs_quirk": true,
       "first_seen": null,
+      "ha_since": null,
       "cube_capabilities": null,
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Climate",
+        "Battery",
+        "Fault status",
+        "Screen orientation",
+        "Child lock",
+        "Open window",
+        "Frost protection temperature",
+        "Temperature sensor",
+        "External temperature",
+        "Idle steps",
+        "Closing steps",
+        "Valve opening limit voltage",
+        "Valve closing limit voltage",
+        "Valve motor running voltage",
+        "Heating valve position",
+        "Idle valve position",
+        "Temperature accuracy",
+        "Smart temperature control",
+        "Temporary mode mode",
+        "Temporary mode duration",
+        "Temporary mode target temperature",
+        "Low battery valve state",
+        "Schedule active group",
+        "Schedule group to edit",
+        "Weekly schedule sunday",
+        "Weekly schedule monday",
+        "Weekly schedule tuesday",
+        "Weekly schedule wednesday",
+        "Weekly schedule thursday",
+        "Weekly schedule friday",
+        "Weekly schedule saturday",
+        "Thermostat Linkage",
+        "Thermostat Linkage Target Temperature",
+        "Open window detected",
+        "Heat percentage hour",
+        "Valve travel calibration",
+        "Motor travel calibration status"
+      ],
+      "gap_hints": {
+        "Valve opening limit voltage": [
+          "#5740"
+        ],
+        "Valve closing limit voltage": [
+          "#5740"
+        ],
+        "Valve motor running voltage": [
+          "#5740"
+        ],
+        "Heating valve position": [
+          "#5740"
+        ],
+        "Idle valve position": [
+          "#5740"
+        ],
+        "Low battery valve state": [
+          "#5740"
+        ],
+        "Valve travel calibration": [
+          "#5740"
+        ]
+      },
       "prs": [
         {
           "number": 6015,
@@ -1971,10 +3709,26 @@
           "updated_at": "2026-12-21",
           "created_at": "2026-12-16",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/6015",
+          "labels": [
+            "new quirk",
+            "bot: nearly ready",
+            "bot: 2.0 migration done",
+            "bot: huge PR",
+            "bot: needs maintainer",
+            "bot-watch: review"
+          ],
           "why_open": "Awaiting maintainer review",
           "days_open": 10,
           "mergeable_state": "blocked",
-          "draft": false
+          "draft": false,
+          "author": "3jam3",
+          "comments": 24,
+          "approvals": 0,
+          "changes_requested": 0,
+          "last_activity_at": "2026-12-21",
+          "last_activity_by": "3jam3",
+          "last_activity_is_author": true,
+          "days_since_activity": 5
         },
         {
           "number": 5740,
@@ -1982,10 +3736,25 @@
           "updated_at": "2026-12-21",
           "created_at": "2026-11-17",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/5740",
+          "labels": [
+            "new quirk",
+            "bot: needs changes",
+            "bot: 2.0 migration needed",
+            "bot: huge PR",
+            "bot: needs maintainer"
+          ],
           "why_open": "Awaiting maintainer review",
           "days_open": 39,
           "mergeable_state": "blocked",
-          "draft": false
+          "draft": false,
+          "author": "xiaoliu0001",
+          "comments": 8,
+          "approvals": 0,
+          "changes_requested": 0,
+          "last_activity_at": "2026-12-21",
+          "last_activity_by": "3jam3",
+          "last_activity_is_author": false,
+          "days_since_activity": 5
         }
       ],
       "issues": []
@@ -2001,8 +3770,52 @@
         "version": "2.4.0",
         "date": "2026-10-28"
       },
+      "ha_since": "2026.11.0",
       "cube_capabilities": null,
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Climate",
+        "Battery",
+        "Fault status",
+        "Screen direction",
+        "Child lock",
+        "Open window",
+        "Frost protection temperature",
+        "Temperature sensor",
+        "External temperature",
+        "Idle steps",
+        "Closing steps",
+        "Valve opening limit voltage",
+        "Valve closing limit voltage",
+        "Valve motor running voltage",
+        "Heating valve position",
+        "Idle valve position",
+        "Temperature accuracy",
+        "Smart temperature control",
+        "Temporary mode mode",
+        "Temporary mode duration",
+        "Temporary mode target temperature",
+        "Low battery valve state",
+        "Schedule active group",
+        "Schedule group to edit",
+        "Weekly schedule sunday",
+        "Weekly schedule monday",
+        "Weekly schedule tuesday",
+        "Weekly schedule wednesday",
+        "Weekly schedule thursday",
+        "Weekly schedule friday",
+        "Weekly schedule saturday",
+        "Thermostat Linkage",
+        "Thermostat Linkage Target Temperature",
+        "Open window detected",
+        "Heat percentage hour",
+        "Valve travel calibration",
+        "Motor travel calibration status",
+        "Bluetooth pairing",
+        "Bluetooth pairing status",
+        "Read temperature control history",
+        "Temperature control history"
+      ],
+      "gap_hints": null,
       "prs": [
         {
           "number": 5234,
@@ -2010,10 +3823,25 @@
           "updated_at": "2026-12-24",
           "created_at": "2026-08-07",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/5234",
+          "labels": [
+            "new quirk",
+            "bot: needs changes",
+            "bot: 2.0 migration done",
+            "bot: huge PR",
+            "bot: needs maintainer"
+          ],
           "why_open": "Awaiting maintainer review",
           "days_open": 141,
           "mergeable_state": "blocked",
-          "draft": false
+          "draft": false,
+          "author": "QuAnnan2019",
+          "comments": 57,
+          "approvals": 0,
+          "changes_requested": 0,
+          "last_activity_at": "2026-12-21",
+          "last_activity_by": "3jam3",
+          "last_activity_is_author": false,
+          "days_since_activity": 5
         },
         {
           "number": 5667,
@@ -2021,10 +3849,24 @@
           "updated_at": "2026-11-28",
           "created_at": "2026-11-06",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/5667",
+          "labels": [
+            "enhancement",
+            "bot: nearly ready",
+            "bot: 2.0 migration done",
+            "bot: needs maintainer"
+          ],
           "why_open": "Awaiting maintainer review",
           "days_open": 50,
           "mergeable_state": "blocked",
-          "draft": false
+          "draft": false,
+          "author": "march42",
+          "comments": 4,
+          "approvals": 0,
+          "changes_requested": 0,
+          "last_activity_at": "2026-11-28",
+          "last_activity_by": "march42",
+          "last_activity_is_author": true,
+          "days_since_activity": 28
         }
       ],
       "issues": []
@@ -2040,6 +3882,7 @@
         "version": "0.0.125",
         "date": "2024-11-27"
       },
+      "ha_since": "2024.12.0",
       "cube_capabilities": [
         "battery",
         "child-lock",
@@ -2057,10 +3900,77 @@
         "thermostat/thermostat-mode",
         "window-detection"
       ],
-      "cube_gaps": {
+      "z2m_exposes": [
+        "Climate",
+        "Battery",
+        "Timer mode target temp",
+        "Temporary mode duration",
+        "Temporary mode",
+        "Child lock",
+        "Open window",
+        "Frost protection temperature",
+        "Temperature sensor",
+        "External temperature",
+        "Idle steps",
+        "Closing steps",
+        "Valve opening limit voltage",
+        "Valve closing limit voltage",
+        "Valve motor running voltage",
+        "Valve opening degree",
+        "Valve closing degree",
+        "Temperature accuracy",
+        "Weekly schedule sunday",
+        "Weekly schedule monday",
+        "Weekly schedule tuesday",
+        "Weekly schedule wednesday",
+        "Weekly schedule thursday",
+        "Weekly schedule friday",
+        "Weekly schedule saturday",
+        "Smart temperature control",
+        "Screen orientation"
+      ],
+      "gap_hints": {
         "thermostat/adaptive-recovery-status": [
           "#5866",
           "#5868"
+        ],
+        "Valve opening limit voltage": [
+          "#4792",
+          "#5839"
+        ],
+        "Valve closing limit voltage": [
+          "#4792",
+          "#5839"
+        ],
+        "Valve motor running voltage": [
+          "#5839"
+        ],
+        "Valve opening degree": [
+          "#5839"
+        ],
+        "Valve closing degree": [
+          "#5839"
+        ],
+        "Weekly schedule sunday": [
+          "#5900"
+        ],
+        "Weekly schedule monday": [
+          "#5900"
+        ],
+        "Weekly schedule tuesday": [
+          "#5900"
+        ],
+        "Weekly schedule wednesday": [
+          "#5900"
+        ],
+        "Weekly schedule thursday": [
+          "#5900"
+        ],
+        "Weekly schedule friday": [
+          "#5900"
+        ],
+        "Weekly schedule saturday": [
+          "#5900"
         ]
       },
       "prs": [
@@ -2070,10 +3980,25 @@
           "updated_at": "2026-12-05",
           "created_at": "2026-12-04",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/5900",
+          "labels": [
+            "enhancement",
+            "bot: ready",
+            "bot: 2.0 migration done",
+            "bot: needs maintainer",
+            "bot-watch: review"
+          ],
           "why_open": "Draft",
           "days_open": 22,
           "mergeable_state": "blocked",
-          "draft": true
+          "draft": true,
+          "author": "armellarcier",
+          "comments": 2,
+          "approvals": 0,
+          "changes_requested": 0,
+          "last_activity_at": "2026-12-05",
+          "last_activity_by": "armellarcier",
+          "last_activity_is_author": true,
+          "days_since_activity": 21
         },
         {
           "number": 5906,
@@ -2081,10 +4006,24 @@
           "updated_at": "2026-12-05",
           "created_at": "2026-12-05",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/5906",
+          "labels": [
+            "bugfix",
+            "bot: ready",
+            "bot: 2.0 migration done",
+            "bot-watch: review"
+          ],
           "why_open": "Approved — awaiting merge",
           "days_open": 21,
           "mergeable_state": "blocked",
-          "draft": false
+          "draft": false,
+          "author": "armellarcier",
+          "comments": 1,
+          "approvals": 1,
+          "changes_requested": 0,
+          "last_activity_at": "2026-12-05",
+          "last_activity_by": "codecov[bot]",
+          "last_activity_is_author": false,
+          "days_since_activity": 21
         },
         {
           "number": 5868,
@@ -2092,10 +4031,25 @@
           "updated_at": "2026-11-30",
           "created_at": "2026-11-30",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/5868",
+          "labels": [
+            "bugfix",
+            "bot: ready",
+            "bot: 2.0 migration done",
+            "bot: unrequested PR",
+            "bot-watch: fix"
+          ],
           "why_open": "Draft",
           "days_open": 26,
           "mergeable_state": "blocked",
-          "draft": true
+          "draft": true,
+          "author": "zigpy-review-bot",
+          "comments": 1,
+          "approvals": 0,
+          "changes_requested": 0,
+          "last_activity_at": "2026-11-30",
+          "last_activity_by": "codecov[bot]",
+          "last_activity_is_author": false,
+          "days_since_activity": 26
         },
         {
           "number": 5667,
@@ -2103,10 +4057,24 @@
           "updated_at": "2026-11-28",
           "created_at": "2026-11-06",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/5667",
+          "labels": [
+            "enhancement",
+            "bot: nearly ready",
+            "bot: 2.0 migration done",
+            "bot: needs maintainer"
+          ],
           "why_open": "Awaiting maintainer review",
           "days_open": 50,
           "mergeable_state": "blocked",
-          "draft": false
+          "draft": false,
+          "author": "march42",
+          "comments": 4,
+          "approvals": 0,
+          "changes_requested": 0,
+          "last_activity_at": "2026-11-28",
+          "last_activity_by": "march42",
+          "last_activity_is_author": true,
+          "days_since_activity": 28
         },
         {
           "number": 4792,
@@ -2114,10 +4082,22 @@
           "updated_at": "2026-08-01",
           "created_at": "2026-02-27",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/4792",
+          "labels": [
+            "bot: 2.0 migration needed",
+            "bot: unclear"
+          ],
           "why_open": "Draft",
           "days_open": 302,
           "mergeable_state": "dirty",
-          "draft": true
+          "draft": true,
+          "author": "TheJulianJES",
+          "comments": 2,
+          "approvals": 0,
+          "changes_requested": 0,
+          "last_activity_at": "2026-03-04",
+          "last_activity_by": "TheJulianJES",
+          "last_activity_is_author": true,
+          "days_since_activity": 297
         }
       ],
       "issues": [
@@ -2126,28 +4106,44 @@
           "title": "[Feature request] Sonoff TRVZB: expose valve calibration trigger and display error code (F0-F5)",
           "updated_at": "2026-12-08",
           "created_at": "2026-11-26",
-          "url": "https://github.com/zigpy/zha-device-handlers/issues/5839"
+          "url": "https://github.com/zigpy/zha-device-handlers/issues/5839",
+          "labels": []
         },
         {
           "number": 5866,
           "title": "[BUG] Sonoff TRVZB: adaptive mode switch has no effect on firmware 1.4.9 (0x00001409), device uses 0x6013 now",
           "updated_at": "2026-12-06",
           "created_at": "2026-11-30",
-          "url": "https://github.com/zigpy/zha-device-handlers/issues/5866"
+          "url": "https://github.com/zigpy/zha-device-handlers/issues/5866",
+          "labels": [
+            "support",
+            "bot: needs maintainer",
+            "bot: likely invalid"
+          ]
         },
         {
           "number": 5905,
           "title": "[BUG] Sonoff TRVZB is 2 days behind in the week: it expects the time in seconds since 1970",
           "updated_at": "2026-12-05",
           "created_at": "2026-12-05",
-          "url": "https://github.com/zigpy/zha-device-handlers/issues/5905"
+          "url": "https://github.com/zigpy/zha-device-handlers/issues/5905",
+          "labels": [
+            "waiting for reply",
+            "bot: PR open"
+          ]
         },
         {
           "number": 4623,
           "title": "[BUG] Sonoff TRVZB (FW 1.4.1) missing \"heat\" in hvac_modes (ZHA)",
           "updated_at": "2026-10-29",
           "created_at": "2026-01-06",
-          "url": "https://github.com/zigpy/zha-device-handlers/issues/4623"
+          "url": "https://github.com/zigpy/zha-device-handlers/issues/4623",
+          "labels": [
+            "waiting for reply",
+            "ZHA lib",
+            "possible bug",
+            "bot: likely invalid"
+          ]
         }
       ]
     },
@@ -2159,13 +4155,15 @@
       "category": "device",
       "needs_quirk": false,
       "first_seen": null,
+      "ha_since": null,
       "cube_capabilities": [
         "battery",
         "lqi",
         "press",
         "rssi"
       ],
-      "cube_gaps": null,
+      "z2m_exposes": null,
+      "gap_hints": null,
       "prs": [],
       "issues": []
     },
@@ -2180,6 +4178,7 @@
         "version": "0.0.61",
         "date": "2021-09-13"
       },
+      "ha_since": "2021.10.0",
       "cube_capabilities": [
         "battery",
         "humidity",
@@ -2188,7 +4187,8 @@
         "rssi",
         "temperature"
       ],
-      "cube_gaps": null,
+      "z2m_exposes": null,
+      "gap_hints": null,
       "prs": [],
       "issues": []
     },
@@ -2200,13 +4200,17 @@
       "category": "device",
       "needs_quirk": false,
       "first_seen": null,
+      "ha_since": null,
       "cube_capabilities": [
         "lqi",
         "power",
         "rssi",
         "startup"
       ],
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Switch"
+      ],
+      "gap_hints": null,
       "prs": [],
       "issues": []
     },
@@ -2218,6 +4222,7 @@
       "category": "device",
       "needs_quirk": false,
       "first_seen": null,
+      "ha_since": null,
       "cube_capabilities": [
         "battery",
         "lqi",
@@ -2227,53 +4232,13 @@
         "percentage",
         "rssi"
       ],
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Cover",
+        "Battery"
+      ],
+      "gap_hints": null,
       "prs": [],
       "issues": []
-    },
-    {
-      "model": "ZBM5 (family)",
-      "status": "pr",
-      "in_dev": false,
-      "description": "",
-      "category": "device",
-      "needs_quirk": false,
-      "first_seen": null,
-      "cube_capabilities": null,
-      "cube_gaps": null,
-      "prs": [
-        {
-          "number": 5891,
-          "title": "Add fast click switch and double/long press triggers to SONOFF ZBM5",
-          "updated_at": "2026-12-15",
-          "created_at": "2026-12-03",
-          "url": "https://github.com/zigpy/zha-device-handlers/pull/5891",
-          "why_open": "Awaiting maintainer review",
-          "days_open": 23,
-          "mergeable_state": "blocked",
-          "draft": false
-        },
-        {
-          "number": 5149,
-          "title": "Add network LED for Sonoff ZBM5 switches",
-          "updated_at": "2026-11-06",
-          "created_at": "2026-07-05",
-          "url": "https://github.com/zigpy/zha-device-handlers/pull/5149",
-          "why_open": "Merge conflicts",
-          "days_open": 174,
-          "mergeable_state": "dirty",
-          "draft": false
-        }
-      ],
-      "issues": [
-        {
-          "number": 5915,
-          "title": "[Device Support Request] SONOFF ZBM5 - New features in firmware v1.0.9 and newer",
-          "updated_at": "2026-12-18",
-          "created_at": "2026-12-07",
-          "url": "https://github.com/zigpy/zha-device-handlers/issues/5915"
-        }
-      ]
     },
     {
       "model": "ZBM5-1C-120",
@@ -2286,6 +4251,7 @@
         "version": "1.1.0",
         "date": "2026-03-25"
       },
+      "ha_since": "2026.4.0",
       "cube_capabilities": [
         "external",
         "fault",
@@ -2297,7 +4263,15 @@
         "startup",
         "wire"
       ],
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Switch",
+        "Power-on behavior",
+        "Device work mode",
+        "Network indicator",
+        "Detach relay mode",
+        "Action"
+      ],
+      "gap_hints": null,
       "prs": [],
       "issues": []
     },
@@ -2312,8 +4286,10 @@
         "version": "1.1.0",
         "date": "2026-03-25"
       },
+      "ha_since": "2026.4.0",
       "cube_capabilities": null,
-      "cube_gaps": null,
+      "z2m_exposes": null,
+      "gap_hints": null,
       "prs": [],
       "issues": []
     },
@@ -2328,6 +4304,7 @@
         "version": "1.1.0",
         "date": "2026-03-25"
       },
+      "ha_since": "2026.4.0",
       "cube_capabilities": [
         "fault",
         "lqi",
@@ -2346,7 +4323,17 @@
         "toggle/l2",
         "wire"
       ],
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Switch (l1 endpoint)",
+        "Switch (l2 endpoint)",
+        "Power-on behavior (enum, l1 endpoint)",
+        "Power-on behavior (enum, l2 endpoint)",
+        "Device work mode",
+        "Network indicator",
+        "Detach relay mode",
+        "Action"
+      ],
+      "gap_hints": null,
       "prs": [],
       "issues": []
     },
@@ -2361,8 +4348,10 @@
         "version": "1.1.0",
         "date": "2026-03-25"
       },
+      "ha_since": "2026.4.0",
       "cube_capabilities": null,
-      "cube_gaps": null,
+      "z2m_exposes": null,
+      "gap_hints": null,
       "prs": [],
       "issues": []
     },
@@ -2377,6 +4366,7 @@
         "version": "1.1.0",
         "date": "2026-03-25"
       },
+      "ha_since": "2026.4.0",
       "cube_capabilities": [
         "fault",
         "lqi",
@@ -2400,7 +4390,19 @@
         "toggle/l3",
         "wire"
       ],
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Switch (l1 endpoint)",
+        "Switch (l2 endpoint)",
+        "Switch (l3 endpoint)",
+        "Power-on behavior (enum, l1 endpoint)",
+        "Power-on behavior (enum, l2 endpoint)",
+        "Power-on behavior (enum, l3 endpoint)",
+        "Device work mode",
+        "Network indicator",
+        "Detach relay mode",
+        "Action"
+      ],
+      "gap_hints": null,
       "prs": [],
       "issues": []
     },
@@ -2415,8 +4417,10 @@
         "version": "1.1.0",
         "date": "2026-03-25"
       },
+      "ha_since": "2026.4.0",
       "cube_capabilities": null,
-      "cube_gaps": null,
+      "z2m_exposes": null,
+      "gap_hints": null,
       "prs": [],
       "issues": []
     },
@@ -2428,13 +4432,18 @@
       "category": "device",
       "needs_quirk": false,
       "first_seen": null,
+      "ha_since": null,
       "cube_capabilities": [
         "lqi",
         "power",
         "rssi",
         "startup"
       ],
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Switch",
+        "Power-on behavior"
+      ],
+      "gap_hints": null,
       "prs": [],
       "issues": []
     },
@@ -2449,13 +4458,24 @@
         "version": "2.3.0",
         "date": "2026-09-29"
       },
+      "ha_since": "2026.10.0",
       "cube_capabilities": [
         "lqi",
         "power",
         "rssi",
         "startup"
       ],
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Switch",
+        "Power-on behavior",
+        "External trigger mode"
+      ],
+      "gap_hints": {
+        "External trigger mode": [
+          "#5704",
+          "#5780"
+        ]
+      },
       "prs": [
         {
           "number": 5704,
@@ -2463,10 +4483,24 @@
           "updated_at": "2026-12-02",
           "created_at": "2026-11-12",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/5704",
+          "labels": [
+            "enhancement",
+            "bot: needs changes",
+            "bot: 2.0 migration done",
+            "bot: needs maintainer"
+          ],
           "why_open": "Awaiting maintainer review",
           "days_open": 44,
           "mergeable_state": "blocked",
-          "draft": false
+          "draft": false,
+          "author": "z-qj",
+          "comments": 3,
+          "approvals": 0,
+          "changes_requested": 0,
+          "last_activity_at": "2026-11-13",
+          "last_activity_by": "z-qj",
+          "last_activity_is_author": true,
+          "days_since_activity": 43
         },
         {
           "number": 5780,
@@ -2474,10 +4508,24 @@
           "updated_at": "2026-11-22",
           "created_at": "2026-11-22",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/5780",
+          "labels": [
+            "enhancement",
+            "bot: ready",
+            "bot: 2.0 migration done",
+            "bot: needs maintainer"
+          ],
           "why_open": "Awaiting maintainer review",
           "days_open": 34,
           "mergeable_state": "blocked",
-          "draft": false
+          "draft": false,
+          "author": "soosp",
+          "comments": 1,
+          "approvals": 0,
+          "changes_requested": 0,
+          "last_activity_at": "2026-11-22",
+          "last_activity_by": "codecov[bot]",
+          "last_activity_is_author": false,
+          "days_since_activity": 34
         }
       ],
       "issues": [
@@ -2486,7 +4534,10 @@
           "title": "[Device Support Request] Add quirk for Sonoff ZBMINIL2",
           "updated_at": "2026-04-04",
           "created_at": "2025-09-10",
-          "url": "https://github.com/zigpy/zha-device-handlers/issues/4338"
+          "url": "https://github.com/zigpy/zha-device-handlers/issues/4338",
+          "labels": [
+            "device support request"
+          ]
         }
       ]
     },
@@ -2501,6 +4552,7 @@
         "version": "0.0.125",
         "date": "2024-11-27"
       },
+      "ha_since": "2024.12.0",
       "cube_capabilities": [
         "inching",
         "lqi",
@@ -2512,9 +4564,31 @@
         "switch-mode",
         "transmit-power@boolean"
       ],
-      "cube_gaps": {
+      "z2m_exposes": [
+        "Switch",
+        "Power-on behavior",
+        "Network indicator",
+        "Turbo mode",
+        "Delayed power on state",
+        "Delayed power on time",
+        "Detach relay mode",
+        "External trigger mode",
+        "Inching control set",
+        "Action"
+      ],
+      "gap_hints": {
         "inching": [
           "#5135",
+          "#5317"
+        ],
+        "External trigger mode": [
+          "#4903"
+        ],
+        "Inching control set": [
+          "#5135",
+          "#5317"
+        ],
+        "Action": [
           "#5317"
         ]
       },
@@ -2525,10 +4599,24 @@
           "updated_at": "2026-12-26",
           "created_at": "2026-09-10",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/5317",
+          "labels": [
+            "enhancement",
+            "bot: needs changes",
+            "bot: 2.0 migration done",
+            "bot: needs maintainer"
+          ],
           "why_open": "Changes requested",
           "days_open": 107,
           "mergeable_state": "blocked",
-          "draft": false
+          "draft": false,
+          "author": "z-qj",
+          "comments": 3,
+          "approvals": 0,
+          "changes_requested": 1,
+          "last_activity_at": "2026-11-16",
+          "last_activity_by": "z-qj",
+          "last_activity_is_author": true,
+          "days_since_activity": 40
         },
         {
           "number": 5135,
@@ -2536,10 +4624,24 @@
           "updated_at": "2026-12-23",
           "created_at": "2026-06-30",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/5135",
-          "why_open": "Changes requested",
+          "labels": [
+            "enhancement",
+            "bot: ready",
+            "bot: 2.0 migration done",
+            "bot: needs maintainer"
+          ],
+          "why_open": "Approved — awaiting merge",
           "days_open": 179,
           "mergeable_state": "blocked",
-          "draft": false
+          "draft": false,
+          "author": "clemencov",
+          "comments": 4,
+          "approvals": 1,
+          "changes_requested": 0,
+          "last_activity_at": "2026-12-23",
+          "last_activity_by": "lysanntranvouez",
+          "last_activity_is_author": false,
+          "days_since_activity": 3
         },
         {
           "number": 4903,
@@ -2547,10 +4649,27 @@
           "updated_at": "2026-10-30",
           "created_at": "2026-04-05",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/4903",
+          "labels": [
+            "enhancement",
+            "breaking change",
+            "needs reviewer answer",
+            "bot: needs changes",
+            "bot: 2.0 migration done",
+            "bot: small PR",
+            "bot: needs maintainer"
+          ],
           "why_open": "Awaiting maintainer review",
           "days_open": 265,
           "mergeable_state": "blocked",
-          "draft": false
+          "draft": false,
+          "author": "uschindler",
+          "comments": 4,
+          "approvals": 0,
+          "changes_requested": 0,
+          "last_activity_at": "2026-07-06",
+          "last_activity_by": "uschindler",
+          "last_activity_is_author": true,
+          "days_since_activity": 173
         }
       ],
       "issues": []
@@ -2563,6 +4682,7 @@
       "category": "device",
       "needs_quirk": true,
       "first_seen": null,
+      "ha_since": null,
       "cube_capabilities": [
         "inching",
         "lqi",
@@ -2571,7 +4691,17 @@
         "startup",
         "transmit-power"
       ],
-      "cube_gaps": null,
+      "z2m_exposes": [
+        "Switch",
+        "Power-on behavior",
+        "Rf turbo mode",
+        "Inching control set"
+      ],
+      "gap_hints": {
+        "Rf turbo mode": [
+          "#5703"
+        ]
+      },
       "prs": [
         {
           "number": 5703,
@@ -2579,10 +4709,23 @@
           "updated_at": "2026-11-12",
           "created_at": "2026-11-12",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/5703",
+          "labels": [
+            "new quirk",
+            "bot: ready",
+            "bot: 2.0 migration done"
+          ],
           "why_open": "Awaiting maintainer review",
           "days_open": 44,
           "mergeable_state": "blocked",
-          "draft": false
+          "draft": false,
+          "author": "jabla",
+          "comments": 1,
+          "approvals": 0,
+          "changes_requested": 0,
+          "last_activity_at": "2026-11-12",
+          "last_activity_by": "codecov[bot]",
+          "last_activity_is_author": false,
+          "days_since_activity": 44
         }
       ],
       "issues": []

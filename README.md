@@ -1,96 +1,94 @@
 # SONOFF × ZHA — quirk status tracker
 
-**Last check:** 2026-12-26 19:14 UTC · zha-quirks `2.5.1` · dev branch `e8729f67bce1` · 53 open PRs · 25 open issues  
+![last check](dist/badge-last-check.svg) ![ZHA quirks](dist/badge-merged.svg) ![PR only](dist/badge-pr-only.svg) ![license](dist/badge-license.svg)
+
+**Last check:** 2026-12-26 23:34 UTC · zha-quirks `2.5.1` (ships with HA `2026.12.0`) · dev branch `e8729f67bce1` · 53 open PRs · 25 open issues  
 The tracker runs daily via GitHub Actions; the timestamp is stored in [`data/last_check.json`](data/last_check.json) and in `data/devices.json` (`last_checked_at`), so you can always tell how fresh the data is. Changes over time are in [CHANGELOG.md](CHANGELOG.md).
 
 ## Summary
 
 - **31** models ship a native quirk in ZHA.
-- **27** models exist only as open PRs (usable as custom quirks).
+- **25** models exist only as open PRs (usable as custom quirks).
 - **37** models known to Zigbee2MQTT have neither quirk nor PR: 27 are standard ZCL (no quirk needed), 4 look manufacturer-specific (would need a quirk), 6 are dongles/routers.
 - **12** supported models still have open PRs for missing features/fixes.
-- **43** models have a capability list from the eWeLink CUBE OS database; 3 of them have a CUBE capability mentioned by an open PR/issue (section 5).
+- **43** models have a capability list from eWeLink CUBE OS and **69** have exposes from Zigbee2MQTT; **21** have a reference capability mentioned by an open PR/issue (section 5).
 - No quirk does **not** mean incompatible.
 
 ## 1. Supported in ZHA (native quirk)
 
-| Model | Description | In ZHA since | Open PRs (features/fixes) |
-|---|---|---|---|
-| `CK-TLSR8656-SS5-01(7000)` | Wireless button | 1.0.0 (2026-02-25) | — |
-| `DS01` | Contact sensor | 0.0.110 (2024-01-30) | — |
-| `Dongle-LMG21_ZBRouter` | Dongle Lite Zigbee MG21 (EFR32MG21) with router firmware | 2.4.0 (2026-10-28) | — |
-| `MINI-ZB2GS` | Zigbee dual-channel smart switch | 1.1.0 (2026-03-25) | #6054, #5651, #4903 |
-| `MINI-ZB2GS-L` | Zigbee dual-channel smart switch | 1.2.0 (2026-04-29) | — |
-| `MINI-ZBD` | Zigbee smart switch | 1.2.0 (2026-04-29) | #5135 |
-| `MINI-ZBRBS` | Zigbee smart roller shutter switch | 1.1.0 (2026-03-25) | #5802 |
-| `S60ZBTPF` | Zigbee smart plug | 1.0.1 (2026-03-04) | #4075, #5289, #5068 |
-| `S60ZBTPG` | Zigbee smart plug | 1.0.1 (2026-03-04) | #4075, #5069 |
-| `SNZB-01M` | Four-way wireless button | 1.1.1 (2026-04-01) | #5889 |
-| `SNZB-01P` | Wireless button | 0.0.108 (2023-12-20) | — |
-| `SNZB-02D` | Temperature and humidity sensor with screen | 0.0.135 (2025-03-26) | — |
-| `SNZB-02DR2` | Temperature and humidity sensor with display and relay control | 1.0.0 (2026-02-25) | #5271 |
-| `SNZB-02LD` | Waterproof (IP65) sensor with screen and probe temperature detection | 2.1.0 (2026-06-24) | — |
-| `SNZB-02WD` | Waterproof (IP65) temperature and humidity sensor with screen | 0.0.140 (2025-07-30) | — |
-| `SNZB-03P` | Zigbee PIR sensor | 2.5.0 (2026-11-25) | — |
-| `SNZB-04P` | Contact sensor | 0.0.135 (2025-03-26) | — |
-| `SNZB-06P` | Zigbee occupancy sensor | 0.0.110 (2024-01-30) | #5621, #5620 |
-| `SWV` | Zigbee smart water valve | 0.0.125 (2024-11-27) | — |
-| `TH03-z` | — | 0.0.131 (2025-01-28) | — |
-| `TRV-ZBT` | Zigbee thermostatic radiator valve | 2.4.0 (2026-10-28) | #5234, #5667 |
-| `TRVZB` | Zigbee thermostatic radiator valve | 0.0.125 (2024-11-27) | #5900, #5906, #5868, #5667, #4792 |
-| `WB01` | Wireless button | 0.0.61 (2021-09-13) | — |
-| `ZBM5-1C-120` | Zigbee Smart one-channel wall switch (type 80/86) | 1.1.0 (2026-03-25) | — |
-| `ZBM5-1C-80/86` | Zigbee Smart one-channel wall switch (type 80/86) | 1.1.0 (2026-03-25) | — |
-| `ZBM5-2C-120` | Zigbee Smart two-channel wall switch (type 80/86) | 1.1.0 (2026-03-25) | — |
-| `ZBM5-2C-80/86` | Zigbee Smart two-channel wall switch (type 80/86) | 1.1.0 (2026-03-25) | — |
-| `ZBM5-3C-120` | Zigbee Smart three-channel wall switch (type 80/86) | 1.1.0 (2026-03-25) | — |
-| `ZBM5-3C-80/86` | Zigbee Smart three-channel wall switch (type 80/86) | 1.1.0 (2026-03-25) | — |
-| `ZBMINIL2` | Zigbee smart switch (no neutral) | 2.3.0 (2026-09-29) | #5704, #5780 |
-| `ZBMINIR2` | Zigbee smart switch | 0.0.125 (2024-11-27) | #5317, #5135, #4903 |
+| Model | Description | ZHA since | First HA release | Open PRs (features/fixes) |
+|---|---|---|---|---|
+| `CK-TLSR8656-SS5-01(7000)` | Wireless button | 1.0.0 (2026-02-25) | 2026.3.0 | — |
+| `DS01` | Contact sensor | 0.0.110 (2024-01-30) | 2024.2.0 | — |
+| `Dongle-LMG21_ZBRouter` | Dongle Lite Zigbee MG21 (EFR32MG21) with router firmware | 2.4.0 (2026-10-28) | 2026.11.0 | — |
+| `MINI-ZB2GS` | Zigbee dual-channel smart switch | 1.1.0 (2026-03-25) | 2026.4.0 | #6054, #5651, #4903 |
+| `MINI-ZB2GS-L` | Zigbee dual-channel smart switch | 1.2.0 (2026-04-29) | 2026.5.0 | — |
+| `MINI-ZBD` | Zigbee smart switch | 1.2.0 (2026-04-29) | 2026.5.0 | #5135 |
+| `MINI-ZBRBS` | Zigbee smart roller shutter switch | 1.1.0 (2026-03-25) | 2026.4.0 | #5802 |
+| `S60ZBTPF` | Zigbee smart plug | 1.0.1 (2026-03-04) | 2026.3.0 | #4075, #5289, #5068 |
+| `S60ZBTPG` | Zigbee smart plug | 1.0.1 (2026-03-04) | 2026.3.0 | #4075, #5069 |
+| `SNZB-01M` | Four-way wireless button | 1.1.1 (2026-04-01) | 2026.4.0 | #5889 |
+| `SNZB-01P` | Wireless button | 0.0.108 (2023-12-20) | 2024.1.0 | — |
+| `SNZB-02D` | Temperature and humidity sensor with screen | 0.0.135 (2025-03-26) | 2025.4.0 | — |
+| `SNZB-02DR2` | Temperature and humidity sensor with display and relay control | 1.0.0 (2026-02-25) | 2026.3.0 | #5271 |
+| `SNZB-02LD` | Waterproof (IP65) sensor with screen and probe temperature detection | 2.1.0 (2026-06-24) | 2026.7.0 | — |
+| `SNZB-02WD` | Waterproof (IP65) temperature and humidity sensor with screen | 0.0.140 (2025-07-30) | 2025.8.0 | — |
+| `SNZB-03P` | Zigbee PIR sensor | 2.5.0 (2026-11-25) | 2026.12.0 | — |
+| `SNZB-04P` | Contact sensor | 0.0.135 (2025-03-26) | 2025.4.0 | — |
+| `SNZB-06P` | Zigbee occupancy sensor | 0.0.110 (2024-01-30) | 2024.2.0 | #5621, #5620 |
+| `SWV` | Zigbee smart water valve | 0.0.125 (2024-11-27) | 2024.12.0 | — |
+| `TH03-z` | — | 0.0.131 (2025-01-28) | 2025.2.0 | — |
+| `TRV-ZBT` | Zigbee thermostatic radiator valve | 2.4.0 (2026-10-28) | 2026.11.0 | #5234, #5667 |
+| `TRVZB` | Zigbee thermostatic radiator valve | 0.0.125 (2024-11-27) | 2024.12.0 | #5900, #5906, #5868, #5667, #4792 |
+| `WB01` | Wireless button | 0.0.61 (2021-09-13) | 2021.10.0 | — |
+| `ZBM5-1C-120` | Zigbee Smart one-channel wall switch (type 80/86) | 1.1.0 (2026-03-25) | 2026.4.0 | — |
+| `ZBM5-1C-80/86` | Zigbee Smart one-channel wall switch (type 80/86) | 1.1.0 (2026-03-25) | 2026.4.0 | — |
+| `ZBM5-2C-120` | Zigbee Smart two-channel wall switch (type 80/86) | 1.1.0 (2026-03-25) | 2026.4.0 | — |
+| `ZBM5-2C-80/86` | Zigbee Smart two-channel wall switch (type 80/86) | 1.1.0 (2026-03-25) | 2026.4.0 | — |
+| `ZBM5-3C-120` | Zigbee Smart three-channel wall switch (type 80/86) | 1.1.0 (2026-03-25) | 2026.4.0 | — |
+| `ZBM5-3C-80/86` | Zigbee Smart three-channel wall switch (type 80/86) | 1.1.0 (2026-03-25) | 2026.4.0 | — |
+| `ZBMINIL2` | Zigbee smart switch (no neutral) | 2.3.0 (2026-09-29) | 2026.10.0 | #5704, #5780 |
+| `ZBMINIR2` | Zigbee smart switch | 0.0.125 (2024-11-27) | 2024.12.0 | #5317, #5135, #4903 |
 
 ## 2. PR-only (not in ZHA yet)
 
-| Model | Description | PR | Why still open | Age (days) |
-|---|---|---|---|---|
-| `BASIC-ZB1GSP` | Zigbee smart plug with power monitoring | [#5033](https://github.com/zigpy/zha-device-handlers/pull/5033) | Awaiting maintainer review | 215 |
-| `DONGLE-E_R` | Sonoff Zigbee 3.0 USB Dongle Plus (EFR32MG21) with router firmware | [#5564](https://github.com/zigpy/zha-device-handlers/pull/5564) | Awaiting maintainer review | 60 |
-| `Dongle-PMG24_ZBRouter` | Zigbee Dongle Plus MG24 (EFR32MG24) with router firmware | [#5565](https://github.com/zigpy/zha-device-handlers/pull/5565) | Awaiting maintainer review | 60 |
-| `MINI-ZB1GP` | Zigbee smart power monitoring sensor | [#5186](https://github.com/zigpy/zha-device-handlers/pull/5186) | Awaiting maintainer review | 159 |
-|  |  | [#5155](https://github.com/zigpy/zha-device-handlers/pull/5155) | Awaiting maintainer review | 173 |
-| `MINI-ZB1GS` | Zigbee smart switch | [#5186](https://github.com/zigpy/zha-device-handlers/pull/5186) | Awaiting maintainer review | 159 |
-| `MINI-ZB1GSP` | Zigbee smart switch with power monitoring | [#5186](https://github.com/zigpy/zha-device-handlers/pull/5186) | Awaiting maintainer review | 159 |
-|  |  | [#5155](https://github.com/zigpy/zha-device-handlers/pull/5155) | Awaiting maintainer review | 173 |
-| `MINI-ZBDIM` | Zigbee smart mini dimmer switch | [#5759](https://github.com/zigpy/zha-device-handlers/pull/5759) | Awaiting maintainer review | 36 |
-|  |  | [#4492](https://github.com/zigpy/zha-device-handlers/pull/4492) | Awaiting maintainer review | 407 |
-| `S61SZBTPB` | Zigbee smart plug with power monitoring | [#5298](https://github.com/zigpy/zha-device-handlers/pull/5298) | Awaiting maintainer review | 114 |
-| `SNZB-02B` | Temperature and humidity sensor | [#5340](https://github.com/zigpy/zha-device-handlers/pull/5340) | Merge conflicts | 103 |
-|  |  | [#5783](https://github.com/zigpy/zha-device-handlers/pull/5783) | Awaiting maintainer review | 34 |
-| `SNZB-02M` | Temperature and humidity sensor | [#5955](https://github.com/zigpy/zha-device-handlers/pull/5955) | Awaiting maintainer review | 17 |
-|  |  | [#4263](https://github.com/zigpy/zha-device-handlers/pull/4263) | Awaiting maintainer review | 499 |
-| `SNZB-02P` | Temperature and humidity sensor | [#4263](https://github.com/zigpy/zha-device-handlers/pull/4263) | Awaiting maintainer review | 499 |
-| `SNZB-02UL` | E-ink screen temperature and humidity sensor | [#5340](https://github.com/zigpy/zha-device-handlers/pull/5340) | Merge conflicts | 103 |
-| `SNZB-03PR2` | Zigbee PIR sensor | [#4714](https://github.com/zigpy/zha-device-handlers/pull/4714) | Awaiting maintainer review | 327 |
-| `SNZB-04PR2` | Contact sensor | [#5131](https://github.com/zigpy/zha-device-handlers/pull/5131) | Awaiting maintainer review | 180 |
-|  |  | [#5690](https://github.com/zigpy/zha-device-handlers/pull/5690) | Awaiting maintainer review | 47 |
-|  |  | [#4263](https://github.com/zigpy/zha-device-handlers/pull/4263) | Awaiting maintainer review | 499 |
-| `SNZB-06P24` | Zigbee occupancy sensor with illuminance | [#4907](https://github.com/zigpy/zha-device-handlers/pull/4907) | Awaiting maintainer review | 263 |
-| `SNZB-09P` | Siren | [#5136](https://github.com/zigpy/zha-device-handlers/pull/5136) | Awaiting maintainer review | 177 |
-| `SNZB-SSZ2N` | — | [#5997](https://github.com/zigpy/zha-device-handlers/pull/5997) | Awaiting maintainer review | 13 |
-| `SNZT-03P` | Smart Motion Sensor | [#5418](https://github.com/zigpy/zha-device-handlers/pull/5418) | Awaiting maintainer review | 79 |
-| `SNZT-04P` | Smart Door/Window Sensor | [#5419](https://github.com/zigpy/zha-device-handlers/pull/5419) | Awaiting maintainer review | 79 |
-| `SWV (family)` | — | [#5378](https://github.com/zigpy/zha-device-handlers/pull/5378) | Awaiting maintainer review | 92 |
-|  |  | [#5114](https://github.com/zigpy/zha-device-handlers/pull/5114) | Awaiting maintainer review | 186 |
-| `SWV-ZF2` | Zigbee dual-channel smart water valve | [#5110](https://github.com/zigpy/zha-device-handlers/pull/5110) | Awaiting maintainer review | 187 |
-| `SWV-ZFE` | Zigbee smart water valve | [#4927](https://github.com/zigpy/zha-device-handlers/pull/4927) | Awaiting maintainer review | 254 |
-|  |  | [#5114](https://github.com/zigpy/zha-device-handlers/pull/5114) | Awaiting maintainer review | 186 |
-|  |  | [#5258](https://github.com/zigpy/zha-device-handlers/pull/5258) | Merge conflicts | 131 |
-| `SWV-ZFU` | Zigbee smart water valve | [#5258](https://github.com/zigpy/zha-device-handlers/pull/5258) | Merge conflicts | 131 |
-| `TP-WGZBA` | Zigbee thermostat panel | [#5201](https://github.com/zigpy/zha-device-handlers/pull/5201) | Awaiting maintainer review | 155 |
-| `TRV-ZBL` | Zigbee thermostatic radiator valve | [#6015](https://github.com/zigpy/zha-device-handlers/pull/6015) | Awaiting maintainer review | 10 |
-|  |  | [#5740](https://github.com/zigpy/zha-device-handlers/pull/5740) | Awaiting maintainer review | 39 |
-| `ZBM5 (family)` | — | [#5891](https://github.com/zigpy/zha-device-handlers/pull/5891) | Awaiting maintainer review | 23 |
-|  |  | [#5149](https://github.com/zigpy/zha-device-handlers/pull/5149) | Merge conflicts | 174 |
-| `ZBMicro` | Zigbee USB repeater plug | [#5703](https://github.com/zigpy/zha-device-handlers/pull/5703) | Awaiting maintainer review | 44 |
+| Model | Description | PR | Why still open | Age (d) | Last activity | Approvals |
+|---|---|---|---|---|---|---|
+| `BASIC-ZB1GSP` | Zigbee smart plug with power monitoring | [#5033](https://github.com/zigpy/zha-device-handlers/pull/5033) | Awaiting maintainer review | 215 | 2026-05-25 (other) | 0 |
+| `DONGLE-E_R` | Sonoff Zigbee 3.0 USB Dongle Plus (EFR32MG21) with router firmware | [#5564](https://github.com/zigpy/zha-device-handlers/pull/5564) | Awaiting maintainer review | 60 | 2026-10-27 (other) | 0 |
+| `Dongle-PMG24_ZBRouter` | Zigbee Dongle Plus MG24 (EFR32MG24) with router firmware | [#5565](https://github.com/zigpy/zha-device-handlers/pull/5565) | Awaiting maintainer review | 60 | 2026-10-27 (other) | 0 |
+| `MINI-ZB1GP` | Zigbee smart power monitoring sensor | [#5186](https://github.com/zigpy/zha-device-handlers/pull/5186) | Awaiting maintainer review | 159 | 2026-11-16 (other) | 0 |
+|  |  | [#5155](https://github.com/zigpy/zha-device-handlers/pull/5155) | Awaiting maintainer review | 173 | 2026-12-16 (other) | 0 |
+| `MINI-ZB1GS` | Zigbee smart switch | [#5186](https://github.com/zigpy/zha-device-handlers/pull/5186) | Awaiting maintainer review | 159 | 2026-11-16 (other) | 0 |
+| `MINI-ZB1GSP` | Zigbee smart switch with power monitoring | [#5186](https://github.com/zigpy/zha-device-handlers/pull/5186) | Awaiting maintainer review | 159 | 2026-11-16 (other) | 0 |
+|  |  | [#5155](https://github.com/zigpy/zha-device-handlers/pull/5155) | Awaiting maintainer review | 173 | 2026-12-16 (other) | 0 |
+| `MINI-ZBDIM` | Zigbee smart mini dimmer switch | [#5759](https://github.com/zigpy/zha-device-handlers/pull/5759) | Awaiting maintainer review | 36 | 2026-12-19 (other) | 0 |
+|  |  | [#4492](https://github.com/zigpy/zha-device-handlers/pull/4492) | Awaiting maintainer review | 407 | 2026-10-08 (other) | 0 |
+| `S61SZBTPB` | Zigbee smart plug with power monitoring | [#5298](https://github.com/zigpy/zha-device-handlers/pull/5298) | Awaiting maintainer review | 114 | 2026-09-03 (other) | 0 |
+| `SNZB-02B` | Temperature and humidity sensor | [#5340](https://github.com/zigpy/zha-device-handlers/pull/5340) | Merge conflicts | 103 | 2026-12-12 (other) | 1 |
+|  |  | [#5783](https://github.com/zigpy/zha-device-handlers/pull/5783) | Awaiting maintainer review | 34 | 2026-11-22 (other) | 0 |
+| `SNZB-02M` | Temperature and humidity sensor | [#5955](https://github.com/zigpy/zha-device-handlers/pull/5955) | Awaiting maintainer review | 17 | 2026-12-10 (author) | 0 |
+|  |  | [#4263](https://github.com/zigpy/zha-device-handlers/pull/4263) | Awaiting maintainer review | 499 | 2026-11-19 (other) | 0 |
+| `SNZB-02P` | Temperature and humidity sensor | [#4263](https://github.com/zigpy/zha-device-handlers/pull/4263) | Awaiting maintainer review | 499 | 2026-11-19 (other) | 0 |
+| `SNZB-02UL` | E-ink screen temperature and humidity sensor | [#5340](https://github.com/zigpy/zha-device-handlers/pull/5340) | Merge conflicts | 103 | 2026-12-12 (other) | 1 |
+| `SNZB-03PR2` | Zigbee PIR sensor | [#4714](https://github.com/zigpy/zha-device-handlers/pull/4714) | Awaiting maintainer review | 327 | 2026-12-16 (other) | 0 |
+| `SNZB-04PR2` | Contact sensor | [#5131](https://github.com/zigpy/zha-device-handlers/pull/5131) | Awaiting maintainer review | 180 | 2026-11-09 (other) | 0 |
+|  |  | [#5690](https://github.com/zigpy/zha-device-handlers/pull/5690) | Awaiting maintainer review | 47 | 2026-12-12 (other) | 0 |
+|  |  | [#4263](https://github.com/zigpy/zha-device-handlers/pull/4263) | Awaiting maintainer review | 499 | 2026-11-19 (other) | 0 |
+| `SNZB-06P24` | Zigbee occupancy sensor with illuminance | [#4907](https://github.com/zigpy/zha-device-handlers/pull/4907) | Awaiting maintainer review | 263 | 2026-10-24 (author) | 0 |
+| `SNZB-09P` | Siren | [#5136](https://github.com/zigpy/zha-device-handlers/pull/5136) | Awaiting maintainer review | 177 | 2026-11-16 (other) | 0 |
+| `SNZB-SSZ2N` | — | [#5997](https://github.com/zigpy/zha-device-handlers/pull/5997) | Awaiting maintainer review | 13 | 2026-12-14 (author) | 0 |
+| `SNZT-03P` | Smart Motion Sensor | [#5418](https://github.com/zigpy/zha-device-handlers/pull/5418) | Awaiting maintainer review | 79 | 2026-10-08 (other) | 0 |
+| `SNZT-04P` | Smart Door/Window Sensor | [#5419](https://github.com/zigpy/zha-device-handlers/pull/5419) | Awaiting maintainer review | 79 | 2026-10-08 (other) | 0 |
+| `SWV-ZF2` | Zigbee dual-channel smart water valve | [#5110](https://github.com/zigpy/zha-device-handlers/pull/5110) | Awaiting maintainer review | 187 | 2026-07-30 (author) | 0 |
+| `SWV-ZFE` | Zigbee smart water valve | [#4927](https://github.com/zigpy/zha-device-handlers/pull/4927) | Awaiting maintainer review | 254 | 2026-09-28 (other) | 0 |
+|  |  | [#5114](https://github.com/zigpy/zha-device-handlers/pull/5114) | Awaiting maintainer review | 186 | 2026-10-01 (other) | 0 |
+|  |  | [#5258](https://github.com/zigpy/zha-device-handlers/pull/5258) | Merge conflicts | 131 | 2026-08-17 (other) | 0 |
+| `SWV-ZFU` | Zigbee smart water valve | [#5258](https://github.com/zigpy/zha-device-handlers/pull/5258) | Merge conflicts | 131 | 2026-08-17 (other) | 0 |
+| `TP-WGZBA` | Zigbee thermostat panel | [#5201](https://github.com/zigpy/zha-device-handlers/pull/5201) | Awaiting maintainer review | 155 | 2026-12-20 (other) | 0 |
+| `TRV-ZBL` | Zigbee thermostatic radiator valve | [#6015](https://github.com/zigpy/zha-device-handlers/pull/6015) | Awaiting maintainer review | 10 | 2026-12-21 (author) | 0 |
+|  |  | [#5740](https://github.com/zigpy/zha-device-handlers/pull/5740) | Awaiting maintainer review | 39 | 2026-12-21 (other) | 0 |
+| `ZBMicro` | Zigbee USB repeater plug | [#5703](https://github.com/zigpy/zha-device-handlers/pull/5703) | Awaiting maintainer review | 44 | 2026-11-12 (other) | 0 |
 
 ## 3. Feature gaps in already-supported devices
 
@@ -104,7 +102,7 @@ _Open PRs that add missing functionality or fix behaviour on models ZHA already 
 
 ### `MINI-ZBD`
 
-- [#5135](https://github.com/zigpy/zha-device-handlers/pull/5135) — Add inching support for Sonoff ZBMINIR2 / MINI-ZBD (Changes requested)
+- [#5135](https://github.com/zigpy/zha-device-handlers/pull/5135) — Add inching support for Sonoff ZBMINIR2 / MINI-ZBD (Approved — awaiting merge)
 
 ### `MINI-ZBRBS`
 
@@ -155,88 +153,134 @@ _Open PRs that add missing functionality or fix behaviour on models ZHA already 
 ### `ZBMINIR2`
 
 - [#5317](https://github.com/zigpy/zha-device-handlers/pull/5317) — Add inching, power-on delay and action events for Sonoff ZBMINIR2 (Changes requested)
-- [#5135](https://github.com/zigpy/zha-device-handlers/pull/5135) — Add inching support for Sonoff ZBMINIR2 / MINI-ZBD (Changes requested)
+- [#5135](https://github.com/zigpy/zha-device-handlers/pull/5135) — Add inching support for Sonoff ZBMINIR2 / MINI-ZBD (Approved — awaiting merge)
 - [#4903](https://github.com/zigpy/zha-device-handlers/pull/4903) — Replace "Opening" sensor in Sonoff ZBMINIR2 and MINI-ZB2GS by automation trigger (Awaiting maintainer review)
+
+### Family-wide PRs (not tied to one model)
+
+- `ZBM5 (family)` — [#5891](https://github.com/zigpy/zha-device-handlers/pull/5891) — Add fast click switch and double/long press triggers to SONOFF ZBM5 (Awaiting maintainer review)
+- `ZBM5 (family)` — [#5149](https://github.com/zigpy/zha-device-handlers/pull/5149) — Add network LED for Sonoff ZBM5 switches (Merge conflicts)
+- `SWV (family)` — [#5378](https://github.com/zigpy/zha-device-handlers/pull/5378) — Add timed watering support for Sonoff SWV (Awaiting maintainer review)
+- `SWV (family)` — [#5114](https://github.com/zigpy/zha-device-handlers/pull/5114) — Add SONOFF SWV smart water valve (SWV-ZFE/ZFU/ZNE/ZNU) (Awaiting maintainer review)
 
 ## 4. Open issues and feature requests
 
-| Model | Issue | Title | Updated |
-|---|---|---|---|
-| `MINI-ZBDIM` | [#4890](https://github.com/zigpy/zha-device-handlers/issues/4890) | [Device Support Request] Sonoff MINI-ZBDIM | 2026-12-19 |
-| `ZBM5 (family)` | [#5915](https://github.com/zigpy/zha-device-handlers/issues/5915) | [Device Support Request] SONOFF ZBM5 - New features in firmware v1.0.9 and newer | 2026-12-18 |
-| `SWV (family)` | [#4340](https://github.com/zigpy/zha-device-handlers/issues/4340) | [Device Support Request] Sonoff SWV Smart Water Valve - timer function | 2026-12-13 |
-| `TP-WGZBA` | [#5979](https://github.com/zigpy/zha-device-handlers/issues/5979) | Wandthermostat Sonoff TP-WGZBA Home Assitant ZHA Custom | 2026-12-11 |
-| `TRVZB` | [#5839](https://github.com/zigpy/zha-device-handlers/issues/5839) | [Feature request] Sonoff TRVZB: expose valve calibration trigger and display error code (F0-F5) | 2026-12-08 |
-| `TRVZB` | [#5866](https://github.com/zigpy/zha-device-handlers/issues/5866) | [BUG] Sonoff TRVZB: adaptive mode switch has no effect on firmware 1.4.9 (0x00001409), device uses 0x6013 now | 2026-12-06 |
-| `(unmatched)` | [#3851](https://github.com/zigpy/zha-device-handlers/issues/3851) | [Device Support Request] Sonoff TRV - addition of schedule | 2026-12-05 |
-| `TRVZB` | [#5905](https://github.com/zigpy/zha-device-handlers/issues/5905) | [BUG] Sonoff TRVZB is 2 days behind in the week: it expects the time in seconds since 1970 | 2026-12-05 |
-| `SNZB-03P` | [#5810](https://github.com/zigpy/zha-device-handlers/issues/5810) | Remove the IAS Zone motion entity from the Sonoff SNZB-03P quirk after a transition period | 2026-11-27 |
-| `SNZB-02DR2` | [#5832](https://github.com/zigpy/zha-device-handlers/issues/5832) | [Device Support Request] SONOFF SNZB-02DR2 (AirGuard TH) firmware 1.0.5 – remote sources (EXT1/EXT2) humidity and slot 2 not writable | 2026-11-25 |
-| `MINI-ZB1GSP` | [#5782](https://github.com/zigpy/zha-device-handlers/issues/5782) | [BUG] SONOFF MINI-ZB1GSP repeatedly becomes unavailable after firmware 0x00001207 update | 2026-11-24 |
-| `SNZB-06P` | [#5710](https://github.com/zigpy/zha-device-handlers/issues/5710) | SONOFF SNZB-06P (fw 1.0.6 / 0x00001006): illumination entity never updates, last_illumination_state (0xFC11/0x2001) marked unsupported | 2026-11-13 |
-| `BASICZBR3` | [#4163](https://github.com/zigpy/zha-device-handlers/issues/4163) | [BUG] HA Green/Sonoff BASICZBR3: Incorrect action behavior | 2026-11-09 |
-| `SNZB-02` | [#4167](https://github.com/zigpy/zha-device-handlers/issues/4167) | [BUG] HA Green/Sonoff SNZB-02 - Temperature not updating | 2026-11-09 |
-| `SNZB-04`, `SNZB-04P` | [#4222](https://github.com/zigpy/zha-device-handlers/issues/4222) | [BUG] Sonoff SNZB-04P and SNZB-04 (DS01) becoming unavailable | 2026-11-09 |
-| `(unmatched)` | [#4475](https://github.com/zigpy/zha-device-handlers/issues/4475) | [BUG] SONOFF Zigbee 3.0 USB dongle Plus (E) with router firmware [Min mireds is 0, setting to 153] | 2026-10-30 |
-| `SNZB-06P` | [#5473](https://github.com/zigpy/zha-device-handlers/issues/5473) | [BUG] SONOFF SNZB-06P – Last illumination state disappears in ZHA (UNSUPPORTED_ATTRIBUTE 0x2001) | 2026-10-29 |
-| `TRVZB` | [#4623](https://github.com/zigpy/zha-device-handlers/issues/4623) | [BUG] Sonoff TRVZB (FW 1.4.1) missing "heat" in hvac_modes (ZHA) | 2026-10-29 |
-| `SNZB-09P` | [#5310](https://github.com/zigpy/zha-device-handlers/issues/5310) | [Device Support Request] SONOFF SNZB-09P Zigbee Siren - no quirk, strobe/tone non-functional via standard IAS WD | 2026-10-29 |
-| `SWV-ZFE` | [#5434](https://github.com/zigpy/zha-device-handlers/issues/5434) | [Device Support Request] SONOFF SWV-ZFE – Support device-native irrigation timer in ZHA | 2026-10-10 |
-| `SNZB-03PR2` | [#5429](https://github.com/zigpy/zha-device-handlers/issues/5429) | [Device Support Request] SONOFF SNZB-03PR2 (SenseGuard PIR motion + illuminance) | 2026-10-09 |
-| `MINI-ZB1GSP` | [#5208](https://github.com/zigpy/zha-device-handlers/issues/5208) | SONOFF MINI-ZB1GSP | 2026-09-13 |
-| `SWV (family)` | [#3298](https://github.com/zigpy/zha-device-handlers/issues/3298) | [Device Support Request] Sonoff SWV-BSP Smart Water Valve | 2026-08-11 |
-| `ZBMINIL2` | [#4338](https://github.com/zigpy/zha-device-handlers/issues/4338) | [Device Support Request] Add quirk for Sonoff ZBMINIL2 | 2026-04-04 |
-| `SNZB-06P` | [#4348](https://github.com/zigpy/zha-device-handlers/issues/4348) | [Device Support Request] Sonoff SNZB-06P - Light level & Occupancy sensitivity | 2025-09-18 |
+| Model | Issue | Title | Labels | Updated |
+|---|---|---|---|---|
+| `MINI-ZBDIM` | [#4890](https://github.com/zigpy/zha-device-handlers/issues/4890) | [Device Support Request] Sonoff MINI-ZBDIM | device support request | 2026-12-19 |
+| `ZBM5 (family)` | [#5915](https://github.com/zigpy/zha-device-handlers/issues/5915) | [Device Support Request] SONOFF ZBM5 - New features in firmware v1.0.9 and newer | device support request | 2026-12-18 |
+| `SWV (family)` | [#4340](https://github.com/zigpy/zha-device-handlers/issues/4340) | [Device Support Request] Sonoff SWV Smart Water Valve - timer function | device support request | 2026-12-13 |
+| `TP-WGZBA` | [#5979](https://github.com/zigpy/zha-device-handlers/issues/5979) | Wandthermostat Sonoff TP-WGZBA Home Assitant ZHA Custom | custom quirk available, bot: PR open | 2026-12-11 |
+| `TRVZB` | [#5839](https://github.com/zigpy/zha-device-handlers/issues/5839) | [Feature request] Sonoff TRVZB: expose valve calibration trigger and display error code (F0-F5) | — | 2026-12-08 |
+| `TRVZB` | [#5866](https://github.com/zigpy/zha-device-handlers/issues/5866) | [BUG] Sonoff TRVZB: adaptive mode switch has no effect on firmware 1.4.9 (0x00001409), device uses 0x6013 now | support, bot: needs maintainer, bot: likely invalid | 2026-12-06 |
+| `(unmatched)` | [#3851](https://github.com/zigpy/zha-device-handlers/issues/3851) | [Device Support Request] Sonoff TRV - addition of schedule | device support request | 2026-12-05 |
+| `TRVZB` | [#5905](https://github.com/zigpy/zha-device-handlers/issues/5905) | [BUG] Sonoff TRVZB is 2 days behind in the week: it expects the time in seconds since 1970 | waiting for reply, bot: PR open | 2026-12-05 |
+| `SNZB-03P` | [#5810](https://github.com/zigpy/zha-device-handlers/issues/5810) | Remove the IAS Zone motion entity from the Sonoff SNZB-03P quirk after a transition period | breaking change | 2026-11-27 |
+| `SNZB-02DR2` | [#5832](https://github.com/zigpy/zha-device-handlers/issues/5832) | [Device Support Request] SONOFF SNZB-02DR2 (AirGuard TH) firmware 1.0.5 – remote sources (EXT1/EXT2) humidity and slot 2 not writable | device support request | 2026-11-25 |
+| `MINI-ZB1GSP` | [#5782](https://github.com/zigpy/zha-device-handlers/issues/5782) | [BUG] SONOFF MINI-ZB1GSP repeatedly becomes unavailable after firmware 0x00001207 update | needs more information, waiting for reply, possible bug, bot: unclear | 2026-11-24 |
+| `SNZB-06P` | [#5710](https://github.com/zigpy/zha-device-handlers/issues/5710) | SONOFF SNZB-06P (fw 1.0.6 / 0x00001006): illumination entity never updates, last_illumination_state (0xFC11/0x2001) marked unsupported | duplicate, bot: PR open | 2026-11-13 |
+| `BASICZBR3` | [#4163](https://github.com/zigpy/zha-device-handlers/issues/4163) | [BUG] HA Green/Sonoff BASICZBR3: Incorrect action behavior | support, possible bug, bot: likely invalid | 2026-11-09 |
+| `SNZB-02` | [#4167](https://github.com/zigpy/zha-device-handlers/issues/4167) | [BUG] HA Green/Sonoff SNZB-02 - Temperature not updating | support, possible bug, bot: likely invalid | 2026-11-09 |
+| `SNZB-04`, `SNZB-04P` | [#4222](https://github.com/zigpy/zha-device-handlers/issues/4222) | [BUG] Sonoff SNZB-04P and SNZB-04 (DS01) becoming unavailable | waiting for reply, support, possible bug, bot: likely invalid | 2026-11-09 |
+| `(unmatched)` | [#4475](https://github.com/zigpy/zha-device-handlers/issues/4475) | [BUG] SONOFF Zigbee 3.0 USB dongle Plus (E) with router firmware [Min mireds is 0, setting to 153] | duplicate, waiting for reply, possible bug, bot: PR open | 2026-10-30 |
+| `SNZB-06P` | [#5473](https://github.com/zigpy/zha-device-handlers/issues/5473) | [BUG] SONOFF SNZB-06P – Last illumination state disappears in ZHA (UNSUPPORTED_ATTRIBUTE 0x2001) | waiting for reply, possible bug, bot: needs maintainer, bot: PR open | 2026-10-29 |
+| `TRVZB` | [#4623](https://github.com/zigpy/zha-device-handlers/issues/4623) | [BUG] Sonoff TRVZB (FW 1.4.1) missing "heat" in hvac_modes (ZHA) | waiting for reply, ZHA lib, possible bug, bot: likely invalid | 2026-10-29 |
+| `SNZB-09P` | [#5310](https://github.com/zigpy/zha-device-handlers/issues/5310) | [Device Support Request] SONOFF SNZB-09P Zigbee Siren - no quirk, strobe/tone non-functional via standard IAS WD | — | 2026-10-29 |
+| `SWV-ZFE` | [#5434](https://github.com/zigpy/zha-device-handlers/issues/5434) | [Device Support Request] SONOFF SWV-ZFE – Support device-native irrigation timer in ZHA | device support request | 2026-10-10 |
+| `SNZB-03PR2` | [#5429](https://github.com/zigpy/zha-device-handlers/issues/5429) | [Device Support Request] SONOFF SNZB-03PR2 (SenseGuard PIR motion + illuminance) | device support request | 2026-10-09 |
+| `MINI-ZB1GSP` | [#5208](https://github.com/zigpy/zha-device-handlers/issues/5208) | SONOFF MINI-ZB1GSP | device support request | 2026-09-13 |
+| `SWV (family)` | [#3298](https://github.com/zigpy/zha-device-handlers/issues/3298) | [Device Support Request] Sonoff SWV-BSP Smart Water Valve | device support request | 2026-08-11 |
+| `ZBMINIL2` | [#4338](https://github.com/zigpy/zha-device-handlers/issues/4338) | [Device Support Request] Add quirk for Sonoff ZBMINIL2 | device support request | 2026-04-04 |
+| `SNZB-06P` | [#4348](https://github.com/zigpy/zha-device-handlers/issues/4348) | [Device Support Request] Sonoff SNZB-06P - Light level & Occupancy sensitivity | device support request | 2025-09-18 |
 
-## 5. eWeLink CUBE OS reference capabilities
+## 5. Reference capabilities and gap hints
 
-_Vendor-side view: the public JSON behind cube.ewelink.cc/compatibility-check/zigbee (zigbee2cube/supported_devices.json) lists the capabilities eWeLink's CUBE OS exposes per model. CUBE OS itself is closed source (the GitHub repo ships images only), the database is public. 'Gap hints' = a CUBE capability whose keywords also appear in an open PR/issue title for that model._
+_Two independent references for what a model can do: eWeLink's CUBE OS database (public JSON behind cube.ewelink.cc/compatibility-check/zigbee, `zigbee2cube/supported_devices.json`) and Zigbee2MQTT's `Exposes` from the zigbee2mqtt.io device docs. 'Gap hints' = a reference capability whose keyword also appears in an open PR/issue title for the model._
 
-| Model | Status | CUBE capabilities | Gap hints (open PR/issue) |
-|---|---|---|---|
-| `01MINIZB` | none | lqi, power, rssi | — |
-| `BASICZBR3` | none | lqi, power, rssi | — |
-| `DONGLE-E_R` | pr | lqi, rssi | — |
-| `DS01` | merged | battery, contact, humidity, lqi, rssi, temperature | — |
-| `KF-01` | none | battery, lqi, press, rssi | — |
-| `KF01` | none | battery, lqi, press, rssi | — |
-| `MS01` | none | battery, lqi, motion, rssi | — |
-| `MSO1` | none | battery, lqi, motion, rssi | — |
-| `NSPanelP-Router` | none | lqi, rssi | — |
-| `S26R2ZB` | none | lqi, power, rssi | — |
-| `S31 Lite zb` | none | lqi, power, rssi | — |
-| `S40LITE` | none | lqi, power, rssi | — |
-| `S60ZBTPF` | merged | lqi, power, rssi, startup | — |
-| `S60ZBTPG` | merged | lqi, power, rssi, startup | — |
-| `SA-028-1` | none | lqi, power, rssi, startup | — |
-| `SA-029-1` | none | lqi, power, rssi, startup | — |
-| `SNZB-01` | none | battery, lqi, press, rssi | — |
-| `SNZB-01P` | merged | battery, lqi, press, rssi | — |
-| `SNZB-02` | none | battery, humidity, lqi, rssi, temperature | — |
-| `SNZB-02D` | merged | battery, humidity, identify, lqi, rssi, temperature, thermostat-mode-detect/humidity, thermostat-mode-detect/temperature | — |
-| `SNZB-02LD` | merged | battery, identify, lqi, rssi, temperature | — |
-| `SNZB-02P` | pr | battery, humidity, identify, lqi, rssi, temperature, thermostat-mode-detect/humidity, thermostat-mode-detect/temperature | — |
-| `SNZB-02WD` | merged | battery, humidity, identify, lqi, rssi, temperature | — |
-| `SNZB-03` | none | battery, lqi, motion, rssi | — |
-| `SNZB-03P` | merged | battery, identify, illumination-level, lqi, motion, rssi | — |
-| `SNZB-04` | none | battery, contact, lqi, rssi | — |
-| `SNZB-04P` | merged | battery, contact, lqi, rssi, tamper-alert | — |
-| `SNZB-05P` | none | battery, lqi, rssi, water-leak | — |
-| `SNZB-06P` | merged | illumination-level, lqi, motion, rssi | `illumination-level` → #5473, #5620, #5621, #5710 |
-| `SWV` | merged | battery, fault, irrigation/auto-controller, irrigation/work-mode, irrigation/work-status, lqi, power, rssi | — |
-| `TH01` | none | battery, contact, humidity, lqi, rssi, temperature | — |
-| `TRVZB` | merged | battery, child-lock, lqi, power-percentage/close, power-percentage/open, rssi, temperature, thermostat-remote-source/bind-status, thermostat-remote-source/temp, thermostat-target-setpoint/auto-mode, thermostat-target-setpoint/eco-mode, thermostat-target-setpoint/manual-mode, thermostat/adaptive-recovery-status, thermostat/thermostat-mode, window-detection | `thermostat/adaptive-recovery-status` → #5866, #5868 |
-| `WB-01` | none | battery, lqi, press, rssi | — |
-| `WB01` | merged | battery, humidity, lqi, press, rssi, temperature | — |
-| `Z111PL0H-1JX` | none | lqi, power, rssi, startup | — |
-| `ZBCurtain` | none | battery, lqi, motor-clb, motor-control, motor-reverse, percentage, rssi | — |
-| `ZBM5-1C-120` | merged | external, fault, lqi, network-led, power, relay-separate, rssi, startup, wire | — |
-| `ZBM5-2C-120` | merged | fault, lqi, network-led, rssi, toggle-external/1, toggle-external/2, toggle-relay-separate, toggle-startup/1, toggle-startup/2, toggle-startup/l1, toggle-startup/l2, toggle/1, toggle/2, toggle/l1, toggle/l2, wire | — |
-| `ZBM5-3C-120` | merged | fault, lqi, network-led, rssi, toggle-external/1, toggle-external/2, toggle-external/3, toggle-relay-separate, toggle-startup/1, toggle-startup/2, toggle-startup/3, toggle-startup/l1, toggle-startup/l2, toggle-startup/l3, toggle/1, toggle/2, toggle/3, toggle/l1, toggle/l2, toggle/l3, wire | — |
-| `ZBMINI-L` | none | lqi, power, rssi, startup | — |
-| `ZBMINIL2` | merged | lqi, power, rssi, startup | — |
-| `ZBMINIR2` | merged | inching, lqi, network-led, power, press, rssi, startup, switch-mode, transmit-power@boolean | `inching` → #5135, #5317 |
-| `ZBMicro` | pr | inching, lqi, power, rssi, startup, transmit-power | — |
+| Model | Status | CUBE capabilities | Z2M exposes | Gap hints (open PR/issue) |
+|---|---|---|---|---|
+| `01MINIZB` | none | lqi, power, rssi | — | — |
+| `BASIC-ZB1GSP` | pr | — | Switch, Power-on behavior, Inching control set, Network indicator, Power, Current, Voltage, Energy today … (+21 more) | — |
+| `BASICZBR3` | none | lqi, power, rssi | Switch | — |
+| `CK-TLSR8656-SS5-01(7000)` | merged | — | Battery, Voltage, Action | — |
+| `CK-TLSR8656-SS5-01(7002)` | none | — | Battery, Voltage, Occupancy, Battery low | — |
+| `CK-TLSR8656-SS5-01(7003)` | none | — | Battery, Voltage, Contact, Battery low | — |
+| `CK-TLSR8656-SS5-01(7014)` | none | — | Battery, Temperature, Humidity, Voltage | — |
+| `CK-TLSR8656-SS5-01(7037)` | none | — | Battery, Voltage, Carbon monoxide, Co | — |
+| `CK-TLSR8656-Z123SE24DY-01(7037)` | none | — | Battery, Voltage, Carbon monoxide, Co | — |
+| `DONGLE-E_R` | pr | lqi, rssi | — | — |
+| `DS01` | merged | battery, contact, humidity, lqi, rssi, temperature | Battery, Voltage, Contact, Battery low | — |
+| `KF-01` | none | battery, lqi, press, rssi | — | — |
+| `KF01` | none | battery, lqi, press, rssi | — | — |
+| `MG1_5RZ` | none | — | Occupancy, Occupied to unoccupied delay, Unoccupied to occupied delay, Occupancy sensitivity | — |
+| `MINI-ZB1GP` | pr | — | Network indicator, Turbo mode, Power, Current, Voltage, Energy today, Export energy today, Energy this month … (+6 more) | — |
+| `MINI-ZB1GS` | pr | — | Switch, Power-on behavior, Network indicator, Turbo mode, Inching control set, Delayed power on state, Delayed power on time, External trigger mode … (+3 more) | — |
+| `MINI-ZB1GSP` | pr | — | Switch, Power-on behavior, Network indicator, Turbo mode, Inching control set, Delayed power on state, Delayed power on time, External trigger mode … (+18 more) | — |
+| `MINI-ZB2GS` | merged | — | Action, Switch (l1 endpoint), Switch (l2 endpoint), Power-on behavior (enum, l1 endpoint), Power-on behavior (enum, l2 endpoint), External trigger mode (enum, l1 endpoint), External trigger mode (enum, l2 endpoint), Detach relay mode … (+12 more) | `External trigger mode (enum, l1 endpoint)` → #4903; `External trigger mode (enum, l2 endpoint)` → #4903 |
+| `MINI-ZB2GS-L` | merged | — | Action, Switch (l1 endpoint), Switch (l2 endpoint), Power-on behavior (enum, l1 endpoint), Power-on behavior (enum, l2 endpoint), External trigger mode (enum, l1 endpoint), External trigger mode (enum, l2 endpoint), Detach relay mode … (+4 more) | — |
+| `MINI-ZBD` | merged | — | Switch, Power-on behavior, Network indicator, Turbo mode, Delayed power on state, Delayed power on time, Detach relay mode, External trigger mode … (+2 more) | `Inching control set` → #5135 |
+| `MINI-ZBDIM` | pr | — | Light, Power-on behavior, Current, Voltage, Power, Delayed power on state, Delayed power on time, Inching control set … (+9 more) | `Dimmer transition time` → #4492, #5759 |
+| `MINI-ZBRBS` | merged | — | Cover, Motor travel calibration action, Motor travel calibration status, Moving, External trigger mode, Single switch mode | `Single switch mode` → #5802 |
+| `MS01` | none | battery, lqi, motion, rssi | Identify, Battery, Occupancy, Battery low | — |
+| `MSO1` | none | battery, lqi, motion, rssi | — | — |
+| `NSPanelP-Router` | none | lqi, rssi | — | — |
+| `S26R2ZB` | none | lqi, power, rssi | Switch | — |
+| `S31 Lite zb` | none | lqi, power, rssi | — | — |
+| `S40LITE` | none | lqi, power, rssi | — | — |
+| `S60ZBTPF` | merged | lqi, power, rssi, startup | Energy, Switch, Power-on behavior, Network indicator, Current, Voltage, Power, Energy yesterday … (+5 more) | `Energy` → #5289; `Network indicator` → #5289; `Energy yesterday` → #5289; `Energy today` → #5289; `Energy this month` → #5289; `Overload protection` → #4075, #5068, #5289 |
+| `S60ZBTPG` | merged | lqi, power, rssi, startup | Energy, Switch, Power-on behavior, Network indicator, Current, Voltage, Power, Energy yesterday … (+5 more) | `Overload protection` → #4075, #5069 |
+| `S61SZBTPB` | pr | — | Switch, Power-on behavior, Network indicator, Power, Current, Voltage, Total energy consumption, Energy today … (+14 more) | — |
+| `SA-028-1` | none | lqi, power, rssi, startup | — | — |
+| `SA-029-1` | none | lqi, power, rssi, startup | — | — |
+| `SNZB-01` | none | battery, lqi, press, rssi | Battery, Voltage, Action | — |
+| `SNZB-01M` | merged | — | Battery, Action | — |
+| `SNZB-01P` | merged | battery, lqi, press, rssi | Battery, Voltage, Action | — |
+| `SNZB-02` | none | battery, humidity, lqi, rssi, temperature | Battery, Temperature, Humidity, Voltage | — |
+| `SNZB-02B` | pr | — | Battery, Temperature, Humidity, Dew point, Vpd, Temperature calibration, Humidity calibration | — |
+| `SNZB-02D` | merged | battery, humidity, identify, lqi, rssi, temperature, thermostat-mode-detect/humidity, thermostat-mode-detect/temperature | Battery, Temperature, Humidity, Comfort temperature min, Comfort temperature max, Comfort humidity min, Comfort humidity max, Temperature units … (+2 more) | — |
+| `SNZB-02DR2` | merged | — | Battery, Voltage, Temperature, Humidity, Remote source status, Source 1 temperature, Source 1 temperature state, Source 1 humidity … (+12 more) | `Remote source status` → #5832 |
+| `SNZB-02LD` | merged | battery, identify, lqi, rssi, temperature | Battery, Temperature, Temperature units, Temperature calibration | — |
+| `SNZB-02M` | pr | — | Battery, Temperature, Humidity, Pressure, Dew point, Vpd, Temperature calibration, Humidity calibration … (+1 more) | `Pressure` → #5955; `Pressure calibration` → #5955 |
+| `SNZB-02P` | pr | battery, humidity, identify, lqi, rssi, temperature, thermostat-mode-detect/humidity, thermostat-mode-detect/temperature | Battery, Temperature, Humidity, Temperature calibration, Humidity calibration | — |
+| `SNZB-02UL` | pr | — | Battery, Temperature, Humidity, Dew point, Vpd, Remote sensors state, Remote temperature, Remote humidity … (+10 more) | `Remote sensors state` → #5340 |
+| `SNZB-02WD` | merged | battery, humidity, identify, lqi, rssi, temperature | Battery, Voltage, Temperature, Humidity, Temperature units, Temperature calibration, Humidity calibration | — |
+| `SNZB-03` | none | battery, lqi, motion, rssi | Battery, Voltage, Occupancy, Battery low | — |
+| `SNZB-03P` | merged | battery, identify, illumination-level, lqi, motion, rssi | Occupancy, Motion timeout, Illumination, Battery, Voltage | — |
+| `SNZB-03PR2` | pr | — | Occupancy, Illuminance, Battery, Detection Duration, Illumination calibration | `Illuminance` → #5429 |
+| `SNZB-04` | none | battery, contact, lqi, rssi | Battery, Voltage, Contact, Battery low | — |
+| `SNZB-04P` | merged | battery, contact, lqi, rssi, tamper-alert | Contact, Battery low, Tamper, Battery, Voltage | — |
+| `SNZB-04PR2` | pr | — | Contact, Battery low, Tamper, Battery, Voltage | `Tamper` → #5131, #5690 |
+| `SNZB-05P` | none | battery, lqi, rssi, water-leak | Battery, Water leak, Battery low | — |
+| `SNZB-06P` | merged | illumination-level, lqi, motion, rssi | Occupancy, Occupancy timeout, Occupancy sensitivity, Illumination | `illumination-level` → #5473, #5620, #5621, #5710; `Occupancy` → #4348; `Occupancy timeout` → #4348; `Occupancy sensitivity` → #4348; `Illumination` → #5473, #5620, #5621, #5710 |
+| `SNZB-06P24` | pr | — | Illuminance, Occupancy, Occupancy timeout, Zone 1 (0m-1m), Zone 2 (1m-1.5m), Zone 3 (1.5m-2m), Zone 4 (2m-2.5m), Zone 5 (2.5m-3m) … (+6 more) | — |
+| `SNZB-09P` | pr | — | Siren on, Power supply mode, Battery, Alarm sound enable, Alarm light enable, Tamper, Alarm sound type, Alarm volume level … (+1 more) | `Siren on` → #5136, #5310 |
+| `SNZT-02B` | none | — | Battery, Temperature, Humidity, Dew point, Vpd, Temperature calibration, Humidity calibration | — |
+| `SNZT-03P` | pr | — | Occupancy, Illuminance, Battery, Detection Duration, Illumination calibration | — |
+| `SNZT-04P` | pr | — | Contact, Tamper, Battery | — |
+| `SS-Z2N` | none | — | Refresh measurements, Battery, Temperature, Soil moisture, Temperature calibration, Humidity calibration, Measure interval, Comfort temperature min … (+16 more) | — |
+| `SWV` | merged | battery, fault, irrigation/auto-controller, irrigation/work-mode, irrigation/work-status, lqi, power, rssi | Flow, Battery, Switch, Current device status, Auto close when water shortage, Cyclic timed irrigation, Cyclic quantitative irrigation, Real time irrigation duration … (+5 more) | — |
+| `SWV-ZF2` | pr | — | Flow, Battery, Switch (1 endpoint), Switch (2 endpoint), Child lock, Valve abnormal state, Water flow unit, Irrigation duration … (+29 more) | `Valve abnormal state` → #5110; `Water flow unit` → #5110; `Valve alarm settings` → #5110 |
+| `SWV-ZFE` | pr | — | Battery, Switch, Child lock, Valve abnormal state, Water flow unit, Irrigation duration, Irrigation mode, Irrigation amount … (+18 more) | `Valve abnormal state` → #4927, #5114, #5258; `Water flow unit` → #4927, #5114, #5258; `Irrigation duration` → #5434; `Irrigation mode` → #5434; `Irrigation amount` → #5434; `Irrigation plan settings` → #5434; `Irrigation plan report` → #5434; `Irrigation plan remove` → #5434; `Irrigation schedule status` → #5434; `Actual irrigation amount` → #5434; `Valve alarm settings` → #4927, #5114, #5258; `Real time irrigation duration` → #5434; `Real time irrigation volume` → #5434; `Hour irrigation duration` → #5434; `Hour irrigation volume` → #5434; `Read irrigation history` → #5434 |
+| `SWV-ZFU` | pr | — | Battery, Switch, Child lock, Valve abnormal state, Water flow unit, Irrigation duration, Irrigation mode, Irrigation amount … (+18 more) | `Valve abnormal state` → #5258; `Water flow unit` → #5258; `Valve alarm settings` → #5258 |
+| `SWV-ZNE` | none | — | Battery, Switch, Child lock, Irrigation duration, Irrigation plan settings, Irrigation plan report, Irrigation plan remove, Irrigation schedule status … (+9 more) | — |
+| `SWV-ZNU` | none | — | Battery, Switch, Child lock, Irrigation duration, Irrigation plan settings, Irrigation plan report, Irrigation plan remove, Irrigation schedule status … (+9 more) | — |
+| `TH01` | none | battery, contact, humidity, lqi, rssi, temperature | Battery, Temperature, Humidity, Voltage | — |
+| `TP-WGZBA` | pr | — | Climate, Child lock, Open window, Open window detected, Frost protection temperature, Schedule active group, Schedule group to edit, Weekly schedule sunday … (+32 more) | — |
+| `TRV-ZBL` | pr | — | Climate, Battery, Fault status, Screen orientation, Child lock, Open window, Frost protection temperature, Temperature sensor … (+29 more) | `Valve opening limit voltage` → #5740; `Valve closing limit voltage` → #5740; `Valve motor running voltage` → #5740; `Heating valve position` → #5740; `Idle valve position` → #5740; `Low battery valve state` → #5740; `Valve travel calibration` → #5740 |
+| `TRV-ZBT` | merged | — | Climate, Battery, Fault status, Screen direction, Child lock, Open window, Frost protection temperature, Temperature sensor … (+33 more) | — |
+| `TRVZB` | merged | battery, child-lock, lqi, power-percentage/close, power-percentage/open, rssi, temperature, thermostat-remote-source/bind-status, thermostat-remote-source/temp, thermostat-target-setpoint/auto-mode, thermostat-target-setpoint/eco-mode, thermostat-target-setpoint/manual-mode, thermostat/adaptive-recovery-status, thermostat/thermostat-mode, window-detection | Climate, Battery, Timer mode target temp, Temporary mode duration, Temporary mode, Child lock, Open window, Frost protection temperature … (+19 more) | `thermostat/adaptive-recovery-status` → #5866, #5868; `Valve opening limit voltage` → #4792, #5839; `Valve closing limit voltage` → #4792, #5839; `Valve motor running voltage` → #5839; `Valve opening degree` → #5839; `Valve closing degree` → #5839; `Weekly schedule sunday` → #5900; `Weekly schedule monday` → #5900; `Weekly schedule tuesday` → #5900; `Weekly schedule wednesday` → #5900; `Weekly schedule thursday` → #5900; `Weekly schedule friday` → #5900; `Weekly schedule saturday` → #5900 |
+| `WB-01` | none | battery, lqi, press, rssi | — | — |
+| `WB01` | merged | battery, humidity, lqi, press, rssi, temperature | — | — |
+| `Z111PL0H-1JX` | none | lqi, power, rssi, startup | Switch | — |
+| `ZBCurtain` | none | battery, lqi, motor-clb, motor-control, motor-reverse, percentage, rssi | Cover, Battery | — |
+| `ZBM5-1C-120` | merged | external, fault, lqi, network-led, power, relay-separate, rssi, startup, wire | Switch, Power-on behavior, Device work mode, Network indicator, Detach relay mode, Action | — |
+| `ZBM5-2C-120` | merged | fault, lqi, network-led, rssi, toggle-external/1, toggle-external/2, toggle-relay-separate, toggle-startup/1, toggle-startup/2, toggle-startup/l1, toggle-startup/l2, toggle/1, toggle/2, toggle/l1, toggle/l2, wire | Switch (l1 endpoint), Switch (l2 endpoint), Power-on behavior (enum, l1 endpoint), Power-on behavior (enum, l2 endpoint), Device work mode, Network indicator, Detach relay mode, Action | — |
+| `ZBM5-3C-120` | merged | fault, lqi, network-led, rssi, toggle-external/1, toggle-external/2, toggle-external/3, toggle-relay-separate, toggle-startup/1, toggle-startup/2, toggle-startup/3, toggle-startup/l1, toggle-startup/l2, toggle-startup/l3, toggle/1, toggle/2, toggle/3, toggle/l1, toggle/l2, toggle/l3, wire | Switch (l1 endpoint), Switch (l2 endpoint), Switch (l3 endpoint), Power-on behavior (enum, l1 endpoint), Power-on behavior (enum, l2 endpoint), Power-on behavior (enum, l3 endpoint), Device work mode, Network indicator … (+2 more) | — |
+| `ZBMINI-L` | none | lqi, power, rssi, startup | Switch, Power-on behavior | — |
+| `ZBMINIL2` | merged | lqi, power, rssi, startup | Switch, Power-on behavior, External trigger mode | `External trigger mode` → #5704, #5780 |
+| `ZBMINIR2` | merged | inching, lqi, network-led, power, press, rssi, startup, switch-mode, transmit-power@boolean | Switch, Power-on behavior, Network indicator, Turbo mode, Delayed power on state, Delayed power on time, Detach relay mode, External trigger mode … (+2 more) | `inching` → #5135, #5317; `External trigger mode` → #4903; `Inching control set` → #5135, #5317; `Action` → #5317 |
+| `ZBMicro` | pr | inching, lqi, power, rssi, startup, transmit-power | Switch, Power-on behavior, Rf turbo mode, Inching control set | `Rf turbo mode` → #5703 |
+_Full lists are in `data/devices.json` (`cube_capabilities`, `z2m_exposes`)._
 
 ## 6. No quirk and no PR
 
@@ -256,7 +300,7 @@ _Classification for 6a/6b is a heuristic: it checks whether the Zigbee2MQTT defi
 
 ## 7. How it works
 
-- [scripts/build.py](scripts/build.py) pulls zha-quirks (PyPI + dev), the SONOFF catalog from zigbee-herdsman-converters, the eWeLink CUBE capability JSON, and open PRs/issues from GitHub, then regenerates this README, `CHANGELOG.md` and `data/*.json`.
+- [scripts/build.py](scripts/build.py) pulls zha-quirks (PyPI + dev), the SONOFF catalog from zigbee-herdsman-converters, the eWeLink CUBE capability JSON, the Z2M device docs (`Exposes`), the Home Assistant `requirements_all.txt` of each monthly release (to map zha-quirks → HA release), and open PRs/issues from GitHub (with review and comment activity), then regenerates this README, `CHANGELOG.md` and `data/*.json`.
 - [`.github/workflows/update.yml`](.github/workflows/update.yml) runs it every day at 06:00 UTC (and on demand) and commits the refreshed snapshot (timestamp included).
 - [`data/last_check.json`](data/last_check.json) holds the last successful check (UTC timestamp, zha-quirks version, dev commit).
 - [`AGENTS.md`](AGENTS.md) explains scope, architecture and how to extend the tracker (other vendors, more sources).
@@ -276,3 +320,8 @@ _Classification for 6a/6b is a heuristic: it checks whether the Zigbee2MQTT defi
 - [Open SONOFF PRs](https://github.com/zigpy/zha-device-handlers/pulls?q=is%3Apr+is%3Aopen+SONOFF+in%3Atitle)
 - [Open SONOFF issues](https://github.com/zigpy/zha-device-handlers/issues?q=is%3Aissue+is%3Aopen+SONOFF+in%3Atitle)
 - [Zigbee2MQTT SONOFF definitions](https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/sonoff.ts)
+- [Zigbee2MQTT device docs](https://github.com/Koenkk/zigbee2mqtt.io/tree/master/docs/devices)
+
+## 9. License
+
+Code in this repository is licensed under **Apache-2.0** (see [LICENSE](LICENSE)). `dist/sonoff_pending_quirks.py` embeds quirk sources from pull requests to [zigpy/zha-device-handlers](https://github.com/zigpy/zha-device-handlers) (Apache-2.0), repackaged into a single module; attribution and modification notes are in [NOTICE](NOTICE).

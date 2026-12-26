@@ -1,0 +1,20 @@
+sonoff-zha-compat
+Copyright 2026 Giorgio (giofx)
+
+This product includes software developed at
+zigpy/zha-device-handlers (https://github.com/zigpy/zha-device-handlers),
+licensed under the Apache License, Version 2.0.
+
+Specifically, dist/sonoff_pending_quirks.py embeds quirk source files taken from
+open pull requests to zigpy/zha-device-handlers. The PR numbers, file paths and
+models are listed in dist/bundle_manifest.json and in the header of the generated
+file itself.
+
+Modifications: the sources are repackaged into a single Python module, each one
+executed in its own namespace with a per-quirk error guard. No functional changes
+are made to the quirk code itself.
+
+Data referenced by this project (Zigbee2MQTT definitions, eWeLink CUBE OS
+capability database, Home Assistant requirements_all.txt, GitHub metadata) is not
+redistributed as code; only derived facts (model names, versions, counts) are
+stored in data/*.json.

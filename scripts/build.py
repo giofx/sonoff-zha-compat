@@ -192,6 +192,126 @@ def cube_catalog() -> dict[str, dict]:
     }
 
 
+_HA_CACHE: dict[str, tuple[str, str | None] | None] = {}
+_ZHA_PYPI_CACHE: dict[str, str | None] = {}
+
+
+def _zhaquirks_for_zha(zha_ver: str) -> str | None:
+    """zha-quirks version pinned by a `zha` PyPI release (newer HA only lists `zha==`)."""
+    if zha_ver not in _ZHA_PYPI_CACHE:
+        try:
+            d = json.loads(http(f"https://pypi.org/pypi/zha/{zha_ver}/json", accept_json=True))
+            reqs = d["info"].get("requires_dist") or []
+            m = next(
+                (re.search(r"zha-quirks==([\d.]+)", r) for r in reqs if "zha-quirks" in r), None
+            )
+            _ZHA_PYPI_CACHE[zha_ver] = m.group(1) if m else None
+        except Exception:  # noqa: BLE001
+            _ZHA_PYPI_CACHE[zha_ver] = None
+    return _ZHA_PYPI_CACHE[zha_ver]
+
+
+def _vtuple(v: str) -> tuple[int, ...]:
+    return tuple(int(x) for x in v.split("."))
+
+
+def _ha_at(tag: str) -> tuple[str, str | None] | None:
+    """(zha-quirks version, zha version) shipped by an HA tag, or None."""
+    if tag not in _HA_CACHE:
+        try:
+            req = http(
+                f"https://raw.githubusercontent.com/home-assistant/core/{tag}/requirements_all.txt"
+            ).decode("utf-8", "ignore")
+            m = re.search(r"^zha-quirks==([\d.]+)", req, re.M)
+            z = re.search(r"^zha==([\d.]+)", req, re.M)
+            zq = m.group(1) if m else (_zhaquirks_for_zha(z.group(1)) if z else None)
+            _HA_CACHE[tag] = (zq, z.group(1) if z else None) if zq else None
+        except Exception:  # noqa: BLE001
+            _HA_CACHE[tag] = None
+    return _HA_CACHE[tag]
+
+
+def ha_first_release(zq_version: str | None) -> str | None:
+    """First Home Assistant monthly release shipping a zha-quirks >= zq_version.
+
+    Binary search over candidate `YYYY.M.0` tags (zha-quirks only grows over time);
+    requirements_all.txt is fetched from raw.githubusercontent (cached per run).
+    """
+    if not zq_version:
+        return None
+    target = _vtuple(zq_version)
+    candidates = [
+        f"{y}.{m}.0"
+        for y in range(2021, NOW.year + 1)
+        for m in range(1, 13)
+        if (y, m) <= (NOW.year, NOW.month)
+    ]
+    lo, hi = 0, len(candidates) - 1
+    while lo < hi:
+        mid = (lo + hi) // 2
+        info = _ha_at(candidates[mid])
+        if info and _vtuple(info[0]) >= target:
+            hi = mid
+        else:
+            lo = mid + 1
+    info = _ha_at(candidates[lo])
+    return candidates[lo] if info and _vtuple(info[0]) >= target else None
+
+
+def z2m_exposes(models: list[str]) -> dict[str, list[str]]:
+    """Expose names per model from the zigbee2mqtt.io device docs (`### Name (type)` under `## Exposes`)."""
+    from concurrent.futures import ThreadPoolExecutor
+    from urllib.parse import quote
+
+    def one(model: str) -> tuple[str, list[str]]:
+        try:
+            txt = http(
+                f"https://raw.githubusercontent.com/Koenkk/zigbee2mqtt.io/master/docs/devices/{quote(model, safe='')}.md"
+            ).decode("utf-8", "ignore")
+        except Exception:  # noqa: BLE001
+            return model, []
+        names: list[str] = []
+        in_exposes = False
+        for line in txt.splitlines():
+            if line.startswith("## "):
+                in_exposes = line.strip() == "## Exposes"
+                continue
+            if in_exposes and line.startswith("### "):
+                name = line[4:].strip()
+                name = re.sub(r"\s*\((numeric|binary|enum|text|composite|list)\)\s*$", "", name).strip()
+                if name:
+                    names.append(name)
+        return model, names
+
+    out: dict[str, list[str]] = {}
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        for model, names in pool.map(one, models):
+            out[model] = names
+    return out
+
+
+def badge_svg(label: str, value: str, color: str = "#2f81f7") -> str:
+    """Small self-contained shields-style SVG badge (works on private repos too)."""
+    wl = 6.3 * len(label) + 12
+    wv = 6.3 * len(value) + 12
+    total = wl + wv
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{total:.0f}" height="20" role="img" aria-label="{label}: {value}">
+  <title>{label}: {value}</title>
+  <linearGradient id="s" x2="0" y2="100%"><stop offset="0" stop-color="#bbb" stop-opacity=".1"/><stop offset="1" stop-opacity=".1"/></linearGradient>
+  <clipPath id="r"><rect width="{total:.0f}" height="20" rx="3" fill="#fff"/></clipPath>
+  <g clip-path="url(#r)">
+    <rect width="{wl:.0f}" height="20" fill="#555"/>
+    <rect x="{wl:.0f}" width="{wv:.0f}" height="20" fill="{color}"/>
+    <rect width="{total:.0f}" height="20" fill="url(#s)"/>
+  </g>
+  <g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11">
+    <text x="{wl/2:.0f}" y="14">{label}</text>
+    <text x="{wl + wv/2:.0f}" y="14">{value}</text>
+  </g>
+</svg>
+'''
+
+
 def capability_gaps(caps: list[str], prs: list[dict], issues: list[dict]) -> dict[str, list[str]]:
     """Capabilities that show up in open PR/issue titles for the model (hints of gaps)."""
     refs = prs + issues
@@ -201,7 +321,7 @@ def capability_gaps(caps: list[str], prs: list[dict], issues: list[dict]) -> dic
     for cap in caps:
         tokens = [
             t
-            for t in re.split(r"[/@\-]", cap.lower())
+            for t in re.split(r"[/@\-\s]+", cap.lower())
             if len(t) >= 4 and t not in GENERIC_CAP_TOKENS
         ]
         if not tokens:
@@ -216,11 +336,10 @@ def capability_gaps(caps: list[str], prs: list[dict], issues: list[dict]) -> dic
     return hints
 
 
-def pr_reason(detail: dict, reviews: list[dict]) -> str:
+def pr_reason(detail: dict, states: set[str]) -> str:
     if detail.get("draft"):
         return "Draft"
     ms = detail.get("mergeable_state") or "unknown"
-    states = {r.get("state") for r in reviews}
     if ms == "dirty":
         return "Merge conflicts"
     if "CHANGES_REQUESTED" in states:
@@ -237,7 +356,7 @@ def pr_reason(detail: dict, reviews: list[dict]) -> str:
 
 
 def enrich_pr(p: dict) -> dict:
-    """Add why_open / days_open using two REST calls (PR detail + reviews)."""
+    """Add why_open, activity and review summary (PR detail + reviews + comments)."""
     try:
         detail = json.loads(
             http(f"https://api.github.com/repos/{REPO}/pulls/{p['number']}", accept_json=True)
@@ -248,16 +367,52 @@ def enrich_pr(p: dict) -> dict:
                 accept_json=True,
             )
         )
+        comments = json.loads(
+            http(
+                f"https://api.github.com/repos/{REPO}/issues/{p['number']}/comments?per_page=100",
+                accept_json=True,
+            )
+        )
         created = (detail.get("created_at") or p.get("created_at") or "")[:10]
         days = None
         if created:
             days = (NOW - datetime.fromisoformat(created).replace(tzinfo=timezone.utc)).days
+
+        # latest review state per reviewer
+        latest: dict[str, str] = {}
+        for r in sorted(reviews, key=lambda x: x.get("submitted_at") or ""):
+            login = (r.get("user") or {}).get("login")
+            if login and r.get("state") in ("APPROVED", "CHANGES_REQUESTED", "DISMISSED"):
+                latest[login] = r["state"]
+        approvals = sum(1 for st in latest.values() if st == "APPROVED")
+        changes = sum(1 for st in latest.values() if st == "CHANGES_REQUESTED")
+
+        author = (detail.get("user") or {}).get("login")
+        last = comments[-1] if comments else None
+        last_at = (
+            (last.get("created_at") or "")[:10]
+            if last
+            else (detail.get("updated_at") or "")[:10]
+        )
+        last_by = ((last.get("user") or {}).get("login") if last else author)
+        days_since = None
+        if last_at:
+            days_since = (NOW - datetime.fromisoformat(last_at).replace(tzinfo=timezone.utc)).days
+
         p.update(
-            why_open=pr_reason(detail, reviews),
+            why_open=pr_reason(detail, set(latest.values())),
             created_at=created,
             days_open=days,
             mergeable_state=detail.get("mergeable_state"),
             draft=detail.get("draft"),
+            author=author,
+            comments=len(comments),
+            approvals=approvals,
+            changes_requested=changes,
+            last_activity_at=last_at,
+            last_activity_by=last_by,
+            last_activity_is_author=bool(last_by and author and last_by == author),
+            days_since_activity=days_since,
         )
     except Exception as exc:  # noqa: BLE001
         p.setdefault("why_open", f"unknown ({exc})")
@@ -279,6 +434,7 @@ def search_issues(query: str) -> list[dict]:
                 "updated_at": i["updated_at"][:10],
                 "created_at": i["created_at"][:10],
                 "url": i["html_url"],
+                "labels": [l["name"] for l in i.get("labels", [])],
             }
             for i in items
         )
@@ -321,8 +477,11 @@ def update_changelog(prev: dict | None, data: dict, version: str) -> list[str]:
     else:
         header, entries = text, ""
 
-    prev_map = {d["model"]: d for d in (prev or {}).get("devices", [])}
-    cur_map = {d["model"]: d for d in data["devices"]}
+    fam_labels = {label for _, label in FAMILIES}
+    prev_map = {
+        d["model"]: d for d in (prev or {}).get("devices", []) if d["model"] not in fam_labels
+    }
+    cur_map = {d["model"]: d for d in data["devices"] if d["model"] not in fam_labels}
     lines: list[str] = []
 
     if not prev_map:
@@ -384,6 +543,9 @@ def main() -> int:
     print("fetching SONOFF definitions from Z2M…")
     catalog = z2m_catalog()
     print(f"  {len(catalog)} models known to Z2M")
+    print("fetching Z2M exposes from zigbee2mqtt.io docs…")
+    exposes = z2m_exposes(sorted(catalog))
+    print(f"  {sum(1 for v in exposes.values() if v)} models with exposes")
     print("fetching eWeLink CUBE capability database…")
     cube = cube_catalog()
     print(f"  {len(cube)} SONOFF/eWeLink models with CUBE capabilities")
@@ -398,11 +560,20 @@ def main() -> int:
     first_seen_path = ROOT / "data" / "first_seen.json"
     first_seen = json.loads(first_seen_path.read_text()) if first_seen_path.exists() else {}
 
+    print("mapping zha-quirks versions to Home Assistant releases…")
+    cur_ha = ha_first_release(version)
+    print(f"  current zha-quirks {version} ships with HA {cur_ha}")
+
     by_pr: dict[str, list[dict]] = {}
     probe = sorted(released | dev | set(catalog))
     for p in prs:
         for m in models_in_title(p["title"], probe):
             by_pr.setdefault(m, []).append(p)
+    family_prs: dict[str, list[dict]] = {}
+    for _fam, label in FAMILIES:
+        if label in by_pr:
+            family_prs[label] = sorted(by_pr.pop(label), key=lambda x: x["updated_at"], reverse=True)
+
     by_issue: dict[str, list[dict]] = {}
     for it in issues:
         for m in models_in_title(it["title"], probe):
@@ -419,6 +590,7 @@ def main() -> int:
         dev_prs = sorted(by_pr.get(m, []), key=lambda x: x["updated_at"], reverse=True)
         dev_issues = sorted(by_issue.get(m, []), key=lambda x: x["updated_at"], reverse=True)
         caps = (cube.get(m) or {}).get("capabilities") or []
+        zcaps = exposes.get(m) or []
         devices.append(
             {
                 "model": m,
@@ -428,8 +600,10 @@ def main() -> int:
                 "category": "bridge" if bridge else "device",
                 "needs_quirk": None if bridge else bool(cat.get("custom", False)),
                 "first_seen": first_seen.get(m),
+                "ha_since": ha_first_release((first_seen.get(m) or {}).get("version")),
                 "cube_capabilities": caps or None,
-                "cube_gaps": capability_gaps(caps, dev_prs, dev_issues) or None,
+                "z2m_exposes": zcaps or None,
+                "gap_hints": capability_gaps(caps + zcaps, dev_prs, dev_issues) or None,
                 "prs": dev_prs,
                 "issues": dev_issues,
             }
@@ -443,7 +617,8 @@ def main() -> int:
     bridges = [d for d in none if d["category"] == "bridge"]
     feature_gaps = [d for d in merged if d["prs"]]
     cube_models = [d for d in devices if d.get("cube_capabilities")]
-    cube_gap_models = [d for d in devices if d.get("cube_gaps")]
+    expose_models = [d for d in devices if d.get("z2m_exposes")]
+    gap_models = [d for d in devices if d.get("gap_hints")]
 
     dev_commit = zhaquirks_dev_commit()
     data = {
@@ -462,8 +637,10 @@ def main() -> int:
             "open_issues": len(issues),
             "feature_gap_models": len(feature_gaps),
             "cube_models": len(cube_models),
-            "cube_gap_models": len(cube_gap_models),
+            "expose_models": len(expose_models),
+            "gap_models": len(gap_models),
         },
+        "ha_current": cur_ha,
         "devices": devices,
     }
     (ROOT / "data").mkdir(exist_ok=True)
@@ -478,7 +655,13 @@ def main() -> int:
     L: list[str] = []
     L.append("# SONOFF × ZHA — quirk status tracker\n")
     L.append(
-        f"**Last check:** {NOW:%Y-%m-%d %H:%M} UTC · zha-quirks `{version}` · dev branch `{dev_commit}` · "
+        "![last check](dist/badge-last-check.svg) ![ZHA quirks](dist/badge-merged.svg) "
+        "![PR only](dist/badge-pr-only.svg) ![license](dist/badge-license.svg)\n"
+    )
+    L.append(
+        f"**Last check:** {NOW:%Y-%m-%d %H:%M} UTC · zha-quirks `{version}`"
+        + (f" (ships with HA `{cur_ha}`)" if cur_ha else "")
+        + f" · dev branch `{dev_commit}` · "
         f"{len(prs)} open PRs · {len(issues)} open issues  \n"
         "The tracker runs daily via GitHub Actions; the timestamp is stored in "
         "[`data/last_check.json`](data/last_check.json) and in `data/devices.json` (`last_checked_at`), "
@@ -494,31 +677,37 @@ def main() -> int:
     )
     L.append(f"- **{len(feature_gaps)}** supported models still have open PRs for missing features/fixes.")
     L.append(
-        f"- **{len(cube_models)}** models have a capability list from the eWeLink CUBE OS database; "
-        f"{len(cube_gap_models)} of them have a CUBE capability mentioned by an open PR/issue (section 5)."
+        f"- **{len(cube_models)}** models have a capability list from eWeLink CUBE OS and "
+        f"**{len(expose_models)}** have exposes from Zigbee2MQTT; "
+        f"**{len(gap_models)}** have a reference capability mentioned by an open PR/issue (section 5)."
     )
     L.append("- No quirk does **not** mean incompatible.\n")
 
     L.append("## 1. Supported in ZHA (native quirk)\n")
-    L.append("| Model | Description | In ZHA since | Open PRs (features/fixes) |")
-    L.append("|---|---|---|---|")
+    L.append("| Model | Description | ZHA since | First HA release | Open PRs (features/fixes) |")
+    L.append("|---|---|---|---|---|")
     for d in sorted(merged, key=lambda x: x["model"]):
         fs = d["first_seen"]
         since = f"{fs['version']} ({fs['date']})" if fs else "—"
         prs_txt = ", ".join(f"#{p['number']}" for p in d["prs"]) or "—"
-        L.append(f"| `{d['model']}` | {dcell(d)} | {since} | {prs_txt} |")
+        L.append(f"| `{d['model']}` | {dcell(d)} | {since} | {d.get('ha_since') or '—'} | {prs_txt} |")
 
     L.append("\n## 2. PR-only (not in ZHA yet)\n")
-    L.append("| Model | Description | PR | Why still open | Age (days) |")
-    L.append("|---|---|---|---|---|")
+    L.append("| Model | Description | PR | Why still open | Age (d) | Last activity | Approvals |")
+    L.append("|---|---|---|---|---|---|---|")
     for d in sorted(pr_only, key=lambda x: x["model"]):
         for i, p in enumerate(d["prs"]):
             model = f"`{d['model']}`" if i == 0 else ""
             desc = dcell(d) if i == 0 else ""
             why = p.get("why_open", "—")
             age = p.get("days_open")
+            act = p.get("last_activity_at") or "—"
+            who = "author" if p.get("last_activity_is_author") else "other"
+            act_txt = f"{act} ({who})" if act != "—" else "—"
+            appr = p.get("approvals", 0)
             L.append(
-                f"| {model} | {desc} | [#{p['number']}]({p['url']}) | {why} | {age if age is not None else '—'} |"
+                f"| {model} | {desc} | [#{p['number']}]({p['url']}) | {why} | "
+                f"{age if age is not None else '—'} | {act_txt} | {appr} |"
             )
 
     L.append("\n## 3. Feature gaps in already-supported devices\n")
@@ -532,37 +721,50 @@ def main() -> int:
             L.append("")
     else:
         L.append("_None at the moment._\n")
+    if family_prs:
+        L.append("### Family-wide PRs (not tied to one model)\n")
+        for label, fl in family_prs.items():
+            for p in fl:
+                L.append(f"- `{label}` — [#{p['number']}]({p['url']}) — {p['title']} ({p.get('why_open', '')})")
+        L.append("")
 
     L.append("## 4. Open issues and feature requests\n")
     if issues:
-        L.append("| Model | Issue | Title | Updated |")
-        L.append("|---|---|---|---|")
+        L.append("| Model | Issue | Title | Labels | Updated |")
+        L.append("|---|---|---|---|---|")
         for it in sorted(issues, key=lambda x: x["updated_at"], reverse=True):
             ms = [m for m in by_issue if it in by_issue[m]]
             model = ", ".join(f"`{m}`" for m in sorted(ms)) or "—"
-            L.append(f"| {model} | [#{it['number']}]({it['url']}) | {it['title'].replace('|', '/')} | {it['updated_at']} |")
+            labels = ", ".join(it.get("labels") or []) or "—"
+            L.append(
+                f"| {model} | [#{it['number']}]({it['url']}) | {it['title'].replace('|', '/')} | "
+                f"{labels.replace('|', '/')} | {it['updated_at']} |"
+            )
     else:
         L.append("_None._")
     L.append("")
 
-    L.append("## 5. eWeLink CUBE OS reference capabilities\n")
+    L.append("## 5. Reference capabilities and gap hints\n")
     L.append(
-        "_Vendor-side view: the public JSON behind cube.ewelink.cc/compatibility-check/zigbee "
-        "(zigbee2cube/supported_devices.json) lists the capabilities eWeLink's CUBE OS exposes per model. "
-        "CUBE OS itself is closed source (the GitHub repo ships images only), the database is public. "
-        "'Gap hints' = a CUBE capability whose keywords also appear in an open PR/issue title for that model._\n"
+        "_Two independent references for what a model can do: eWeLink's CUBE OS database "
+        "(public JSON behind cube.ewelink.cc/compatibility-check/zigbee, `zigbee2cube/supported_devices.json`) "
+        "and Zigbee2MQTT's `Exposes` from the zigbee2mqtt.io device docs. "
+        "'Gap hints' = a reference capability whose keyword also appears in an open PR/issue title for the model._\n"
     )
-    if cube_models:
-        L.append("| Model | Status | CUBE capabilities | Gap hints (open PR/issue) |")
-        L.append("|---|---|---|---|")
-        for d in sorted(cube_models, key=lambda x: x["model"]):
-            caps = ", ".join(d["cube_capabilities"])
-            gaps = d.get("cube_gaps") or {}
+    ref_models = [d for d in devices if d.get("cube_capabilities") or d.get("z2m_exposes")]
+    if ref_models:
+        L.append("| Model | Status | CUBE capabilities | Z2M exposes | Gap hints (open PR/issue) |")
+        L.append("|---|---|---|---|---|")
+        for d in sorted(ref_models, key=lambda x: x["model"]):
+            caps = ", ".join(d["cube_capabilities"] or []) or "—"
+            ex = d["z2m_exposes"] or []
+            ex_txt = ", ".join(ex[:8]) + (f" … (+{len(ex) - 8} more)" if len(ex) > 8 else "")
+            gaps = d.get("gap_hints") or {}
             gaps_txt = "; ".join(f"`{k}` → {', '.join(v)}" for k, v in gaps.items()) or "—"
-            L.append(f"| `{d['model']}` | {d['status']} | {caps} | {gaps_txt} |")
+            L.append(f"| `{d['model']}` | {d['status']} | {caps} | {ex_txt or '—'} | {gaps_txt} |")
     else:
-        L.append("_CUBE database unavailable at the last run._")
-    L.append("")
+        L.append("_Reference databases unavailable at the last run._")
+    L.append("_Full lists are in `data/devices.json` (`cube_capabilities`, `z2m_exposes`)._\n")
 
     L.append("## 6. No quirk and no PR\n")
     L.append("### 6a. Manufacturer-specific — would need a quirk\n")
@@ -576,8 +778,9 @@ def main() -> int:
 
     L.append("## 7. How it works\n")
     L.append("- [scripts/build.py](scripts/build.py) pulls zha-quirks (PyPI + dev), the SONOFF catalog from "
-             "zigbee-herdsman-converters, the eWeLink CUBE capability JSON, and open PRs/issues from GitHub, "
-             "then regenerates this README, "
+             "zigbee-herdsman-converters, the eWeLink CUBE capability JSON, the Z2M device docs (`Exposes`), "
+             "the Home Assistant `requirements_all.txt` of each monthly release (to map zha-quirks → HA release), "
+             "and open PRs/issues from GitHub (with review and comment activity), then regenerates this README, "
              "`CHANGELOG.md` and `data/*.json`.")
     L.append("- [`.github/workflows/update.yml`](.github/workflows/update.yml) runs it every day at 06:00 UTC "
              "(and on demand) and commits the refreshed snapshot (timestamp included).")
@@ -607,13 +810,32 @@ def main() -> int:
     L.append("- [Open SONOFF PRs](https://github.com/zigpy/zha-device-handlers/pulls?q=is%3Apr+is%3Aopen+SONOFF+in%3Atitle)")
     L.append("- [Open SONOFF issues](https://github.com/zigpy/zha-device-handlers/issues?q=is%3Aissue+is%3Aopen+SONOFF+in%3Atitle)")
     L.append("- [Zigbee2MQTT SONOFF definitions](https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/sonoff.ts)")
+    L.append("- [Zigbee2MQTT device docs](https://github.com/Koenkk/zigbee2mqtt.io/tree/master/docs/devices)")
+
+    L.append("\n## 9. License\n")
+    L.append("Code in this repository is licensed under **Apache-2.0** (see [LICENSE](LICENSE)). "
+             "`dist/sonoff_pending_quirks.py` embeds quirk sources from pull requests to "
+             "[zigpy/zha-device-handlers](https://github.com/zigpy/zha-device-handlers) (Apache-2.0), "
+             "repackaged into a single module; attribution and modification notes are in [NOTICE](NOTICE).")
 
     (ROOT / "README.md").write_text("\n".join(L) + "\n")
+    (ROOT / "dist").mkdir(exist_ok=True)
+    (ROOT / "dist" / "badge-last-check.svg").write_text(
+        badge_svg("last check", f"{NOW:%Y-%m-%d %H:%M} UTC", "#2f81f7")
+    )
+    (ROOT / "dist" / "badge-merged.svg").write_text(
+        badge_svg("ZHA quirks", f"{len(merged)} merged", "#1f883d")
+    )
+    (ROOT / "dist" / "badge-pr-only.svg").write_text(
+        badge_svg("PR only", f"{len(pr_only)} models", "#d29922")
+    )
+    (ROOT / "dist" / "badge-license.svg").write_text(badge_svg("license", "Apache-2.0", "#555"))
     (ROOT / "data" / "last_check.json").write_text(
         json.dumps(
             {
                 "last_checked_at": data["last_checked_at"],
                 "zha_quirks_version": version,
+                "ha_release_shipping_it": cur_ha,
                 "zha_quirks_dev_commit": dev_commit,
                 "open_prs": len(prs),
                 "open_issues": len(issues),

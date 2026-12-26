@@ -59,6 +59,8 @@ Not done yet / ideas: see "How to extend".
 | `scripts/build_bundle.py` | builds `dist/sonoff_pending_quirks.py` from the best open PR per PR-only model |
 | `dist/sonoff_pending_quirks.py` | generated single-file bundle (self-contained, drop-in) |
 | `dist/bundle_manifest.json` | which PR/file/model is inside the bundle (and overrides) |
+| `dist/badge-*.svg` | self-contained SVG badges rendered in README (work on private repos) |
+| `LICENSE`, `NOTICE` | Apache-2.0 + attribution for the quirk sources embedded in the bundle |
 | `.github/workflows/update.yml` | daily cron 06:00 UTC + `workflow_dispatch`, commits the result |
 
 ## Data model (`data/devices.json`)
@@ -79,11 +81,16 @@ Not done yet / ideas: see "How to extend".
       "category": "device" | "bridge",   # bridge = dongle/router/coordinator
       "needs_quirk": true | false | null,# heuristic, null for bridges
       "first_seen": {"version": "...", "date": "YYYY-MM-DD"} | null,
+      "ha_since": "2024.2.0" | null,        # first HA monthly release shipping that quirk
       "cube_capabilities": ["inching", "..."] | null,   # eWeLink CUBE OS database
-      "cube_gaps": {"inching": ["#5135", "#5317"]} | null,
+      "z2m_exposes": ["Inching control set", "..."] | null,  # zigbee2mqtt.io device docs
+      "gap_hints": {"inching": ["#5135", "#5317"]} | null,   # from CUBE + Z2M capability names
       "prs": [{"number", "title", "url", "updated_at", "created_at",
-               "days_open", "why_open", "mergeable_state", "draft"}],
-      "issues": [{"number", "title", "url", "updated_at", "created_at"}]
+               "days_open", "why_open", "mergeable_state", "draft",
+               "author", "comments", "approvals", "changes_requested",
+               "last_activity_at", "last_activity_by", "last_activity_is_author",
+               "days_since_activity"}],
+      "issues": [{"number", "title", "url", "updated_at", "created_at", "labels"}]
     }
   ]
 }
@@ -107,7 +114,9 @@ Not done yet / ideas: see "How to extend".
    >=4 chars, not in GENERIC_CAP_TOKENS) appears in an open PR/issue title for the
    same model — e.g. ZBMINIR2 `inching` -> #5135, #5317.
 5. `search_issues()` — GitHub search API for open PRs / issues with `SONOFF in:title`.
-6. `enrich_pr()` — REST `pulls/{n}` + `pulls/{n}/reviews` → `why_open`, `days_open`.
+6. `enrich_pr()` — REST `pulls/{n}` + `/reviews` + `/issues/{n}/comments` → `why_open`,
+   `days_open`, latest review state per reviewer (`approvals`, `changes_requested`),
+   last comment date/author (`last_activity_*`).
    Reason mapping: draft → "Draft"; mergeable_state dirty → "Merge conflicts";
    CHANGES_REQUESTED → "Changes requested"; unstable → "CI not green";
    behind → "Behind base branch"; blocked → "Approved — awaiting merge" if a review
@@ -115,7 +124,16 @@ Not done yet / ideas: see "How to extend".
 7. `models_in_title()` — maps free-text PR titles to models: longest model first with
    word boundaries, blanking matched text to avoid prefix hits (SNZB-01 vs SNZB-01M);
    `ALIASES` / `FAMILIES` / `EXTRA_MODELS` cover titles that don't contain a model string.
-8. Render: README sections, CHANGELOG diff vs previous `devices.json`, JSON files.
+8. `ha_first_release(version)` — binary search over candidate HA monthly tags
+   (`YYYY.M.0`, 2021→now), reading `requirements_all.txt`; newer HA only pins `zha==x`,
+   so the zha-quirks pin is resolved from the `zha` PyPI metadata (`requires_dist`).
+   Cached in-process (`_HA_CACHE`, `_ZHA_PYPI_CACHE`).
+9. `z2m_exposes(models)` — fetches `zigbee2mqtt.io/docs/devices/<model>.md` (8 threads)
+   and reads `### Name (type)` headings under `## Exposes` (69/91 models have docs).
+10. Render: README sections, CHANGELOG diff vs previous `devices.json`, JSON files,
+    SVG badges (`dist/badge-*.svg`). Family pseudo-models (`ZBM5 (family)`,
+    `SWV (family)`) are popped out of the model map into `family_prs` and rendered
+    as "Family-wide PRs" under feature gaps, not as PR-only models.
 
 ## Bundle generator (`scripts/build_bundle.py`)
 
@@ -159,6 +177,8 @@ python3 scripts/backfill_first_seen.py                         # only when new m
 - **English only** in README, CHANGELOG, code comments, commit messages.
 - Never edit generated files by hand; change `scripts/build.py` and rerun.
 - No secrets in the repo; `GITHUB_TOKEN` comes from the environment.
+- License is **Apache-2.0** (`LICENSE`); anything embedding quirk sources must keep the
+  attribution in `NOTICE` and the manifest (`dist/bundle_manifest.json`).
 - Keep the README scannable: tables first, long lists at the bottom.
 - GitHub search API limits: requests with `GITHUB_TOKEN` are fine, but keep
   pagination at 100/page and sleep ~0.5 s between pages.
