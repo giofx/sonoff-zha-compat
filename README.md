@@ -1,6 +1,6 @@
 # SONOFF × ZHA — quirk status tracker
 
-**Last check:** 2026-12-26 19:12 UTC · zha-quirks `2.5.1` · dev branch `e8729f67bce1` · 53 open PRs · 25 open issues  
+**Last check:** 2026-12-26 19:14 UTC · zha-quirks `2.5.1` · dev branch `e8729f67bce1` · 53 open PRs · 25 open issues  
 The tracker runs daily via GitHub Actions; the timestamp is stored in [`data/last_check.json`](data/last_check.json) and in `data/devices.json` (`last_checked_at`), so you can always tell how fresh the data is. Changes over time are in [CHANGELOG.md](CHANGELOG.md).
 
 ## Summary
