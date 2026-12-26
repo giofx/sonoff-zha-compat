@@ -26,6 +26,13 @@ ROOT = Path(__file__).resolve().parent.parent
 TODAY = datetime.now(timezone.utc)
 TOKEN = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
 
+CHANGELOG_HEADER = """# Changelog — disponibilità dei quirk SONOFF in ZHA
+
+Registra quando e cosa è diventato disponibile in ZHA per i dispositivi SONOFF:
+quirk entrati in `zha-quirks` (quindi in Home Assistant), nuove PR, PR chiuse.
+Generato da `scripts/build.py`; date in UTC.
+"""
+
 ZHA_MODELS_RE = re.compile(
     r'\(\s*["\'](?:SONOFF|Sonoff)["\']\s*,\s*["\']([^"\']+)["\']\s*\)'
 )
@@ -156,7 +163,69 @@ def models_in_title(title: str, universe: list[str]) -> list[str]:
     return found or ["(altro)"]
 
 
+def update_changelog(prev: dict | None, data: dict, version: str) -> list[str]:
+    """Confronta lo stato precedente con quello attuale e aggiunge una voce in testa."""
+    path = ROOT / "CHANGELOG.md"
+    text = path.read_text() if path.exists() else CHANGELOG_HEADER
+    if "\n## " in text:
+        header, entries = text.split("\n## ", 1)
+        entries = "## " + entries
+    else:
+        header, entries = text, ""
+
+    prev_map = {d["model"]: d for d in (prev or {}).get("devices", [])}
+    cur_map = {d["model"]: d for d in data["devices"]}
+    lines: list[str] = []
+
+    if not prev_map:
+        s = data["summary"]
+        lines.append(
+            f"- **Stato iniziale**: {s['merged']} modelli con quirk in ZHA, "
+            f"{s['pr_only']} solo PR aperte, {s['no_quirk']} senza nulla."
+        )
+        fs_path = ROOT / "data" / "first_seen.json"
+        if fs_path.exists():
+            fs = json.loads(fs_path.read_text())
+            lines.append("- Quirk già disponibili, con la versione di zha-quirks in cui sono entrati:")
+            for m, info in sorted(fs.items(), key=lambda kv: (kv[1]["date"], kv[0])):
+                lines.append(f"  - `{m}` — zha-quirks {info['version']} ({info['date']})")
+    else:
+        for m in sorted(set(prev_map) | set(cur_map)):
+            p, c = prev_map.get(m), cur_map.get(m)
+            if c is None:
+                lines.append(f"- ❌ `{m}`: non più presente (né in ZHA né fra i modelli Z2M)")
+                continue
+            if p is None:
+                lines.append(f"- ➕ `{m}`: nuovo modello rilevato (stato: {c['status']})")
+                continue
+            if p["status"] != "merged" and c["status"] == "merged":
+                prs = ", ".join(f"#{x['number']}" for x in p.get("prs", []))
+                via = f" (PR {prs})" if prs else ""
+                lines.append(f"- ✅ `{m}`: **quirk ora incluso in ZHA** con zha-quirks {version}{via}")
+            if p["status"] == "merged" and c["status"] != "merged":
+                lines.append(f"- ⚠️ `{m}`: non risulta più in zha-quirks {version}")
+            if p["status"] != "merged" and c["status"] == "merged":
+                continue  # la riga "ora incluso" sopra basta
+            old = {x["number"] for x in p.get("prs", [])}
+            new = {x["number"] for x in c.get("prs", [])}
+            for x in c.get("prs", []):
+                if x["number"] not in old:
+                    lines.append(f"- 🟡 `{m}`: nuova PR [#{x['number']}]({x['url']}) — {x['title']}")
+            for n in sorted(old - new):
+                lines.append(f"- ⚪ `{m}`: PR #{n} non più aperta (chiusa o mergiata)")
+
+    if not lines:
+        return []
+
+    entry = f"## {TODAY:%Y-%m-%d} — zha-quirks {version}\n\n" + "\n".join(lines) + "\n\n"
+    out = header.rstrip("\n") + "\n\n" + entry + entries
+    path.write_text(out)
+    return lines
+
+
 def main() -> int:
+    prev_path = ROOT / "data" / "devices.json"
+    prev = json.loads(prev_path.read_text()) if prev_path.exists() else None
     print("scaricando zha-quirks da PyPI…")
     version, released = zhaquirks_release()
     print(f"  {version}: {len(released)} modelli SONOFF")
@@ -194,7 +263,7 @@ def main() -> int:
     none = [d for d in devices if d["status"] == "none"]
 
     data = {
-        "generated_at": TODAY.isoformat(timespec="seconds"),
+        "generated_at": TODAY.strftime("%Y-%m-%d"),
         "zha_quirks_version": version,
         "summary": {
             "merged": len(merged),
@@ -207,6 +276,9 @@ def main() -> int:
     }
     (ROOT / "data").mkdir(exist_ok=True)
     (ROOT / "data" / "devices.json").write_text(json.dumps(data, indent=2) + "\n")
+
+    changes = update_changelog(prev, data, version)
+    print(f"changelog: {len(changes)} voci nuove")
 
     L: list[str] = []
     L.append("# SONOFF × ZHA — stato dei quirk\n")
@@ -238,7 +310,7 @@ def main() -> int:
     L.append("- [zhaquirks/sonoff](https://github.com/zigpy/zha-device-handlers/tree/dev/zhaquirks/sonoff)")
     L.append("- [PR aperte SONOFF](https://github.com/zigpy/zha-device-handlers/pulls?q=is%3Apr+is%3Aopen+SONOFF+in%3Atitle)")
     L.append("- [Issue aperte SONOFF](https://github.com/zigpy/zha-device-handlers/issues?q=is%3Aissue+is%3Aopen+SONOFF+in%3Atitle)")
-    L.append("- Dati: `data/devices.json` · rigenerato da `scripts/build.py` (GitHub Actions settimanale)\n")
+    L.append("- Dati: `data/devices.json` · [CHANGELOG.md](CHANGELOG.md) (quando ogni quirk è diventato disponibile) · rigenerato da `scripts/build.py` (GitHub Actions quotidiana)\n")
 
     (ROOT / "README.md").write_text("\n".join(L) + "\n")
     print(

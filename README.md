@@ -80,5 +80,5 @@ _Aggiornato: 2026-12-26 · zha-quirks `2.5.1` (incluse in HA) · [ramo dev](http
 - [zhaquirks/sonoff](https://github.com/zigpy/zha-device-handlers/tree/dev/zhaquirks/sonoff)
 - [PR aperte SONOFF](https://github.com/zigpy/zha-device-handlers/pulls?q=is%3Apr+is%3Aopen+SONOFF+in%3Atitle)
 - [Issue aperte SONOFF](https://github.com/zigpy/zha-device-handlers/issues?q=is%3Aissue+is%3Aopen+SONOFF+in%3Atitle)
-- Dati: `data/devices.json` · rigenerato da `scripts/build.py` (GitHub Actions settimanale)
+- Dati: `data/devices.json` · [CHANGELOG.md](CHANGELOG.md) (quando ogni quirk è diventato disponibile) · rigenerato da `scripts/build.py` (GitHub Actions quotidiana)
 
