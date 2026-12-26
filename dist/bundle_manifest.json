@@ -1,0 +1,297 @@
+{
+  "generated_at": "2026-12-26T19:13:33Z",
+  "zha_quirks_version": "2.5.1",
+  "file": "dist/sonoff_pending_quirks.py",
+  "models": {
+    "BASIC-ZB1GSP": {
+      "pr": 5033
+    },
+    "DONGLE-E_R": {
+      "pr": 5564
+    },
+    "Dongle-PMG24_ZBRouter": {
+      "pr": 5565
+    },
+    "MINI-ZB1GP": {
+      "pr": 5186
+    },
+    "MINI-ZB1GS": {
+      "pr": 5186
+    },
+    "MINI-ZB1GSP": {
+      "pr": 5186
+    },
+    "MINI-ZBDIM": {
+      "pr": 5759
+    },
+    "S61SZBTPB": {
+      "pr": 5298
+    },
+    "SNZB-02B": {
+      "pr": 5783
+    },
+    "SNZB-02M": {
+      "pr": 5955
+    },
+    "SNZB-02P": {
+      "pr": 4263
+    },
+    "SNZB-02UL": {
+      "pr": 5340
+    },
+    "SNZB-03PR2": {
+      "pr": 4714
+    },
+    "SNZB-04PR2": {
+      "pr": 5131
+    },
+    "SNZB-06P24": {
+      "pr": 4907
+    },
+    "SNZB-09P": {
+      "pr": 5136
+    },
+    "SNZB-SSZ2N": {
+      "pr": 5997
+    },
+    "SNZT-03P": {
+      "pr": 5418
+    },
+    "SNZT-04P": {
+      "pr": 5419
+    },
+    "SWV-ZF2": {
+      "pr": 5110
+    },
+    "SWV-ZFE": {
+      "pr": 4927
+    },
+    "SWV-ZFU": {
+      "pr": 5258
+    },
+    "TP-WGZBA": {
+      "pr": 5201
+    },
+    "TRV-ZBL": {
+      "pr": 6015
+    },
+    "ZBMicro": {
+      "pr": 5703
+    }
+  },
+  "entries": [
+    {
+      "name": "pr4263_snzb02p",
+      "pr": 4263,
+      "path": "zhaquirks/sonoff/snzb02p.py",
+      "models": [
+        "SNZB-02P"
+      ],
+      "status": "added"
+    },
+    {
+      "name": "pr4714_snzb03pr2",
+      "pr": 4714,
+      "path": "zhaquirks/sonoff/snzb03pr2.py",
+      "models": [
+        "SNZB-03PR2"
+      ],
+      "status": "added"
+    },
+    {
+      "name": "pr4907_snzb06p24",
+      "pr": 4907,
+      "path": "zhaquirks/sonoff/snzb06p24.py",
+      "models": [
+        "SNZB-06P24"
+      ],
+      "status": "added"
+    },
+    {
+      "name": "pr4927_swv_zfe",
+      "pr": 4927,
+      "path": "zhaquirks/sonoff/swv_zfe.py",
+      "models": [
+        "SWV-ZFE"
+      ],
+      "status": "added"
+    },
+    {
+      "name": "pr5033_basic_zb1gsp",
+      "pr": 5033,
+      "path": "zhaquirks/sonoff/basic_zb1gsp.py",
+      "models": [
+        "BASIC-ZB1GSP"
+      ],
+      "status": "added"
+    },
+    {
+      "name": "pr5110_sonoff_swv2c",
+      "pr": 5110,
+      "path": "zhaquirks/sonoff/sonoff_swv2c.py",
+      "models": [
+        "SWV-ZF2"
+      ],
+      "status": "added"
+    },
+    {
+      "name": "pr5131_snzb04pr2",
+      "pr": 5131,
+      "path": "zhaquirks/sonoff/snzb04pr2.py",
+      "models": [
+        "SNZB-04PR2"
+      ],
+      "status": "added"
+    },
+    {
+      "name": "pr5136_snzb09p",
+      "pr": 5136,
+      "path": "zhaquirks/sonoff/snzb09p.py",
+      "models": [
+        "SNZB-09P"
+      ],
+      "status": "added"
+    },
+    {
+      "name": "pr5186_mini_zb1_family",
+      "pr": 5186,
+      "path": "zhaquirks/sonoff/mini-zb1 family.py",
+      "models": [
+        "MINI-ZB1GP",
+        "MINI-ZB1GS",
+        "MINI-ZB1GSP"
+      ],
+      "status": "added"
+    },
+    {
+      "name": "pr5201_tp_wgzba",
+      "pr": 5201,
+      "path": "zhaquirks/sonoff/tp_wgzba.py",
+      "models": [
+        "TP-WGZBA"
+      ],
+      "status": "added"
+    },
+    {
+      "name": "pr5258_swv",
+      "pr": 5258,
+      "path": "zhaquirks/sonoff/swv.py",
+      "models": [
+        "SWV-ZFU"
+      ],
+      "status": "modified"
+    },
+    {
+      "name": "pr5298_s61szbtpb",
+      "pr": 5298,
+      "path": "zhaquirks/sonoff/s61szbtpb.py",
+      "models": [
+        "S61SZBTPB"
+      ],
+      "status": "added"
+    },
+    {
+      "name": "pr5340_snzb02ul",
+      "pr": 5340,
+      "path": "zhaquirks/sonoff/snzb02ul.py",
+      "models": [
+        "SNZB-02UL"
+      ],
+      "status": "added"
+    },
+    {
+      "name": "pr5418_snzt03p",
+      "pr": 5418,
+      "path": "zhaquirks/sonoff/snzt03p.py",
+      "models": [
+        "SNZT-03P"
+      ],
+      "status": "added"
+    },
+    {
+      "name": "pr5419_snzt04p",
+      "pr": 5419,
+      "path": "zhaquirks/sonoff/snzt04p.py",
+      "models": [
+        "SNZT-04P"
+      ],
+      "status": "added"
+    },
+    {
+      "name": "pr5564_dongle_e_router",
+      "pr": 5564,
+      "path": "zhaquirks/sonoff/dongle_e_router.py",
+      "models": [
+        "DONGLE-E_R"
+      ],
+      "status": "added"
+    },
+    {
+      "name": "pr5565_pmg24_router",
+      "pr": 5565,
+      "path": "zhaquirks/sonoff/pmg24_router.py",
+      "models": [
+        "Dongle-PMG24_ZBRouter"
+      ],
+      "status": "added"
+    },
+    {
+      "name": "pr5703_zbmicro",
+      "pr": 5703,
+      "path": "zhaquirks/sonoff/zbmicro.py",
+      "models": [
+        "ZBMicro"
+      ],
+      "status": "added"
+    },
+    {
+      "name": "pr5759_mini_zbdim",
+      "pr": 5759,
+      "path": "zhaquirks/sonoff/mini_zbdim.py",
+      "models": [
+        "MINI-ZBDIM"
+      ],
+      "status": "added"
+    },
+    {
+      "name": "pr5783_snzb02b",
+      "pr": 5783,
+      "path": "zhaquirks/sonoff/snzb02b.py",
+      "models": [
+        "SNZB-02B"
+      ],
+      "status": "added"
+    },
+    {
+      "name": "pr5955_snzb02m",
+      "pr": 5955,
+      "path": "zhaquirks/sonoff/snzb02m.py",
+      "models": [
+        "SNZB-02M"
+      ],
+      "status": "added"
+    },
+    {
+      "name": "pr5997_snzb_ssz2n",
+      "pr": 5997,
+      "path": "zhaquirks/sonoff/snzb_ssz2n.py",
+      "models": [
+        "SNZB-SSZ2N"
+      ],
+      "status": "added"
+    },
+    {
+      "name": "pr6015_trvzbl",
+      "pr": 6015,
+      "path": "zhaquirks/sonoff/trvzbl.py",
+      "models": [
+        "TRV-ZBL"
+      ],
+      "status": "added"
+    }
+  ],
+  "missing": [
+    "SWV (family)",
+    "ZBM5 (family)"
+  ]
+}

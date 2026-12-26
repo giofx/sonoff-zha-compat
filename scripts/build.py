@@ -585,7 +585,24 @@ def main() -> int:
              "(UTC timestamp, zha-quirks version, dev commit).")
     L.append("- [`AGENTS.md`](AGENTS.md) explains scope, architecture and how to extend the tracker "
              "(other vendors, more sources).")
-    L.append("\n### Sources\n")
+    L.append("\n## 8. Single-file bundle for pending quirks\n")
+    bm_path = ROOT / "dist" / "bundle_manifest.json"
+    if bm_path.exists():
+        bm = json.loads(bm_path.read_text())
+        L.append(
+            f"[`dist/sonoff_pending_quirks.py`](dist/sonoff_pending_quirks.py) packs the quirk sources of all "
+            f"PR-only models into one file ({len(bm.get('entries', []))} quirks, {len(bm.get('models', {}))} models, "
+            f"generated {bm.get('generated_at', '?')[:10]}). Copy it into ZHA's `custom_quirks_path`, reload ZHA, done."
+        )
+    else:
+        L.append("_Bundle not generated yet (run `scripts/build_bundle.py`)._")
+    L.append("- Built from the best open PR per model (non-draft, non-conflicting, newest). Manifest: `dist/bundle_manifest.json`.")
+    L.append("- Each quirk runs in its own module namespace: the PR sources reuse class names (`SonoffCluster`, ...).")
+    L.append("- A quirk that fails to load is logged and skipped instead of breaking the bundle (e.g. PR #5110, SWV-ZF2, fails on zha-quirks 2.5.x).")
+    L.append("- Quirks from PRs that modify a shipped file (currently #5258 `swv.py`) take precedence over the built-in quirk.")
+    L.append("- When a model lands in a zha-quirks release it is dropped from the bundle automatically.\n")
+
+    L.append("### Sources\n")
     L.append("- [zhaquirks/sonoff](https://github.com/zigpy/zha-device-handlers/tree/dev/zhaquirks/sonoff)")
     L.append("- [Open SONOFF PRs](https://github.com/zigpy/zha-device-handlers/pulls?q=is%3Apr+is%3Aopen+SONOFF+in%3Atitle)")
     L.append("- [Open SONOFF issues](https://github.com/zigpy/zha-device-handlers/issues?q=is%3Aissue+is%3Aopen+SONOFF+in%3Atitle)")

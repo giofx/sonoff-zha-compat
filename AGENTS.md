@@ -19,6 +19,8 @@ Assistant's Zigbee integration):
   quirk", and "dongles/routers"
 - what eWeLink's own CUBE OS says each model can do (public capability JSON), and
   which of those capabilities are mentioned by an open PR/issue (gap hints)
+- a ready-to-use single-file bundle (`dist/sonoff_pending_quirks.py`) with all the
+  PR-only quirks, so a user can drop one file into ZHA's custom_quirks_path
 
 Everything is generated: no manual edits to `README.md`, `CHANGELOG.md` or `data/*.json`.
 
@@ -54,6 +56,9 @@ Not done yet / ideas: see "How to extend".
 | `data/first_seen.json` | first zha-quirks release that shipped each model (backfill) |
 | `scripts/build.py` | the generator (fetch → classify → render) |
 | `scripts/backfill_first_seen.py` | one-off binary search over PyPI releases for `first_seen.json` |
+| `scripts/build_bundle.py` | builds `dist/sonoff_pending_quirks.py` from the best open PR per PR-only model |
+| `dist/sonoff_pending_quirks.py` | generated single-file bundle (self-contained, drop-in) |
+| `dist/bundle_manifest.json` | which PR/file/model is inside the bundle (and overrides) |
 | `.github/workflows/update.yml` | daily cron 06:00 UTC + `workflow_dispatch`, commits the result |
 
 ## Data model (`data/devices.json`)
@@ -112,11 +117,34 @@ Not done yet / ideas: see "How to extend".
    `ALIASES` / `FAMILIES` / `EXTRA_MODELS` cover titles that don't contain a model string.
 8. Render: README sections, CHANGELOG diff vs previous `devices.json`, JSON files.
 
+## Bundle generator (`scripts/build_bundle.py`)
+
+- Input: `data/devices.json` (PR-only models) → per model pick best PR: non-draft,
+  mergeable_state != dirty, newest `updated_at`.
+- For each chosen PR: GET `/pulls/{n}` (head sha), `/pulls/{n}/files`, and
+  `/contents/{path}?ref={sha}` (URL-encode: a filename has a space:
+  `mini-zb1 family.py`). Keep only files under `zhaquirks/` whose source defines a
+  model chosen for that PR (regexes shared with build.py). Duplicate models across
+  files are dropped (first wins).
+- Output: one Python file with `_SOURCES = {name: {pr, path, models, b64}}` and a
+  loader that, per entry, registers a synthetic module + linecache entry and
+  `exec(compile(src, "<bundle>#<name>", "exec"), mod.__dict__)`. The per-module
+  namespace is required: PR files reuse class names (CustomSonoffCluster x8, ...).
+- Each exec is wrapped in try/except → a broken PR (e.g. #5110 SWV-ZF2: custom ZCL
+  type without `zcl_type` on zigpy 2.5.x) logs a warning and is skipped; `LOAD_ERRORS`
+  in the loaded bundle lists them.
+- Entries with `status == "modified"` replace a shipped file (currently #5258
+  `swv.py`) → the custom copy shadows the built-in quirk for those models.
+- Test recipe (this repo's venv approach): create a temp dir with only the bundle,
+  run `zhaquirks.setup(custom_quirks_path=dir)` with zigpy 2.5.x, then `match_entry`
+  a synthetic `ZigbeeDevice` per model from `dist/bundle_manifest.json`.
+
 ## Run / verify
 
 ```bash
-GITHUB_TOKEN=$(gh auth token) python3 scripts/build.py   # full run (~30-60 s, ~110 API calls)
-python3 scripts/backfill_first_seen.py                   # only when new models appear
+GITHUB_TOKEN=$(gh auth token) python3 scripts/build.py         # data + README + changelog (~110 API calls)
+GITHUB_TOKEN=$(gh auth token) python3 scripts/build_bundle.py  # dist/ single-file bundle
+python3 scripts/backfill_first_seen.py                         # only when new models appear
 ```
 
 - A second run on the same day must produce `changelog: 0 new lines` and no diff
@@ -148,6 +176,9 @@ python3 scripts/backfill_first_seen.py                   # only when new models 
 - `first_seen` backfill assumes a model, once added, is never removed.
 - The eWeLink CUBE database lags (e.g. BASIC-ZB1GSP is missing) and describes what the
   vendor platform exposes, not what ZHA does; gap hints are keyword matches on titles.
+- The bundle is a snapshot of PR sources at the PR head commit: it is not reviewed
+  code and can contain bugs; quirks that fail to load are skipped with a warning.
+  Last known failure: #5110 (SWV-ZF2) — custom ZCL type missing `zcl_type`.
 - API budget: ~2 calls per open PR. With 53 PRs that's ~110 calls/run, safe for the
   1000/h repo-scoped `GITHUB_TOKEN`; if PR count grows past ~400, batch or cache.
 
