@@ -2,7 +2,7 @@
 
 ![last check](dist/badge-last-check.svg) ![ZHA quirks](dist/badge-merged.svg) ![PR only](dist/badge-pr-only.svg) ![license](dist/badge-license.svg)
 
-**Last check:** 2026-12-26 23:37 UTC · zha-quirks `2.5.1` (ships with HA `2026.12.0`) · dev branch `e8729f67bce1` · 53 open PRs · 25 open issues  
+**Last check:** 2026-12-26 23:50 UTC · zha-quirks `2.5.1` (ships with HA `2026.12.0`) · dev branch `e8729f67bce1` · 53 open PRs · 25 open issues  
 The tracker runs daily via GitHub Actions; the timestamp is stored in [`data/last_check.json`](data/last_check.json) and in `data/devices.json` (`last_checked_at`), so you can always tell how fresh the data is. Changes over time are in [CHANGELOG.md](CHANGELOG.md).
 
 ## Summary
@@ -313,6 +313,7 @@ _Classification for 6a/6b is a heuristic: it checks whether the Zigbee2MQTT defi
 - A quirk that fails to load is logged and skipped instead of breaking the bundle (e.g. PR #5110, SWV-ZF2, fails on zha-quirks 2.5.x).
 - Quirks from PRs that modify a shipped file (currently #5258 `swv.py`) take precedence over the built-in quirk.
 - When a model lands in a zha-quirks release it is dropped from the bundle automatically.
+- On Home Assistant, auto-pull it with `shell_command` + an automation that reloads ZHA only when the file changed: [docs/ha_auto_pull.md](docs/ha_auto_pull.md).
 
 ### Sources
 

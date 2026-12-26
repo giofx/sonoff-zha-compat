@@ -803,7 +803,9 @@ def main() -> int:
     L.append("- Each quirk runs in its own module namespace: the PR sources reuse class names (`SonoffCluster`, ...).")
     L.append("- A quirk that fails to load is logged and skipped instead of breaking the bundle (e.g. PR #5110, SWV-ZF2, fails on zha-quirks 2.5.x).")
     L.append("- Quirks from PRs that modify a shipped file (currently #5258 `swv.py`) take precedence over the built-in quirk.")
-    L.append("- When a model lands in a zha-quirks release it is dropped from the bundle automatically.\n")
+    L.append("- When a model lands in a zha-quirks release it is dropped from the bundle automatically.")
+    L.append("- On Home Assistant, auto-pull it with `shell_command` + an automation that reloads ZHA only "
+             "when the file changed: [docs/ha_auto_pull.md](docs/ha_auto_pull.md).\n")
 
     L.append("### Sources\n")
     L.append("- [zhaquirks/sonoff](https://github.com/zigpy/zha-device-handlers/tree/dev/zhaquirks/sonoff)")
