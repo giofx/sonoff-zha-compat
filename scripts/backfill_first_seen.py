@@ -59,11 +59,11 @@ def main() -> None:
     rel = release_list()
     latest = rel[-1]
     all_models = sorted(models(latest[0]))
-    print(f"{len(rel)} release, {len(all_models)} modelli SONOFF nella più recente")
+    print(f"{len(rel)} releases, {len(all_models)} SONOFF models in the latest")
 
     out: dict[str, dict] = {}
     for m in all_models:
-        lo, hi = 0, len(rel) - 1          # hi = indice con presenza accertata
+        lo, hi = 0, len(rel) - 1          # hi = index known to contain the model
         assert m in models(rel[hi][0])
         while lo < hi:
             mid = (lo + hi) // 2
@@ -75,7 +75,7 @@ def main() -> None:
         print(f"  {m:22s} -> {rel[lo][0]} ({rel[lo][1]})")
 
     (ROOT / "data" / "first_seen.json").write_text(json.dumps(out, indent=2) + "\n")
-    print("scritto data/first_seen.json, wheel scaricati:", len(cache))
+    print("wrote data/first_seen.json, wheels downloaded:", len(cache))
 
 
 if __name__ == "__main__":
