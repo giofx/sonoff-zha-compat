@@ -17,6 +17,8 @@ Assistant's Zigbee integration):
 - which models known to Zigbee2MQTT have neither quirk nor PR, split into
   "standard ZCL — works without a quirk", "manufacturer-specific — would need a
   quirk", and "dongles/routers"
+- what eWeLink's own CUBE OS says each model can do (public capability JSON), and
+  which of those capabilities are mentioned by an open PR/issue (gap hints)
 
 Everything is generated: no manual edits to `README.md`, `CHANGELOG.md` or `data/*.json`.
 
@@ -34,6 +36,7 @@ Done in the last pass:
 - open issues tracked and mapped to models
 - section "Feature gaps in already-supported devices" (open PRs on merged models)
 - "no quirk, no PR" split into 5a/5b/5c using a Z2M-definition heuristic
+- eWeLink CUBE OS capability database integrated (section 5 of README, `cube_*` fields)
 - parser fix: SONOFF quirks are registered under manufacturers `SONOFF` **and**
   `eWeLink` (e.g. SNZB-01P/03P/04P, WB01, CK-TLSR8656…(7000)) and via
   `.applies_to()` / `.also_applies_to()`; before the fix 6 models were misclassified
@@ -71,6 +74,8 @@ Not done yet / ideas: see "How to extend".
       "category": "device" | "bridge",   # bridge = dongle/router/coordinator
       "needs_quirk": true | false | null,# heuristic, null for bridges
       "first_seen": {"version": "...", "date": "YYYY-MM-DD"} | null,
+      "cube_capabilities": ["inching", "..."] | null,   # eWeLink CUBE OS database
+      "cube_gaps": {"inching": ["#5135", "#5317"]} | null,
       "prs": [{"number", "title", "url", "updated_at", "created_at",
                "days_open", "why_open", "mergeable_state", "draft"}],
       "issues": [{"number", "title", "url", "updated_at", "created_at"}]
@@ -89,16 +94,23 @@ Not done yet / ideas: see "How to extend".
 3. `z2m_catalog()` — `sonoff.ts` from zigbee-herdsman-converters. Blocks start at
    `zigbeeModel: [...]`; `description` is extracted, `custom` is true when the block
    uses `deviceAddCustomCluster|customCluster|sonoffExtend.` (→ likely needs a quirk).
-4. `search_issues()` — GitHub search API for open PRs / issues with `SONOFF in:title`.
-5. `enrich_pr()` — REST `pulls/{n}` + `pulls/{n}/reviews` → `why_open`, `days_open`.
+4. `cube_catalog()` — GET https://cube-web.ewelink.cc/zigbee2cube/supported_devices.json
+   (the JSON behind cube.ewelink.cc/compatibility-check/zigbee; 4k+ devices, all
+   vendors). Keeps vendor SONOFF/eWeLink, merges by `model` and `modelId`
+   (aliases: WS01 -> SNZB-05P). Failure is non-fatal (returns {}).
+   `capability_gaps()` flags a capability when one of its tokens (split on / @ -,
+   >=4 chars, not in GENERIC_CAP_TOKENS) appears in an open PR/issue title for the
+   same model — e.g. ZBMINIR2 `inching` -> #5135, #5317.
+5. `search_issues()` — GitHub search API for open PRs / issues with `SONOFF in:title`.
+6. `enrich_pr()` — REST `pulls/{n}` + `pulls/{n}/reviews` → `why_open`, `days_open`.
    Reason mapping: draft → "Draft"; mergeable_state dirty → "Merge conflicts";
    CHANGES_REQUESTED → "Changes requested"; unstable → "CI not green";
    behind → "Behind base branch"; blocked → "Approved — awaiting merge" if a review
    is APPROVED else "Awaiting maintainer review"; clean → "Ready to merge…".
-6. `models_in_title()` — maps free-text PR titles to models: longest model first with
+7. `models_in_title()` — maps free-text PR titles to models: longest model first with
    word boundaries, blanking matched text to avoid prefix hits (SNZB-01 vs SNZB-01M);
    `ALIASES` / `FAMILIES` / `EXTRA_MODELS` cover titles that don't contain a model string.
-7. Render: README sections, CHANGELOG diff vs previous `devices.json`, JSON files.
+8. Render: README sections, CHANGELOG diff vs previous `devices.json`, JSON files.
 
 ## Run / verify
 
@@ -134,6 +146,8 @@ python3 scripts/backfill_first_seen.py                   # only when new models 
 - Feature gaps only show what has an open PR; a missing feature nobody wrote a PR for
   shows up only if there is an open issue.
 - `first_seen` backfill assumes a model, once added, is never removed.
+- The eWeLink CUBE database lags (e.g. BASIC-ZB1GSP is missing) and describes what the
+  vendor platform exposes, not what ZHA does; gap hints are keyword matches on titles.
 - API budget: ~2 calls per open PR. With 53 PRs that's ~110 calls/run, safe for the
   1000/h repo-scoped `GITHUB_TOKEN`; if PR count grows past ~400, batch or cache.
 
@@ -144,6 +158,11 @@ python3 scripts/backfill_first_seen.py                   # only when new models 
 2. **More sources** — SONOFF Help Center per-device pages (some list "ZHA script merged
    or not"), zigbee.blakadder.com ZHA database, Home Assistant release notes / core PRs
    that bump `zha-quirks` (to map zha-quirks versions → HA versions).
+   Note: eWeLink's CUBE-OS GitHub repo ships only OS images (closed source); its
+   compatibility DB is the JSON already used here. The path name `zigbee2cube`
+   suggests CUBE's Zigbee support is derived from Z2M definitions. CoolKit's
+   `eWeLink-API/en/UIIDProtocol.md` documents cloud UIIDs (class-level, mostly Wi-Fi);
+   `CoolKit-Technologies/DevDocs/Zigbee` has per-OEM-module guides (Chinese).
 3. **Feature gaps without PRs** — compare Z2M `exposes` per model with the quirk's
    entity metadata (e.g. inching, turbo, external trigger) to flag capabilities ZHA
    doesn't expose yet.

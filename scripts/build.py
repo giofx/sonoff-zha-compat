@@ -63,6 +63,13 @@ EXTRA_MODELS = ["SNZB-SSZ2N"]
 
 BRIDGE_RE = re.compile(r"dongle|router|coordinator|nspanel|\bcam\b|-router", re.I)
 
+# capability words too generic to be useful as a gap hint on their own
+GENERIC_CAP_TOKENS = {
+    "power", "startup", "lqi", "rssi", "battery", "switch", "state", "mode",
+    "level", "status", "control", "value", "open", "close", "press",
+    "identify", "temperature", "humidity", "motion", "contact", "fault", "alert",
+}
+
 
 class HttpError(RuntimeError):
     pass
@@ -150,6 +157,63 @@ def z2m_catalog() -> dict[str, dict]:
         for model in re.findall(r'"([^"]+)"', m.group(1)):
             out[model] = {"description": desc.group(1) if desc else "", "custom": custom}
     return out
+
+
+def cube_catalog() -> dict[str, dict]:
+    """eWeLink CUBE OS public capability database (vendor's own view of each model).
+
+    The CUBE OS repo itself only ships images; the compatibility page at
+    cube.ewelink.cc/compatibility-check/zigbee loads this JSON. Keys are matched by
+    both `model` and `modelId` (CUBE sometimes lists aliases, e.g. WS01 -> SNZB-05P).
+    Returns {} if the endpoint is unreachable (the run continues without it).
+    """
+    try:
+        items = json.loads(http("https://cube-web.ewelink.cc/zigbee2cube/supported_devices.json"))
+    except Exception as exc:  # noqa: BLE001
+        print(f"  WARNING: eWeLink CUBE catalog unavailable ({exc})")
+        return {}
+    out: dict[str, dict] = {}
+    for x in items:
+        vendor = (x.get("vendor") or "").lower()
+        if "sonoff" not in vendor and "ewelink" not in vendor:
+            continue
+        caps = {c for c in (x.get("capabilities") or []) if c}
+        category = x.get("display_category")
+        for key in {x.get("model"), x.get("modelId")}:
+            if not key:
+                continue
+            entry = out.setdefault(key, {"capabilities": set(), "categories": set()})
+            entry["capabilities"].update(caps)
+            if category:
+                entry["categories"].add(category)
+    return {
+        k: {"capabilities": sorted(v["capabilities"]), "categories": sorted(v["categories"])}
+        for k, v in out.items()
+    }
+
+
+def capability_gaps(caps: list[str], prs: list[dict], issues: list[dict]) -> dict[str, list[str]]:
+    """Capabilities that show up in open PR/issue titles for the model (hints of gaps)."""
+    refs = prs + issues
+    if not caps or not refs:
+        return {}
+    hints: dict[str, list[str]] = {}
+    for cap in caps:
+        tokens = [
+            t
+            for t in re.split(r"[/@\-]", cap.lower())
+            if len(t) >= 4 and t not in GENERIC_CAP_TOKENS
+        ]
+        if not tokens:
+            continue
+        hits: set[int] = set()
+        for r in refs:
+            title = re.sub(r"[^a-z0-9]+", " ", r["title"].lower())
+            if any(re.search(r"\b" + re.escape(t) + r"\b", title) for t in tokens):
+                hits.add(r["number"])
+        if hits:
+            hints[cap] = [f"#{n}" for n in sorted(hits)]
+    return hints
 
 
 def pr_reason(detail: dict, reviews: list[dict]) -> str:
@@ -320,6 +384,9 @@ def main() -> int:
     print("fetching SONOFF definitions from Z2M…")
     catalog = z2m_catalog()
     print(f"  {len(catalog)} models known to Z2M")
+    print("fetching eWeLink CUBE capability database…")
+    cube = cube_catalog()
+    print(f"  {len(cube)} SONOFF/eWeLink models with CUBE capabilities")
     print("fetching open PRs…")
     prs = search_issues(f"repo:{REPO}+is:pr+is:open+SONOFF+in:title")
     prs = [enrich_pr(p) for p in prs]
@@ -349,6 +416,9 @@ def main() -> int:
         cat = catalog.get(m, {})
         desc = cat.get("description", "")
         bridge = bool(BRIDGE_RE.search(f"{m} {desc}"))
+        dev_prs = sorted(by_pr.get(m, []), key=lambda x: x["updated_at"], reverse=True)
+        dev_issues = sorted(by_issue.get(m, []), key=lambda x: x["updated_at"], reverse=True)
+        caps = (cube.get(m) or {}).get("capabilities") or []
         devices.append(
             {
                 "model": m,
@@ -358,8 +428,10 @@ def main() -> int:
                 "category": "bridge" if bridge else "device",
                 "needs_quirk": None if bridge else bool(cat.get("custom", False)),
                 "first_seen": first_seen.get(m),
-                "prs": sorted(by_pr.get(m, []), key=lambda x: x["updated_at"], reverse=True),
-                "issues": sorted(by_issue.get(m, []), key=lambda x: x["updated_at"], reverse=True),
+                "cube_capabilities": caps or None,
+                "cube_gaps": capability_gaps(caps, dev_prs, dev_issues) or None,
+                "prs": dev_prs,
+                "issues": dev_issues,
             }
         )
 
@@ -370,6 +442,8 @@ def main() -> int:
     standard = [d for d in none if d["category"] == "device" and not d["needs_quirk"]]
     bridges = [d for d in none if d["category"] == "bridge"]
     feature_gaps = [d for d in merged if d["prs"]]
+    cube_models = [d for d in devices if d.get("cube_capabilities")]
+    cube_gap_models = [d for d in devices if d.get("cube_gaps")]
 
     dev_commit = zhaquirks_dev_commit()
     data = {
@@ -387,6 +461,8 @@ def main() -> int:
             "open_prs": len(prs),
             "open_issues": len(issues),
             "feature_gap_models": len(feature_gaps),
+            "cube_models": len(cube_models),
+            "cube_gap_models": len(cube_gap_models),
         },
         "devices": devices,
     }
@@ -417,6 +493,10 @@ def main() -> int:
         f"(would need a quirk), {len(bridges)} are dongles/routers."
     )
     L.append(f"- **{len(feature_gaps)}** supported models still have open PRs for missing features/fixes.")
+    L.append(
+        f"- **{len(cube_models)}** models have a capability list from the eWeLink CUBE OS database; "
+        f"{len(cube_gap_models)} of them have a CUBE capability mentioned by an open PR/issue (section 5)."
+    )
     L.append("- No quirk does **not** mean incompatible.\n")
 
     L.append("## 1. Supported in ZHA (native quirk)\n")
@@ -465,19 +545,39 @@ def main() -> int:
         L.append("_None._")
     L.append("")
 
-    L.append("## 5. No quirk and no PR\n")
-    L.append("### 5a. Manufacturer-specific — would need a quirk\n")
+    L.append("## 5. eWeLink CUBE OS reference capabilities\n")
+    L.append(
+        "_Vendor-side view: the public JSON behind cube.ewelink.cc/compatibility-check/zigbee "
+        "(zigbee2cube/supported_devices.json) lists the capabilities eWeLink's CUBE OS exposes per model. "
+        "CUBE OS itself is closed source (the GitHub repo ships images only), the database is public. "
+        "'Gap hints' = a CUBE capability whose keywords also appear in an open PR/issue title for that model._\n"
+    )
+    if cube_models:
+        L.append("| Model | Status | CUBE capabilities | Gap hints (open PR/issue) |")
+        L.append("|---|---|---|---|")
+        for d in sorted(cube_models, key=lambda x: x["model"]):
+            caps = ", ".join(d["cube_capabilities"])
+            gaps = d.get("cube_gaps") or {}
+            gaps_txt = "; ".join(f"`{k}` → {', '.join(v)}" for k, v in gaps.items()) or "—"
+            L.append(f"| `{d['model']}` | {d['status']} | {caps} | {gaps_txt} |")
+    else:
+        L.append("_CUBE database unavailable at the last run._")
+    L.append("")
+
+    L.append("## 6. No quirk and no PR\n")
+    L.append("### 6a. Manufacturer-specific — would need a quirk\n")
     L.append(", ".join(f"`{d['model']}` ({d['description']})" if d["description"] else f"`{d['model']}`" for d in sorted(needs_quirk, key=lambda x: x["model"])) or "_None._")
-    L.append("\n### 5b. Standard ZCL — works without a quirk\n")
+    L.append("\n### 6b. Standard ZCL — works without a quirk\n")
     L.append(", ".join(f"`{d['model']}` ({d['description']})" if d["description"] else f"`{d['model']}`" for d in sorted(standard, key=lambda x: x["model"])))
-    L.append("\n### 5c. Dongles, routers and bridges\n")
+    L.append("\n### 6c. Dongles, routers and bridges\n")
     L.append(", ".join(f"`{d['model']}`" for d in sorted(bridges, key=lambda x: x["model"])))
-    L.append("\n_Classification for 5a/5b is a heuristic: it checks whether the Zigbee2MQTT definition "
+    L.append("\n_Classification for 6a/6b is a heuristic: it checks whether the Zigbee2MQTT definition "
              "uses manufacturer-specific clusters/helpers. It is a hint, not a guarantee._\n")
 
-    L.append("## 6. How it works\n")
+    L.append("## 7. How it works\n")
     L.append("- [scripts/build.py](scripts/build.py) pulls zha-quirks (PyPI + dev), the SONOFF catalog from "
-             "zigbee-herdsman-converters, and open PRs/issues from GitHub, then regenerates this README, "
+             "zigbee-herdsman-converters, the eWeLink CUBE capability JSON, and open PRs/issues from GitHub, "
+             "then regenerates this README, "
              "`CHANGELOG.md` and `data/*.json`.")
     L.append("- [`.github/workflows/update.yml`](.github/workflows/update.yml) runs it every day at 06:00 UTC "
              "(and on demand) and commits the refreshed snapshot (timestamp included).")

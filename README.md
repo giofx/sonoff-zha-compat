@@ -1,6 +1,6 @@
 # SONOFF × ZHA — quirk status tracker
 
-**Last check:** 2026-12-26 18:37 UTC · zha-quirks `2.5.1` · dev branch `e8729f67bce1` · 53 open PRs · 25 open issues  
+**Last check:** 2026-12-26 18:47 UTC · zha-quirks `2.5.1` · dev branch `e8729f67bce1` · 53 open PRs · 25 open issues  
 The tracker runs daily via GitHub Actions; the timestamp is stored in [`data/last_check.json`](data/last_check.json) and in `data/devices.json` (`last_checked_at`), so you can always tell how fresh the data is. Changes over time are in [CHANGELOG.md](CHANGELOG.md).
 
 ## Summary
@@ -9,6 +9,7 @@ The tracker runs daily via GitHub Actions; the timestamp is stored in [`data/las
 - **27** models exist only as open PRs (usable as custom quirks).
 - **37** models known to Zigbee2MQTT have neither quirk nor PR: 27 are standard ZCL (no quirk needed), 4 look manufacturer-specific (would need a quirk), 6 are dongles/routers.
 - **12** supported models still have open PRs for missing features/fixes.
+- **43** models have a capability list from the eWeLink CUBE OS database; 3 of them have a CUBE capability mentioned by an open PR/issue (section 5).
 - No quirk does **not** mean incompatible.
 
 ## 1. Supported in ZHA (native quirk)
@@ -187,25 +188,75 @@ _Open PRs that add missing functionality or fix behaviour on models ZHA already 
 | `ZBMINIL2` | [#4338](https://github.com/zigpy/zha-device-handlers/issues/4338) | [Device Support Request] Add quirk for Sonoff ZBMINIL2 | 2026-04-04 |
 | `SNZB-06P` | [#4348](https://github.com/zigpy/zha-device-handlers/issues/4348) | [Device Support Request] Sonoff SNZB-06P - Light level & Occupancy sensitivity | 2025-09-18 |
 
-## 5. No quirk and no PR
+## 5. eWeLink CUBE OS reference capabilities
 
-### 5a. Manufacturer-specific — would need a quirk
+_Vendor-side view: the public JSON behind cube.ewelink.cc/compatibility-check/zigbee (zigbee2cube/supported_devices.json) lists the capabilities eWeLink's CUBE OS exposes per model. CUBE OS itself is closed source (the GitHub repo ships images only), the database is public. 'Gap hints' = a CUBE capability whose keywords also appear in an open PR/issue title for that model._
+
+| Model | Status | CUBE capabilities | Gap hints (open PR/issue) |
+|---|---|---|---|
+| `01MINIZB` | none | lqi, power, rssi | — |
+| `BASICZBR3` | none | lqi, power, rssi | — |
+| `DONGLE-E_R` | pr | lqi, rssi | — |
+| `DS01` | merged | battery, contact, humidity, lqi, rssi, temperature | — |
+| `KF-01` | none | battery, lqi, press, rssi | — |
+| `KF01` | none | battery, lqi, press, rssi | — |
+| `MS01` | none | battery, lqi, motion, rssi | — |
+| `MSO1` | none | battery, lqi, motion, rssi | — |
+| `NSPanelP-Router` | none | lqi, rssi | — |
+| `S26R2ZB` | none | lqi, power, rssi | — |
+| `S31 Lite zb` | none | lqi, power, rssi | — |
+| `S40LITE` | none | lqi, power, rssi | — |
+| `S60ZBTPF` | merged | lqi, power, rssi, startup | — |
+| `S60ZBTPG` | merged | lqi, power, rssi, startup | — |
+| `SA-028-1` | none | lqi, power, rssi, startup | — |
+| `SA-029-1` | none | lqi, power, rssi, startup | — |
+| `SNZB-01` | none | battery, lqi, press, rssi | — |
+| `SNZB-01P` | merged | battery, lqi, press, rssi | — |
+| `SNZB-02` | none | battery, humidity, lqi, rssi, temperature | — |
+| `SNZB-02D` | merged | battery, humidity, identify, lqi, rssi, temperature, thermostat-mode-detect/humidity, thermostat-mode-detect/temperature | — |
+| `SNZB-02LD` | merged | battery, identify, lqi, rssi, temperature | — |
+| `SNZB-02P` | pr | battery, humidity, identify, lqi, rssi, temperature, thermostat-mode-detect/humidity, thermostat-mode-detect/temperature | — |
+| `SNZB-02WD` | merged | battery, humidity, identify, lqi, rssi, temperature | — |
+| `SNZB-03` | none | battery, lqi, motion, rssi | — |
+| `SNZB-03P` | merged | battery, identify, illumination-level, lqi, motion, rssi | — |
+| `SNZB-04` | none | battery, contact, lqi, rssi | — |
+| `SNZB-04P` | merged | battery, contact, lqi, rssi, tamper-alert | — |
+| `SNZB-05P` | none | battery, lqi, rssi, water-leak | — |
+| `SNZB-06P` | merged | illumination-level, lqi, motion, rssi | `illumination-level` → #5473, #5620, #5621, #5710 |
+| `SWV` | merged | battery, fault, irrigation/auto-controller, irrigation/work-mode, irrigation/work-status, lqi, power, rssi | — |
+| `TH01` | none | battery, contact, humidity, lqi, rssi, temperature | — |
+| `TRVZB` | merged | battery, child-lock, lqi, power-percentage/close, power-percentage/open, rssi, temperature, thermostat-remote-source/bind-status, thermostat-remote-source/temp, thermostat-target-setpoint/auto-mode, thermostat-target-setpoint/eco-mode, thermostat-target-setpoint/manual-mode, thermostat/adaptive-recovery-status, thermostat/thermostat-mode, window-detection | `thermostat/adaptive-recovery-status` → #5866, #5868 |
+| `WB-01` | none | battery, lqi, press, rssi | — |
+| `WB01` | merged | battery, humidity, lqi, press, rssi, temperature | — |
+| `Z111PL0H-1JX` | none | lqi, power, rssi, startup | — |
+| `ZBCurtain` | none | battery, lqi, motor-clb, motor-control, motor-reverse, percentage, rssi | — |
+| `ZBM5-1C-120` | merged | external, fault, lqi, network-led, power, relay-separate, rssi, startup, wire | — |
+| `ZBM5-2C-120` | merged | fault, lqi, network-led, rssi, toggle-external/1, toggle-external/2, toggle-relay-separate, toggle-startup/1, toggle-startup/2, toggle-startup/l1, toggle-startup/l2, toggle/1, toggle/2, toggle/l1, toggle/l2, wire | — |
+| `ZBM5-3C-120` | merged | fault, lqi, network-led, rssi, toggle-external/1, toggle-external/2, toggle-external/3, toggle-relay-separate, toggle-startup/1, toggle-startup/2, toggle-startup/3, toggle-startup/l1, toggle-startup/l2, toggle-startup/l3, toggle/1, toggle/2, toggle/3, toggle/l1, toggle/l2, toggle/l3, wire | — |
+| `ZBMINI-L` | none | lqi, power, rssi, startup | — |
+| `ZBMINIL2` | merged | lqi, power, rssi, startup | — |
+| `ZBMINIR2` | merged | inching, lqi, network-led, power, press, rssi, startup, switch-mode, transmit-power@boolean | `inching` → #5135, #5317 |
+| `ZBMicro` | pr | inching, lqi, power, rssi, startup, transmit-power | — |
+
+## 6. No quirk and no PR
+
+### 6a. Manufacturer-specific — would need a quirk
 
 `SNZT-02B` (Temperature and humidity sensor), `SS-Z2N` (Soil temperature and humidity sensor), `SWV-ZNE` (Zigbee smart water valve), `SWV-ZNU` (Zigbee smart water valve)
 
-### 5b. Standard ZCL — works without a quirk
+### 6b. Standard ZCL — works without a quirk
 
 `01MINIZB` (Zigbee two way smart switch), `BASICZBR3` (Zigbee smart switch), `CK-TLSR8656-SS5-01(7002)` (Motion sensor), `CK-TLSR8656-SS5-01(7003)` (Contact sensor), `CK-TLSR8656-SS5-01(7014)` (Temperature and humidity sensor), `CK-TLSR8656-SS5-01(7037)` (Zigbee CO sensor), `CK-TLSR8656-Z123SE24DY-01(7037)` (Zigbee CO sensor), `KF-01` (Wireless button), `KF01` (Wireless button), `MG1_5RZ` (Zigbee human presence radar (5.8 GHz)), `MS01` (Motion sensor), `MSO1` (Motion sensor), `S26R2ZB` (Zigbee smart plug), `S31 Lite zb` (Zigbee smart plug (US version)), `S40LITE` (15A Zigbee smart plug), `SA-028-1` (Smart Plug), `SA-029-1` (Smart Plug), `SNZB-01` (Wireless button), `SNZB-02` (Temperature and humidity sensor), `SNZB-03` (Motion sensor), `SNZB-04` (Contact sensor), `SNZB-05P` (Zigbee water sensor), `TH01` (Temperature and humidity sensor), `WB-01` (Wireless button), `Z111PL0H-1JX` (Smart Plug), `ZBCurtain` (Zigbee smart curtain motor), `ZBMINI-L` (Zigbee smart switch (no neutral))
 
-### 5c. Dongles, routers and bridges
+### 6c. Dongles, routers and bridges
 
 `CAM-Router`, `Cuber ZLI Router`, `Dongle-MP10_ZBRouter`, `Dongle-M_ZBRouter`, `Dongle-PP10`, `NSPanelP-Router`
 
-_Classification for 5a/5b is a heuristic: it checks whether the Zigbee2MQTT definition uses manufacturer-specific clusters/helpers. It is a hint, not a guarantee._
+_Classification for 6a/6b is a heuristic: it checks whether the Zigbee2MQTT definition uses manufacturer-specific clusters/helpers. It is a hint, not a guarantee._
 
-## 6. How it works
+## 7. How it works
 
-- [scripts/build.py](scripts/build.py) pulls zha-quirks (PyPI + dev), the SONOFF catalog from zigbee-herdsman-converters, and open PRs/issues from GitHub, then regenerates this README, `CHANGELOG.md` and `data/*.json`.
+- [scripts/build.py](scripts/build.py) pulls zha-quirks (PyPI + dev), the SONOFF catalog from zigbee-herdsman-converters, the eWeLink CUBE capability JSON, and open PRs/issues from GitHub, then regenerates this README, `CHANGELOG.md` and `data/*.json`.
 - [`.github/workflows/update.yml`](.github/workflows/update.yml) runs it every day at 06:00 UTC (and on demand) and commits the refreshed snapshot (timestamp included).
 - [`data/last_check.json`](data/last_check.json) holds the last successful check (UTC timestamp, zha-quirks version, dev commit).
 - [`AGENTS.md`](AGENTS.md) explains scope, architecture and how to extend the tracker (other vendors, more sources).

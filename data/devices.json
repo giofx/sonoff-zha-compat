@@ -1,6 +1,6 @@
 {
   "generated_at": "2026-12-26",
-  "last_checked_at": "2026-12-26T18:37:08Z",
+  "last_checked_at": "2026-12-26T18:47:33Z",
   "zha_quirks_version": "2.5.1",
   "zha_quirks_dev_commit": "e8729f67bce1",
   "summary": {
@@ -12,7 +12,9 @@
     "bridges": 6,
     "open_prs": 53,
     "open_issues": 25,
-    "feature_gap_models": 12
+    "feature_gap_models": 12,
+    "cube_models": 43,
+    "cube_gap_models": 3
   },
   "devices": [
     {
@@ -23,6 +25,12 @@
       "category": "device",
       "needs_quirk": false,
       "first_seen": null,
+      "cube_capabilities": [
+        "lqi",
+        "power",
+        "rssi"
+      ],
+      "cube_gaps": null,
       "prs": [],
       "issues": []
     },
@@ -34,6 +42,8 @@
       "category": "device",
       "needs_quirk": true,
       "first_seen": null,
+      "cube_capabilities": null,
+      "cube_gaps": null,
       "prs": [
         {
           "number": 5033,
@@ -57,6 +67,12 @@
       "category": "device",
       "needs_quirk": false,
       "first_seen": null,
+      "cube_capabilities": [
+        "lqi",
+        "power",
+        "rssi"
+      ],
+      "cube_gaps": null,
       "prs": [],
       "issues": [
         {
@@ -76,6 +92,8 @@
       "category": "bridge",
       "needs_quirk": null,
       "first_seen": null,
+      "cube_capabilities": null,
+      "cube_gaps": null,
       "prs": [],
       "issues": []
     },
@@ -90,6 +108,8 @@
         "version": "1.0.0",
         "date": "2026-02-25"
       },
+      "cube_capabilities": null,
+      "cube_gaps": null,
       "prs": [],
       "issues": []
     },
@@ -101,6 +121,8 @@
       "category": "device",
       "needs_quirk": false,
       "first_seen": null,
+      "cube_capabilities": null,
+      "cube_gaps": null,
       "prs": [],
       "issues": []
     },
@@ -112,6 +134,8 @@
       "category": "device",
       "needs_quirk": false,
       "first_seen": null,
+      "cube_capabilities": null,
+      "cube_gaps": null,
       "prs": [],
       "issues": []
     },
@@ -123,6 +147,8 @@
       "category": "device",
       "needs_quirk": false,
       "first_seen": null,
+      "cube_capabilities": null,
+      "cube_gaps": null,
       "prs": [],
       "issues": []
     },
@@ -134,6 +160,8 @@
       "category": "device",
       "needs_quirk": false,
       "first_seen": null,
+      "cube_capabilities": null,
+      "cube_gaps": null,
       "prs": [],
       "issues": []
     },
@@ -145,6 +173,8 @@
       "category": "device",
       "needs_quirk": false,
       "first_seen": null,
+      "cube_capabilities": null,
+      "cube_gaps": null,
       "prs": [],
       "issues": []
     },
@@ -156,6 +186,8 @@
       "category": "bridge",
       "needs_quirk": null,
       "first_seen": null,
+      "cube_capabilities": null,
+      "cube_gaps": null,
       "prs": [],
       "issues": []
     },
@@ -167,6 +199,11 @@
       "category": "bridge",
       "needs_quirk": null,
       "first_seen": null,
+      "cube_capabilities": [
+        "lqi",
+        "rssi"
+      ],
+      "cube_gaps": null,
       "prs": [
         {
           "number": 5564,
@@ -193,6 +230,15 @@
         "version": "0.0.110",
         "date": "2024-01-30"
       },
+      "cube_capabilities": [
+        "battery",
+        "contact",
+        "humidity",
+        "lqi",
+        "rssi",
+        "temperature"
+      ],
+      "cube_gaps": null,
       "prs": [],
       "issues": []
     },
@@ -207,6 +253,8 @@
         "version": "2.4.0",
         "date": "2026-10-28"
       },
+      "cube_capabilities": null,
+      "cube_gaps": null,
       "prs": [],
       "issues": []
     },
@@ -218,6 +266,8 @@
       "category": "bridge",
       "needs_quirk": null,
       "first_seen": null,
+      "cube_capabilities": null,
+      "cube_gaps": null,
       "prs": [],
       "issues": []
     },
@@ -229,6 +279,8 @@
       "category": "bridge",
       "needs_quirk": null,
       "first_seen": null,
+      "cube_capabilities": null,
+      "cube_gaps": null,
       "prs": [],
       "issues": []
     },
@@ -240,6 +292,8 @@
       "category": "bridge",
       "needs_quirk": null,
       "first_seen": null,
+      "cube_capabilities": null,
+      "cube_gaps": null,
       "prs": [
         {
           "number": 5565,
@@ -263,6 +317,8 @@
       "category": "bridge",
       "needs_quirk": null,
       "first_seen": null,
+      "cube_capabilities": null,
+      "cube_gaps": null,
       "prs": [],
       "issues": []
     },
@@ -274,6 +330,13 @@
       "category": "device",
       "needs_quirk": false,
       "first_seen": null,
+      "cube_capabilities": [
+        "battery",
+        "lqi",
+        "press",
+        "rssi"
+      ],
+      "cube_gaps": null,
       "prs": [],
       "issues": []
     },
@@ -285,6 +348,13 @@
       "category": "device",
       "needs_quirk": false,
       "first_seen": null,
+      "cube_capabilities": [
+        "battery",
+        "lqi",
+        "press",
+        "rssi"
+      ],
+      "cube_gaps": null,
       "prs": [],
       "issues": []
     },
@@ -296,6 +366,8 @@
       "category": "device",
       "needs_quirk": false,
       "first_seen": null,
+      "cube_capabilities": null,
+      "cube_gaps": null,
       "prs": [],
       "issues": []
     },
@@ -307,6 +379,8 @@
       "category": "device",
       "needs_quirk": true,
       "first_seen": null,
+      "cube_capabilities": null,
+      "cube_gaps": null,
       "prs": [
         {
           "number": 5186,
@@ -341,6 +415,8 @@
       "category": "device",
       "needs_quirk": true,
       "first_seen": null,
+      "cube_capabilities": null,
+      "cube_gaps": null,
       "prs": [
         {
           "number": 5186,
@@ -364,6 +440,8 @@
       "category": "device",
       "needs_quirk": true,
       "first_seen": null,
+      "cube_capabilities": null,
+      "cube_gaps": null,
       "prs": [
         {
           "number": 5186,
@@ -416,6 +494,8 @@
         "version": "1.1.0",
         "date": "2026-03-25"
       },
+      "cube_capabilities": null,
+      "cube_gaps": null,
       "prs": [
         {
           "number": 6054,
@@ -464,6 +544,8 @@
         "version": "1.2.0",
         "date": "2026-04-29"
       },
+      "cube_capabilities": null,
+      "cube_gaps": null,
       "prs": [],
       "issues": []
     },
@@ -478,6 +560,8 @@
         "version": "1.2.0",
         "date": "2026-04-29"
       },
+      "cube_capabilities": null,
+      "cube_gaps": null,
       "prs": [
         {
           "number": 5135,
@@ -501,6 +585,8 @@
       "category": "device",
       "needs_quirk": true,
       "first_seen": null,
+      "cube_capabilities": null,
+      "cube_gaps": null,
       "prs": [
         {
           "number": 5759,
@@ -546,6 +632,8 @@
         "version": "1.1.0",
         "date": "2026-03-25"
       },
+      "cube_capabilities": null,
+      "cube_gaps": null,
       "prs": [
         {
           "number": 5802,
@@ -569,6 +657,13 @@
       "category": "device",
       "needs_quirk": false,
       "first_seen": null,
+      "cube_capabilities": [
+        "battery",
+        "lqi",
+        "motion",
+        "rssi"
+      ],
+      "cube_gaps": null,
       "prs": [],
       "issues": []
     },
@@ -580,6 +675,13 @@
       "category": "device",
       "needs_quirk": false,
       "first_seen": null,
+      "cube_capabilities": [
+        "battery",
+        "lqi",
+        "motion",
+        "rssi"
+      ],
+      "cube_gaps": null,
       "prs": [],
       "issues": []
     },
@@ -591,6 +693,11 @@
       "category": "bridge",
       "needs_quirk": null,
       "first_seen": null,
+      "cube_capabilities": [
+        "lqi",
+        "rssi"
+      ],
+      "cube_gaps": null,
       "prs": [],
       "issues": []
     },
@@ -602,6 +709,12 @@
       "category": "device",
       "needs_quirk": false,
       "first_seen": null,
+      "cube_capabilities": [
+        "lqi",
+        "power",
+        "rssi"
+      ],
+      "cube_gaps": null,
       "prs": [],
       "issues": []
     },
@@ -613,6 +726,12 @@
       "category": "device",
       "needs_quirk": false,
       "first_seen": null,
+      "cube_capabilities": [
+        "lqi",
+        "power",
+        "rssi"
+      ],
+      "cube_gaps": null,
       "prs": [],
       "issues": []
     },
@@ -624,6 +743,12 @@
       "category": "device",
       "needs_quirk": false,
       "first_seen": null,
+      "cube_capabilities": [
+        "lqi",
+        "power",
+        "rssi"
+      ],
+      "cube_gaps": null,
       "prs": [],
       "issues": []
     },
@@ -638,6 +763,13 @@
         "version": "1.0.1",
         "date": "2026-03-04"
       },
+      "cube_capabilities": [
+        "lqi",
+        "power",
+        "rssi",
+        "startup"
+      ],
+      "cube_gaps": null,
       "prs": [
         {
           "number": 4075,
@@ -686,6 +818,13 @@
         "version": "1.0.1",
         "date": "2026-03-04"
       },
+      "cube_capabilities": [
+        "lqi",
+        "power",
+        "rssi",
+        "startup"
+      ],
+      "cube_gaps": null,
       "prs": [
         {
           "number": 4075,
@@ -720,6 +859,8 @@
       "category": "device",
       "needs_quirk": true,
       "first_seen": null,
+      "cube_capabilities": null,
+      "cube_gaps": null,
       "prs": [
         {
           "number": 5298,
@@ -743,6 +884,13 @@
       "category": "device",
       "needs_quirk": false,
       "first_seen": null,
+      "cube_capabilities": [
+        "lqi",
+        "power",
+        "rssi",
+        "startup"
+      ],
+      "cube_gaps": null,
       "prs": [],
       "issues": []
     },
@@ -754,6 +902,13 @@
       "category": "device",
       "needs_quirk": false,
       "first_seen": null,
+      "cube_capabilities": [
+        "lqi",
+        "power",
+        "rssi",
+        "startup"
+      ],
+      "cube_gaps": null,
       "prs": [],
       "issues": []
     },
@@ -765,6 +920,13 @@
       "category": "device",
       "needs_quirk": false,
       "first_seen": null,
+      "cube_capabilities": [
+        "battery",
+        "lqi",
+        "press",
+        "rssi"
+      ],
+      "cube_gaps": null,
       "prs": [],
       "issues": []
     },
@@ -779,6 +941,8 @@
         "version": "1.1.1",
         "date": "2026-04-01"
       },
+      "cube_capabilities": null,
+      "cube_gaps": null,
       "prs": [
         {
           "number": 5889,
@@ -805,6 +969,13 @@
         "version": "0.0.108",
         "date": "2023-12-20"
       },
+      "cube_capabilities": [
+        "battery",
+        "lqi",
+        "press",
+        "rssi"
+      ],
+      "cube_gaps": null,
       "prs": [],
       "issues": []
     },
@@ -816,6 +987,14 @@
       "category": "device",
       "needs_quirk": false,
       "first_seen": null,
+      "cube_capabilities": [
+        "battery",
+        "humidity",
+        "lqi",
+        "rssi",
+        "temperature"
+      ],
+      "cube_gaps": null,
       "prs": [],
       "issues": [
         {
@@ -835,6 +1014,8 @@
       "category": "device",
       "needs_quirk": true,
       "first_seen": null,
+      "cube_capabilities": null,
+      "cube_gaps": null,
       "prs": [
         {
           "number": 5340,
@@ -872,6 +1053,17 @@
         "version": "0.0.135",
         "date": "2025-03-26"
       },
+      "cube_capabilities": [
+        "battery",
+        "humidity",
+        "identify",
+        "lqi",
+        "rssi",
+        "temperature",
+        "thermostat-mode-detect/humidity",
+        "thermostat-mode-detect/temperature"
+      ],
+      "cube_gaps": null,
       "prs": [],
       "issues": []
     },
@@ -886,6 +1078,8 @@
         "version": "1.0.0",
         "date": "2026-02-25"
       },
+      "cube_capabilities": null,
+      "cube_gaps": null,
       "prs": [
         {
           "number": 5271,
@@ -920,6 +1114,14 @@
         "version": "2.1.0",
         "date": "2026-06-24"
       },
+      "cube_capabilities": [
+        "battery",
+        "identify",
+        "lqi",
+        "rssi",
+        "temperature"
+      ],
+      "cube_gaps": null,
       "prs": [],
       "issues": []
     },
@@ -931,6 +1133,8 @@
       "category": "device",
       "needs_quirk": true,
       "first_seen": null,
+      "cube_capabilities": null,
+      "cube_gaps": null,
       "prs": [
         {
           "number": 5955,
@@ -965,6 +1169,17 @@
       "category": "device",
       "needs_quirk": true,
       "first_seen": null,
+      "cube_capabilities": [
+        "battery",
+        "humidity",
+        "identify",
+        "lqi",
+        "rssi",
+        "temperature",
+        "thermostat-mode-detect/humidity",
+        "thermostat-mode-detect/temperature"
+      ],
+      "cube_gaps": null,
       "prs": [
         {
           "number": 4263,
@@ -988,6 +1203,8 @@
       "category": "device",
       "needs_quirk": true,
       "first_seen": null,
+      "cube_capabilities": null,
+      "cube_gaps": null,
       "prs": [
         {
           "number": 5340,
@@ -1014,6 +1231,15 @@
         "version": "0.0.140",
         "date": "2025-07-30"
       },
+      "cube_capabilities": [
+        "battery",
+        "humidity",
+        "identify",
+        "lqi",
+        "rssi",
+        "temperature"
+      ],
+      "cube_gaps": null,
       "prs": [],
       "issues": []
     },
@@ -1025,6 +1251,13 @@
       "category": "device",
       "needs_quirk": false,
       "first_seen": null,
+      "cube_capabilities": [
+        "battery",
+        "lqi",
+        "motion",
+        "rssi"
+      ],
+      "cube_gaps": null,
       "prs": [],
       "issues": []
     },
@@ -1039,6 +1272,15 @@
         "version": "2.5.0",
         "date": "2026-11-25"
       },
+      "cube_capabilities": [
+        "battery",
+        "identify",
+        "illumination-level",
+        "lqi",
+        "motion",
+        "rssi"
+      ],
+      "cube_gaps": null,
       "prs": [],
       "issues": [
         {
@@ -1058,6 +1300,8 @@
       "category": "device",
       "needs_quirk": true,
       "first_seen": null,
+      "cube_capabilities": null,
+      "cube_gaps": null,
       "prs": [
         {
           "number": 4714,
@@ -1089,6 +1333,13 @@
       "category": "device",
       "needs_quirk": false,
       "first_seen": null,
+      "cube_capabilities": [
+        "battery",
+        "contact",
+        "lqi",
+        "rssi"
+      ],
+      "cube_gaps": null,
       "prs": [],
       "issues": [
         {
@@ -1111,6 +1362,14 @@
         "version": "0.0.135",
         "date": "2025-03-26"
       },
+      "cube_capabilities": [
+        "battery",
+        "contact",
+        "lqi",
+        "rssi",
+        "tamper-alert"
+      ],
+      "cube_gaps": null,
       "prs": [],
       "issues": [
         {
@@ -1130,6 +1389,8 @@
       "category": "device",
       "needs_quirk": false,
       "first_seen": null,
+      "cube_capabilities": null,
+      "cube_gaps": null,
       "prs": [
         {
           "number": 5131,
@@ -1175,6 +1436,13 @@
       "category": "device",
       "needs_quirk": false,
       "first_seen": null,
+      "cube_capabilities": [
+        "battery",
+        "lqi",
+        "rssi",
+        "water-leak"
+      ],
+      "cube_gaps": null,
       "prs": [],
       "issues": []
     },
@@ -1188,6 +1456,20 @@
       "first_seen": {
         "version": "0.0.110",
         "date": "2024-01-30"
+      },
+      "cube_capabilities": [
+        "illumination-level",
+        "lqi",
+        "motion",
+        "rssi"
+      ],
+      "cube_gaps": {
+        "illumination-level": [
+          "#5473",
+          "#5620",
+          "#5621",
+          "#5710"
+        ]
       },
       "prs": [
         {
@@ -1245,6 +1527,8 @@
       "category": "device",
       "needs_quirk": true,
       "first_seen": null,
+      "cube_capabilities": null,
+      "cube_gaps": null,
       "prs": [
         {
           "number": 4907,
@@ -1268,6 +1552,8 @@
       "category": "device",
       "needs_quirk": true,
       "first_seen": null,
+      "cube_capabilities": null,
+      "cube_gaps": null,
       "prs": [
         {
           "number": 5136,
@@ -1299,6 +1585,8 @@
       "category": "device",
       "needs_quirk": false,
       "first_seen": null,
+      "cube_capabilities": null,
+      "cube_gaps": null,
       "prs": [
         {
           "number": 5997,
@@ -1322,6 +1610,8 @@
       "category": "device",
       "needs_quirk": true,
       "first_seen": null,
+      "cube_capabilities": null,
+      "cube_gaps": null,
       "prs": [],
       "issues": []
     },
@@ -1333,6 +1623,8 @@
       "category": "device",
       "needs_quirk": true,
       "first_seen": null,
+      "cube_capabilities": null,
+      "cube_gaps": null,
       "prs": [
         {
           "number": 5418,
@@ -1356,6 +1648,8 @@
       "category": "device",
       "needs_quirk": false,
       "first_seen": null,
+      "cube_capabilities": null,
+      "cube_gaps": null,
       "prs": [
         {
           "number": 5419,
@@ -1379,6 +1673,8 @@
       "category": "device",
       "needs_quirk": true,
       "first_seen": null,
+      "cube_capabilities": null,
+      "cube_gaps": null,
       "prs": [],
       "issues": []
     },
@@ -1393,6 +1689,17 @@
         "version": "0.0.125",
         "date": "2024-11-27"
       },
+      "cube_capabilities": [
+        "battery",
+        "fault",
+        "irrigation/auto-controller",
+        "irrigation/work-mode",
+        "irrigation/work-status",
+        "lqi",
+        "power",
+        "rssi"
+      ],
+      "cube_gaps": null,
       "prs": [],
       "issues": []
     },
@@ -1404,6 +1711,8 @@
       "category": "device",
       "needs_quirk": false,
       "first_seen": null,
+      "cube_capabilities": null,
+      "cube_gaps": null,
       "prs": [
         {
           "number": 5378,
@@ -1453,6 +1762,8 @@
       "category": "device",
       "needs_quirk": true,
       "first_seen": null,
+      "cube_capabilities": null,
+      "cube_gaps": null,
       "prs": [
         {
           "number": 5110,
@@ -1476,6 +1787,8 @@
       "category": "device",
       "needs_quirk": true,
       "first_seen": null,
+      "cube_capabilities": null,
+      "cube_gaps": null,
       "prs": [
         {
           "number": 4927,
@@ -1529,6 +1842,8 @@
       "category": "device",
       "needs_quirk": true,
       "first_seen": null,
+      "cube_capabilities": null,
+      "cube_gaps": null,
       "prs": [
         {
           "number": 5258,
@@ -1552,6 +1867,8 @@
       "category": "device",
       "needs_quirk": true,
       "first_seen": null,
+      "cube_capabilities": null,
+      "cube_gaps": null,
       "prs": [],
       "issues": []
     },
@@ -1563,6 +1880,8 @@
       "category": "device",
       "needs_quirk": true,
       "first_seen": null,
+      "cube_capabilities": null,
+      "cube_gaps": null,
       "prs": [],
       "issues": []
     },
@@ -1574,6 +1893,15 @@
       "category": "device",
       "needs_quirk": false,
       "first_seen": null,
+      "cube_capabilities": [
+        "battery",
+        "contact",
+        "humidity",
+        "lqi",
+        "rssi",
+        "temperature"
+      ],
+      "cube_gaps": null,
       "prs": [],
       "issues": []
     },
@@ -1588,6 +1916,8 @@
         "version": "0.0.131",
         "date": "2025-01-28"
       },
+      "cube_capabilities": null,
+      "cube_gaps": null,
       "prs": [],
       "issues": []
     },
@@ -1599,6 +1929,8 @@
       "category": "device",
       "needs_quirk": true,
       "first_seen": null,
+      "cube_capabilities": null,
+      "cube_gaps": null,
       "prs": [
         {
           "number": 5201,
@@ -1630,6 +1962,8 @@
       "category": "device",
       "needs_quirk": true,
       "first_seen": null,
+      "cube_capabilities": null,
+      "cube_gaps": null,
       "prs": [
         {
           "number": 6015,
@@ -1667,6 +2001,8 @@
         "version": "2.4.0",
         "date": "2026-10-28"
       },
+      "cube_capabilities": null,
+      "cube_gaps": null,
       "prs": [
         {
           "number": 5234,
@@ -1703,6 +2039,29 @@
       "first_seen": {
         "version": "0.0.125",
         "date": "2024-11-27"
+      },
+      "cube_capabilities": [
+        "battery",
+        "child-lock",
+        "lqi",
+        "power-percentage/close",
+        "power-percentage/open",
+        "rssi",
+        "temperature",
+        "thermostat-remote-source/bind-status",
+        "thermostat-remote-source/temp",
+        "thermostat-target-setpoint/auto-mode",
+        "thermostat-target-setpoint/eco-mode",
+        "thermostat-target-setpoint/manual-mode",
+        "thermostat/adaptive-recovery-status",
+        "thermostat/thermostat-mode",
+        "window-detection"
+      ],
+      "cube_gaps": {
+        "thermostat/adaptive-recovery-status": [
+          "#5866",
+          "#5868"
+        ]
       },
       "prs": [
         {
@@ -1800,6 +2159,13 @@
       "category": "device",
       "needs_quirk": false,
       "first_seen": null,
+      "cube_capabilities": [
+        "battery",
+        "lqi",
+        "press",
+        "rssi"
+      ],
+      "cube_gaps": null,
       "prs": [],
       "issues": []
     },
@@ -1814,6 +2180,15 @@
         "version": "0.0.61",
         "date": "2021-09-13"
       },
+      "cube_capabilities": [
+        "battery",
+        "humidity",
+        "lqi",
+        "press",
+        "rssi",
+        "temperature"
+      ],
+      "cube_gaps": null,
       "prs": [],
       "issues": []
     },
@@ -1825,6 +2200,13 @@
       "category": "device",
       "needs_quirk": false,
       "first_seen": null,
+      "cube_capabilities": [
+        "lqi",
+        "power",
+        "rssi",
+        "startup"
+      ],
+      "cube_gaps": null,
       "prs": [],
       "issues": []
     },
@@ -1836,6 +2218,16 @@
       "category": "device",
       "needs_quirk": false,
       "first_seen": null,
+      "cube_capabilities": [
+        "battery",
+        "lqi",
+        "motor-clb",
+        "motor-control",
+        "motor-reverse",
+        "percentage",
+        "rssi"
+      ],
+      "cube_gaps": null,
       "prs": [],
       "issues": []
     },
@@ -1847,6 +2239,8 @@
       "category": "device",
       "needs_quirk": false,
       "first_seen": null,
+      "cube_capabilities": null,
+      "cube_gaps": null,
       "prs": [
         {
           "number": 5891,
@@ -1892,6 +2286,18 @@
         "version": "1.1.0",
         "date": "2026-03-25"
       },
+      "cube_capabilities": [
+        "external",
+        "fault",
+        "lqi",
+        "network-led",
+        "power",
+        "relay-separate",
+        "rssi",
+        "startup",
+        "wire"
+      ],
+      "cube_gaps": null,
       "prs": [],
       "issues": []
     },
@@ -1906,6 +2312,8 @@
         "version": "1.1.0",
         "date": "2026-03-25"
       },
+      "cube_capabilities": null,
+      "cube_gaps": null,
       "prs": [],
       "issues": []
     },
@@ -1920,6 +2328,25 @@
         "version": "1.1.0",
         "date": "2026-03-25"
       },
+      "cube_capabilities": [
+        "fault",
+        "lqi",
+        "network-led",
+        "rssi",
+        "toggle-external/1",
+        "toggle-external/2",
+        "toggle-relay-separate",
+        "toggle-startup/1",
+        "toggle-startup/2",
+        "toggle-startup/l1",
+        "toggle-startup/l2",
+        "toggle/1",
+        "toggle/2",
+        "toggle/l1",
+        "toggle/l2",
+        "wire"
+      ],
+      "cube_gaps": null,
       "prs": [],
       "issues": []
     },
@@ -1934,6 +2361,8 @@
         "version": "1.1.0",
         "date": "2026-03-25"
       },
+      "cube_capabilities": null,
+      "cube_gaps": null,
       "prs": [],
       "issues": []
     },
@@ -1948,6 +2377,30 @@
         "version": "1.1.0",
         "date": "2026-03-25"
       },
+      "cube_capabilities": [
+        "fault",
+        "lqi",
+        "network-led",
+        "rssi",
+        "toggle-external/1",
+        "toggle-external/2",
+        "toggle-external/3",
+        "toggle-relay-separate",
+        "toggle-startup/1",
+        "toggle-startup/2",
+        "toggle-startup/3",
+        "toggle-startup/l1",
+        "toggle-startup/l2",
+        "toggle-startup/l3",
+        "toggle/1",
+        "toggle/2",
+        "toggle/3",
+        "toggle/l1",
+        "toggle/l2",
+        "toggle/l3",
+        "wire"
+      ],
+      "cube_gaps": null,
       "prs": [],
       "issues": []
     },
@@ -1962,6 +2415,8 @@
         "version": "1.1.0",
         "date": "2026-03-25"
       },
+      "cube_capabilities": null,
+      "cube_gaps": null,
       "prs": [],
       "issues": []
     },
@@ -1973,6 +2428,13 @@
       "category": "device",
       "needs_quirk": false,
       "first_seen": null,
+      "cube_capabilities": [
+        "lqi",
+        "power",
+        "rssi",
+        "startup"
+      ],
+      "cube_gaps": null,
       "prs": [],
       "issues": []
     },
@@ -1987,6 +2449,13 @@
         "version": "2.3.0",
         "date": "2026-09-29"
       },
+      "cube_capabilities": [
+        "lqi",
+        "power",
+        "rssi",
+        "startup"
+      ],
+      "cube_gaps": null,
       "prs": [
         {
           "number": 5704,
@@ -2031,6 +2500,23 @@
       "first_seen": {
         "version": "0.0.125",
         "date": "2024-11-27"
+      },
+      "cube_capabilities": [
+        "inching",
+        "lqi",
+        "network-led",
+        "power",
+        "press",
+        "rssi",
+        "startup",
+        "switch-mode",
+        "transmit-power@boolean"
+      ],
+      "cube_gaps": {
+        "inching": [
+          "#5135",
+          "#5317"
+        ]
       },
       "prs": [
         {
@@ -2077,6 +2563,15 @@
       "category": "device",
       "needs_quirk": true,
       "first_seen": null,
+      "cube_capabilities": [
+        "inching",
+        "lqi",
+        "power",
+        "rssi",
+        "startup",
+        "transmit-power"
+      ],
+      "cube_gaps": null,
       "prs": [
         {
           "number": 5703,
