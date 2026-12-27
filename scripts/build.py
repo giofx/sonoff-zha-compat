@@ -671,6 +671,20 @@ def main() -> int:
         "[`data/last_check.json`](data/last_check.json) and in `data/devices.json` (`last_checked_at`), "
         "so you can always tell how fresh the data is. Changes over time are in [CHANGELOG.md](CHANGELOG.md).\n"
     )
+    L.append("## Why this project exists\n")
+    L.append(
+        "One place to answer one question: **is this SONOFF Zigbee device supported by ZHA, and how "
+        "well?** Every SONOFF model this tracker can find — in zha-quirks, in the open PRs to "
+        "zha-device-handlers, in Zigbee2MQTT or in eWeLink CUBE OS — gets the same picture: native "
+        "quirk (with the first HA release shipping it), PR-only quirk, missing features or fixes, "
+        "open issues, reference capabilities and remaining gaps. The goal is to check the ZHA status "
+        "of the whole SONOFF Zigbee line-up at a glance, before buying, pairing or debugging a device.\n"
+    )
+    L.append(
+        "_Built by an AI agent: this repository is created and maintained by an AI agent (Hermes "
+        "Agent, Nous Research) from the requests, review and approvals of a human maintainer (Giorgio, "
+        "[@giofx](https://github.com/giofx)) — see [Origins and authorship](#10-origins-and-authorship)._\n"
+    )
     L.append("## Summary\n")
     L.append(f"- **{len(merged)}** models ship a native quirk in ZHA.")
     L.append(f"- **{len(pr_only)}** models exist only as open PRs (usable as custom quirks).")
@@ -835,6 +849,17 @@ def main() -> int:
              "`dist/sonoff_pending_quirks.py` embeds quirk sources from pull requests to "
              "[zigpy/zha-device-handlers](https://github.com/zigpy/zha-device-handlers) (Apache-2.0), "
              "repackaged into a single module; attribution and modification notes are in [NOTICE](NOTICE).")
+
+    L.append("\n## 10. Origins and authorship\n")
+    L.append(
+        "This project started from a human question — *is there a single page showing the ZHA quirk "
+        "status of every SONOFF device?* — and was built by an **AI agent** (Hermes Agent by Nous "
+        "Research) in a conversation with its human maintainer (Giorgio, "
+        "[@giofx](https://github.com/giofx)). The agent wrote the code, the data pipeline, the bundle "
+        "and this README (regenerated daily); the human set the goal and the rules (English only, "
+        "Apache-2.0, no secrets, private until ready) and reviewed and approved every change. "
+        "Quirk sources and data belong to their upstream projects; see [NOTICE](NOTICE)."
+    )
 
     (ROOT / "README.md").write_text("\n".join(L) + "\n")
     (ROOT / "dist").mkdir(exist_ok=True)

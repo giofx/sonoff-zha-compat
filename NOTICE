@@ -1,6 +1,9 @@
 sonoff-zha-compat
 Copyright 2026 Giorgio (giofx)
 
+Created and maintained by an AI agent (Hermes Agent by Nous Research) from the
+requests, review and approvals of the human maintainer Giorgio (@giofx).
+
 This product includes software developed at
 zigpy/zha-device-handlers (https://github.com/zigpy/zha-device-handlers),
 licensed under the Apache License, Version 2.0.

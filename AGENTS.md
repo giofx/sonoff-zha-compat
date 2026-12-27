@@ -178,6 +178,9 @@ python3 scripts/backfill_first_seen.py                         # only when new m
 - **English only** in README, CHANGELOG, code comments, commit messages.
 - Never edit generated files by hand; change `scripts/build.py` and rerun.
 - No secrets in the repo; `GITHUB_TOKEN` comes from the environment.
+- The README must keep its two framing sections: "Why this project exists" (the point of the
+  repo: one place for the ZHA status of every SONOFF device) and "10. Origins and authorship"
+  (explicit AI-agent authorship on behalf of the human maintainer). Regenerated on every run.
 - License is **Apache-2.0** (`LICENSE`); anything embedding quirk sources must keep the
   attribution in `NOTICE` and the manifest (`dist/bundle_manifest.json`).
 - Keep the README scannable: long tables are wrapped in `<details><summary>` blocks by
