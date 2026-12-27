@@ -830,7 +830,10 @@ def main() -> int:
              "(UTC timestamp, zha-quirks version, dev commit).")
     L.append("- [`AGENTS.md`](AGENTS.md) explains scope, architecture and how to extend the tracker "
              "(other vendors, more sources).")
-    L.append("\n## 8. Single-file bundle for pending quirks\n")
+    L.append("- Contributions: see [CONTRIBUTING.md](CONTRIBUTING.md) — README, CHANGELOG, `data/` and "
+             "`dist/` are generated, so use the issue forms (missing model, incorrect data) or change "
+             "`scripts/` instead of editing generated files.\n")
+    L.append("## 8. Single-file bundle for pending quirks\n")
     bm_path = ROOT / "dist" / "bundle_manifest.json"
     if bm_path.exists():
         bm = json.loads(bm_path.read_text())

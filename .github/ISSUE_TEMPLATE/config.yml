@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Quirk for a device (upstream zha-device-handlers)
+    url: https://github.com/zigpy/zha-device-handlers/issues/new/choose
+    about: Quirks are written and reviewed upstream. This tracker only reflects their status.
+  - name: Open SONOFF PRs in zha-device-handlers
+    url: https://github.com/zigpy/zha-device-handlers/pulls?q=is%3Apr+is%3Aopen+SONOFF+in%3Atitle
+    about: Check whether a quirk for your model already exists as an open pull request.

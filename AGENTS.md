@@ -62,6 +62,7 @@ Not done yet / ideas: see "How to extend".
 | `dist/badge-*.svg` | self-contained SVG badges rendered in README (work on private repos) |
 | `LICENSE`, `NOTICE` | Apache-2.0 + attribution for the quirk sources embedded in the bundle |
 | `docs/ha_auto_pull.md` | how to auto-pull the bundle into HA (`shell_command` + automation, reload only on change) |
+| `CONTRIBUTING.md`, `.github/ISSUE_TEMPLATE/*.yml` | where to open what: issue forms (missing model, incorrect data) + upstream contact links |
 | `.github/workflows/update.yml` | daily cron 06:00 UTC + `workflow_dispatch`, commits the result |
 
 ## Data model (`data/devices.json`)

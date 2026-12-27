@@ -1,0 +1,40 @@
+name: Missing or untracked model
+description: A SONOFF Zigbee model is not listed in the tracker, or it is in the wrong section.
+title: "model: <MODEL> missing or misplaced in the tracker"
+labels: ["missing-model"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Remember: `README.md`, `CHANGELOG.md`, `data/` and `dist/` are
+        **regenerated every day** by `scripts/build.py` and `scripts/build_bundle.py`. Do not open
+        a pull request against those generated files — fill in this form or change `scripts/`.
+  - type: input
+    id: model
+    attributes:
+      label: Model
+      placeholder: e.g. SNZB-06P
+    validations:
+      required: true
+  - type: input
+    id: reference
+    attributes:
+      label: Reference (Zigbee2MQTT device page, zha-quirks file, or model id in ZHA)
+      description: A link is ideal — zigbee2mqtt.io device page, zhaquirks/sonoff file, or the model string ZHA shows.
+      placeholder: https://www.zigbee2mqtt.io/devices/SNZB-06P.html
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What is missing or misplaced
+      description: What did you expect to see, and in which section?
+      placeholder: e.g. the model has an open PR (#1234) but is not listed under "PR-only".
+    validations:
+      required: true
+  - type: textarea
+    id: signature
+    attributes:
+      label: ZHA signature (optional)
+      description: Settings → Devices & services → ZHA → your device → Signature (JSON block).
+      render: json

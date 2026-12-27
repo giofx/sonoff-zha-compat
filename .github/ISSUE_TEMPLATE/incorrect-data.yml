@@ -1,0 +1,34 @@
+name: Incorrect data
+description: A value in the tracker (version, PR, capability, issue, date) is wrong.
+title: "data: <what is wrong>"
+labels: ["incorrect-data"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Data comes from public sources: zha-quirks (PyPI + dev branch), Zigbee2MQTT
+        (zigbee-herdsman-converters + device docs), the eWeLink CUBE OS capability JSON and the
+        GitHub API. If the source itself is wrong or changed, point us at it.
+  - type: input
+    id: row
+    attributes:
+      label: Model / section
+      description: Which row and section of the README (or key in `data/devices.json`) is affected?
+      placeholder: e.g. SNZB-02D — "ZHA since" in section 1
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: What the tracker says today
+      placeholder: e.g. "ZHA since 0.0.135 (2025-03-26)"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What it should say, and the source
+      description: Link to the release, commit, PR or page that proves it.
+      placeholder: e.g. the quirk shipped in zha-quirks 0.0.134 (PyPI changelog link)
+    validations:
+      required: true
