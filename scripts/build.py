@@ -685,6 +685,18 @@ def main() -> int:
         "Agent, Nous Research) from the requests, review and approvals of a human maintainer (Giorgio, "
         "[@giofx](https://github.com/giofx)) — see [Origins and authorship](#10-origins-and-authorship)._\n"
     )
+    L.append(
+        "**Sections:** [1 Native quirks](#1-supported-in-zha-native-quirk) · "
+        "[2 PR-only](#2-pr-only-not-in-zha-yet) · "
+        "[3 Feature gaps](#3-feature-gaps-in-already-supported-devices) · "
+        "[4 Issues](#4-open-issues-and-feature-requests) · "
+        "[5 Reference capabilities](#5-reference-capabilities-and-gap-hints) · "
+        "[6 No quirk, no PR](#6-no-quirk-and-no-pr) · "
+        "[7 How it works](#7-how-it-works) · "
+        "[8 Bundle](#8-single-file-bundle-for-pending-quirks) · "
+        "[9 License](#9-license) · "
+        "[10 Authorship](#10-origins-and-authorship)\n"
+    )
     L.append("## Summary\n")
     L.append(f"- **{len(merged)}** models ship a native quirk in ZHA.")
     L.append(f"- **{len(pr_only)}** models exist only as open PRs (usable as custom quirks).")
@@ -857,7 +869,7 @@ def main() -> int:
         "Research) in a conversation with its human maintainer (Giorgio, "
         "[@giofx](https://github.com/giofx)). The agent wrote the code, the data pipeline, the bundle "
         "and this README (regenerated daily); the human set the goal and the rules (English only, "
-        "Apache-2.0, no secrets, private until ready) and reviewed and approved every change. "
+        "Apache-2.0, no secrets, publish only after a review) and reviewed and approved every change. "
         "Quirk sources and data belong to their upstream projects; see [NOTICE](NOTICE)."
     )
 

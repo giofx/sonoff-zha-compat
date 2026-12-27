@@ -2,7 +2,7 @@
 
 ![last check](dist/badge-last-check.svg) ![ZHA quirks](dist/badge-merged.svg) ![PR only](dist/badge-pr-only.svg) ![license](dist/badge-license.svg)
 
-**Last check:** 2026-12-27 00:14 UTC · zha-quirks `2.5.1` (ships with HA `2026.12.0`) · dev branch `e8729f67bce1` · 53 open PRs · 25 open issues  
+**Last check:** 2026-12-27 08:08 UTC · zha-quirks `2.5.1` (ships with HA `2026.12.0`) · dev branch `e8729f67bce1` · 53 open PRs · 25 open issues  
 The tracker runs daily via GitHub Actions; the timestamp is stored in [`data/last_check.json`](data/last_check.json) and in `data/devices.json` (`last_checked_at`), so you can always tell how fresh the data is. Changes over time are in [CHANGELOG.md](CHANGELOG.md).
 
 ## Why this project exists
@@ -10,6 +10,8 @@ The tracker runs daily via GitHub Actions; the timestamp is stored in [`data/las
 One place to answer one question: **is this SONOFF Zigbee device supported by ZHA, and how well?** Every SONOFF model this tracker can find — in zha-quirks, in the open PRs to zha-device-handlers, in Zigbee2MQTT or in eWeLink CUBE OS — gets the same picture: native quirk (with the first HA release shipping it), PR-only quirk, missing features or fixes, open issues, reference capabilities and remaining gaps. The goal is to check the ZHA status of the whole SONOFF Zigbee line-up at a glance, before buying, pairing or debugging a device.
 
 _Built by an AI agent: this repository is created and maintained by an AI agent (Hermes Agent, Nous Research) from the requests, review and approvals of a human maintainer (Giorgio, [@giofx](https://github.com/giofx)) — see [Origins and authorship](#10-origins-and-authorship)._
+
+**Sections:** [1 Native quirks](#1-supported-in-zha-native-quirk) · [2 PR-only](#2-pr-only-not-in-zha-yet) · [3 Feature gaps](#3-feature-gaps-in-already-supported-devices) · [4 Issues](#4-open-issues-and-feature-requests) · [5 Reference capabilities](#5-reference-capabilities-and-gap-hints) · [6 No quirk, no PR](#6-no-quirk-and-no-pr) · [7 How it works](#7-how-it-works) · [8 Bundle](#8-single-file-bundle-for-pending-quirks) · [9 License](#9-license) · [10 Authorship](#10-origins-and-authorship)
 
 ## Summary
 
@@ -339,7 +341,7 @@ _Classification for 6a/6b is a heuristic: it checks whether the Zigbee2MQTT defi
 
 ## 8. Single-file bundle for pending quirks
 
-[`dist/sonoff_pending_quirks.py`](dist/sonoff_pending_quirks.py) packs the quirk sources of all PR-only models into one file (23 quirks, 25 models, generated 2026-12-26). Copy it into ZHA's `custom_quirks_path`, reload ZHA, done.
+[`dist/sonoff_pending_quirks.py`](dist/sonoff_pending_quirks.py) packs the quirk sources of all PR-only models into one file (23 quirks, 25 models, generated 2026-12-27). Copy it into ZHA's `custom_quirks_path`, reload ZHA, done.
 - Built from the best open PR per model (non-draft, non-conflicting, newest). Manifest: `dist/bundle_manifest.json`.
 - Each quirk runs in its own module namespace: the PR sources reuse class names (`SonoffCluster`, ...).
 - A quirk that fails to load is logged and skipped instead of breaking the bundle (e.g. PR #5110, SWV-ZF2, fails on zha-quirks 2.5.x).
@@ -361,4 +363,4 @@ Code in this repository is licensed under **Apache-2.0** (see [LICENSE](LICENSE)
 
 ## 10. Origins and authorship
 
-This project started from a human question — *is there a single page showing the ZHA quirk status of every SONOFF device?* — and was built by an **AI agent** (Hermes Agent by Nous Research) in a conversation with its human maintainer (Giorgio, [@giofx](https://github.com/giofx)). The agent wrote the code, the data pipeline, the bundle and this README (regenerated daily); the human set the goal and the rules (English only, Apache-2.0, no secrets, private until ready) and reviewed and approved every change. Quirk sources and data belong to their upstream projects; see [NOTICE](NOTICE).
+This project started from a human question — *is there a single page showing the ZHA quirk status of every SONOFF device?* — and was built by an **AI agent** (Hermes Agent by Nous Research) in a conversation with its human maintainer (Giorgio, [@giofx](https://github.com/giofx)). The agent wrote the code, the data pipeline, the bundle and this README (regenerated daily); the human set the goal and the rules (English only, Apache-2.0, no secrets, publish only after a review) and reviewed and approved every change. Quirk sources and data belong to their upstream projects; see [NOTICE](NOTICE).
