@@ -2,8 +2,14 @@
 
 ![last check](dist/badge-last-check.svg) ![ZHA quirks](dist/badge-merged.svg) ![PR only](dist/badge-pr-only.svg) ![license](dist/badge-license.svg)
 
-**Last check:** 2026-12-26 23:54 UTC · zha-quirks `2.5.1` (ships with HA `2026.12.0`) · dev branch `e8729f67bce1` · 53 open PRs · 25 open issues  
+**Last check:** 2026-12-27 00:12 UTC · zha-quirks `2.5.1` (ships with HA `2026.12.0`) · dev branch `e8729f67bce1` · 53 open PRs · 25 open issues  
 The tracker runs daily via GitHub Actions; the timestamp is stored in [`data/last_check.json`](data/last_check.json) and in `data/devices.json` (`last_checked_at`), so you can always tell how fresh the data is. Changes over time are in [CHANGELOG.md](CHANGELOG.md).
+
+## Why this project exists
+
+One place to answer one question: **is this SONOFF Zigbee device supported by ZHA, and how well?** Every SONOFF model this tracker can find — in zha-quirks, in the open PRs to zha-device-handlers, in Zigbee2MQTT or in eWeLink CUBE OS — gets the same picture: native quirk (with the first HA release shipping it), PR-only quirk, missing features or fixes, open issues, reference capabilities and remaining gaps. The goal is to check the ZHA status of the whole SONOFF Zigbee line-up at a glance, before buying, pairing or debugging a device.
+
+_Built by an AI agent: this repository is created and maintained by an AI agent (Hermes Agent, Nous Research) from the requests, review and approvals of a human maintainer (Giorgio, [@giofx](https://github.com/giofx)) — see [Origins and authorship](#10-origins-and-authorship)._
 
 ## Summary
 
@@ -62,41 +68,41 @@ The tracker runs daily via GitHub Actions; the timestamp is stored in [`data/las
 
 | Model | Description | PR | Why still open | Age (d) | Last activity | Approvals |
 |---|---|---|---|---|---|---|
-| `BASIC-ZB1GSP` | Zigbee smart plug with power monitoring | [#5033](https://github.com/zigpy/zha-device-handlers/pull/5033) | Awaiting maintainer review | 215 | 2026-05-25 (other) | 0 |
-| `DONGLE-E_R` | Sonoff Zigbee 3.0 USB Dongle Plus (EFR32MG21) with router firmware | [#5564](https://github.com/zigpy/zha-device-handlers/pull/5564) | Awaiting maintainer review | 60 | 2026-10-27 (other) | 0 |
-| `Dongle-PMG24_ZBRouter` | Zigbee Dongle Plus MG24 (EFR32MG24) with router firmware | [#5565](https://github.com/zigpy/zha-device-handlers/pull/5565) | Awaiting maintainer review | 60 | 2026-10-27 (other) | 0 |
-| `MINI-ZB1GP` | Zigbee smart power monitoring sensor | [#5186](https://github.com/zigpy/zha-device-handlers/pull/5186) | Awaiting maintainer review | 159 | 2026-11-16 (other) | 0 |
-|  |  | [#5155](https://github.com/zigpy/zha-device-handlers/pull/5155) | Awaiting maintainer review | 173 | 2026-12-16 (other) | 0 |
-| `MINI-ZB1GS` | Zigbee smart switch | [#5186](https://github.com/zigpy/zha-device-handlers/pull/5186) | Awaiting maintainer review | 159 | 2026-11-16 (other) | 0 |
-| `MINI-ZB1GSP` | Zigbee smart switch with power monitoring | [#5186](https://github.com/zigpy/zha-device-handlers/pull/5186) | Awaiting maintainer review | 159 | 2026-11-16 (other) | 0 |
-|  |  | [#5155](https://github.com/zigpy/zha-device-handlers/pull/5155) | Awaiting maintainer review | 173 | 2026-12-16 (other) | 0 |
-| `MINI-ZBDIM` | Zigbee smart mini dimmer switch | [#5759](https://github.com/zigpy/zha-device-handlers/pull/5759) | Awaiting maintainer review | 36 | 2026-12-19 (other) | 0 |
-|  |  | [#4492](https://github.com/zigpy/zha-device-handlers/pull/4492) | Awaiting maintainer review | 407 | 2026-10-08 (other) | 0 |
-| `S61SZBTPB` | Zigbee smart plug with power monitoring | [#5298](https://github.com/zigpy/zha-device-handlers/pull/5298) | Awaiting maintainer review | 114 | 2026-09-03 (other) | 0 |
-| `SNZB-02B` | Temperature and humidity sensor | [#5340](https://github.com/zigpy/zha-device-handlers/pull/5340) | Merge conflicts | 103 | 2026-12-12 (other) | 1 |
-|  |  | [#5783](https://github.com/zigpy/zha-device-handlers/pull/5783) | Awaiting maintainer review | 34 | 2026-11-22 (other) | 0 |
-| `SNZB-02M` | Temperature and humidity sensor | [#5955](https://github.com/zigpy/zha-device-handlers/pull/5955) | Awaiting maintainer review | 17 | 2026-12-10 (author) | 0 |
-|  |  | [#4263](https://github.com/zigpy/zha-device-handlers/pull/4263) | Awaiting maintainer review | 499 | 2026-11-19 (other) | 0 |
-| `SNZB-02P` | Temperature and humidity sensor | [#4263](https://github.com/zigpy/zha-device-handlers/pull/4263) | Awaiting maintainer review | 499 | 2026-11-19 (other) | 0 |
-| `SNZB-02UL` | E-ink screen temperature and humidity sensor | [#5340](https://github.com/zigpy/zha-device-handlers/pull/5340) | Merge conflicts | 103 | 2026-12-12 (other) | 1 |
-| `SNZB-03PR2` | Zigbee PIR sensor | [#4714](https://github.com/zigpy/zha-device-handlers/pull/4714) | Awaiting maintainer review | 327 | 2026-12-16 (other) | 0 |
-| `SNZB-04PR2` | Contact sensor | [#5131](https://github.com/zigpy/zha-device-handlers/pull/5131) | Awaiting maintainer review | 180 | 2026-11-09 (other) | 0 |
-|  |  | [#5690](https://github.com/zigpy/zha-device-handlers/pull/5690) | Awaiting maintainer review | 47 | 2026-12-12 (other) | 0 |
-|  |  | [#4263](https://github.com/zigpy/zha-device-handlers/pull/4263) | Awaiting maintainer review | 499 | 2026-11-19 (other) | 0 |
-| `SNZB-06P24` | Zigbee occupancy sensor with illuminance | [#4907](https://github.com/zigpy/zha-device-handlers/pull/4907) | Awaiting maintainer review | 263 | 2026-10-24 (author) | 0 |
-| `SNZB-09P` | Siren | [#5136](https://github.com/zigpy/zha-device-handlers/pull/5136) | Awaiting maintainer review | 177 | 2026-11-16 (other) | 0 |
-| `SNZB-SSZ2N` | — | [#5997](https://github.com/zigpy/zha-device-handlers/pull/5997) | Awaiting maintainer review | 13 | 2026-12-14 (author) | 0 |
-| `SNZT-03P` | Smart Motion Sensor | [#5418](https://github.com/zigpy/zha-device-handlers/pull/5418) | Awaiting maintainer review | 79 | 2026-10-08 (other) | 0 |
-| `SNZT-04P` | Smart Door/Window Sensor | [#5419](https://github.com/zigpy/zha-device-handlers/pull/5419) | Awaiting maintainer review | 79 | 2026-10-08 (other) | 0 |
-| `SWV-ZF2` | Zigbee dual-channel smart water valve | [#5110](https://github.com/zigpy/zha-device-handlers/pull/5110) | Awaiting maintainer review | 187 | 2026-07-30 (author) | 0 |
-| `SWV-ZFE` | Zigbee smart water valve | [#4927](https://github.com/zigpy/zha-device-handlers/pull/4927) | Awaiting maintainer review | 254 | 2026-09-28 (other) | 0 |
-|  |  | [#5114](https://github.com/zigpy/zha-device-handlers/pull/5114) | Awaiting maintainer review | 186 | 2026-10-01 (other) | 0 |
-|  |  | [#5258](https://github.com/zigpy/zha-device-handlers/pull/5258) | Merge conflicts | 131 | 2026-08-17 (other) | 0 |
-| `SWV-ZFU` | Zigbee smart water valve | [#5258](https://github.com/zigpy/zha-device-handlers/pull/5258) | Merge conflicts | 131 | 2026-08-17 (other) | 0 |
-| `TP-WGZBA` | Zigbee thermostat panel | [#5201](https://github.com/zigpy/zha-device-handlers/pull/5201) | Awaiting maintainer review | 155 | 2026-12-20 (other) | 0 |
-| `TRV-ZBL` | Zigbee thermostatic radiator valve | [#6015](https://github.com/zigpy/zha-device-handlers/pull/6015) | Awaiting maintainer review | 10 | 2026-12-21 (author) | 0 |
-|  |  | [#5740](https://github.com/zigpy/zha-device-handlers/pull/5740) | Awaiting maintainer review | 39 | 2026-12-21 (other) | 0 |
-| `ZBMicro` | Zigbee USB repeater plug | [#5703](https://github.com/zigpy/zha-device-handlers/pull/5703) | Awaiting maintainer review | 44 | 2026-11-12 (other) | 0 |
+| `BASIC-ZB1GSP` | Zigbee smart plug with power monitoring | [#5033](https://github.com/zigpy/zha-device-handlers/pull/5033) | Awaiting maintainer review | 216 | 2026-05-25 (other) | 0 |
+| `DONGLE-E_R` | Sonoff Zigbee 3.0 USB Dongle Plus (EFR32MG21) with router firmware | [#5564](https://github.com/zigpy/zha-device-handlers/pull/5564) | Awaiting maintainer review | 61 | 2026-10-27 (other) | 0 |
+| `Dongle-PMG24_ZBRouter` | Zigbee Dongle Plus MG24 (EFR32MG24) with router firmware | [#5565](https://github.com/zigpy/zha-device-handlers/pull/5565) | Awaiting maintainer review | 61 | 2026-10-27 (other) | 0 |
+| `MINI-ZB1GP` | Zigbee smart power monitoring sensor | [#5186](https://github.com/zigpy/zha-device-handlers/pull/5186) | Awaiting maintainer review | 160 | 2026-11-16 (other) | 0 |
+|  |  | [#5155](https://github.com/zigpy/zha-device-handlers/pull/5155) | Awaiting maintainer review | 174 | 2026-12-16 (other) | 0 |
+| `MINI-ZB1GS` | Zigbee smart switch | [#5186](https://github.com/zigpy/zha-device-handlers/pull/5186) | Awaiting maintainer review | 160 | 2026-11-16 (other) | 0 |
+| `MINI-ZB1GSP` | Zigbee smart switch with power monitoring | [#5186](https://github.com/zigpy/zha-device-handlers/pull/5186) | Awaiting maintainer review | 160 | 2026-11-16 (other) | 0 |
+|  |  | [#5155](https://github.com/zigpy/zha-device-handlers/pull/5155) | Awaiting maintainer review | 174 | 2026-12-16 (other) | 0 |
+| `MINI-ZBDIM` | Zigbee smart mini dimmer switch | [#5759](https://github.com/zigpy/zha-device-handlers/pull/5759) | Awaiting maintainer review | 37 | 2026-12-19 (other) | 0 |
+|  |  | [#4492](https://github.com/zigpy/zha-device-handlers/pull/4492) | Awaiting maintainer review | 408 | 2026-10-08 (other) | 0 |
+| `S61SZBTPB` | Zigbee smart plug with power monitoring | [#5298](https://github.com/zigpy/zha-device-handlers/pull/5298) | Awaiting maintainer review | 115 | 2026-09-03 (other) | 0 |
+| `SNZB-02B` | Temperature and humidity sensor | [#5340](https://github.com/zigpy/zha-device-handlers/pull/5340) | Merge conflicts | 104 | 2026-12-12 (other) | 1 |
+|  |  | [#5783](https://github.com/zigpy/zha-device-handlers/pull/5783) | Awaiting maintainer review | 35 | 2026-11-22 (other) | 0 |
+| `SNZB-02M` | Temperature and humidity sensor | [#5955](https://github.com/zigpy/zha-device-handlers/pull/5955) | Awaiting maintainer review | 18 | 2026-12-10 (author) | 0 |
+|  |  | [#4263](https://github.com/zigpy/zha-device-handlers/pull/4263) | Awaiting maintainer review | 500 | 2026-11-19 (other) | 0 |
+| `SNZB-02P` | Temperature and humidity sensor | [#4263](https://github.com/zigpy/zha-device-handlers/pull/4263) | Awaiting maintainer review | 500 | 2026-11-19 (other) | 0 |
+| `SNZB-02UL` | E-ink screen temperature and humidity sensor | [#5340](https://github.com/zigpy/zha-device-handlers/pull/5340) | Merge conflicts | 104 | 2026-12-12 (other) | 1 |
+| `SNZB-03PR2` | Zigbee PIR sensor | [#4714](https://github.com/zigpy/zha-device-handlers/pull/4714) | Awaiting maintainer review | 328 | 2026-12-16 (other) | 0 |
+| `SNZB-04PR2` | Contact sensor | [#5131](https://github.com/zigpy/zha-device-handlers/pull/5131) | Awaiting maintainer review | 181 | 2026-11-09 (other) | 0 |
+|  |  | [#5690](https://github.com/zigpy/zha-device-handlers/pull/5690) | Awaiting maintainer review | 48 | 2026-12-12 (other) | 0 |
+|  |  | [#4263](https://github.com/zigpy/zha-device-handlers/pull/4263) | Awaiting maintainer review | 500 | 2026-11-19 (other) | 0 |
+| `SNZB-06P24` | Zigbee occupancy sensor with illuminance | [#4907](https://github.com/zigpy/zha-device-handlers/pull/4907) | Awaiting maintainer review | 264 | 2026-10-24 (author) | 0 |
+| `SNZB-09P` | Siren | [#5136](https://github.com/zigpy/zha-device-handlers/pull/5136) | Awaiting maintainer review | 178 | 2026-11-16 (other) | 0 |
+| `SNZB-SSZ2N` | — | [#5997](https://github.com/zigpy/zha-device-handlers/pull/5997) | Awaiting maintainer review | 14 | 2026-12-14 (author) | 0 |
+| `SNZT-03P` | Smart Motion Sensor | [#5418](https://github.com/zigpy/zha-device-handlers/pull/5418) | Awaiting maintainer review | 80 | 2026-10-08 (other) | 0 |
+| `SNZT-04P` | Smart Door/Window Sensor | [#5419](https://github.com/zigpy/zha-device-handlers/pull/5419) | Awaiting maintainer review | 80 | 2026-10-08 (other) | 0 |
+| `SWV-ZF2` | Zigbee dual-channel smart water valve | [#5110](https://github.com/zigpy/zha-device-handlers/pull/5110) | Awaiting maintainer review | 188 | 2026-07-30 (author) | 0 |
+| `SWV-ZFE` | Zigbee smart water valve | [#4927](https://github.com/zigpy/zha-device-handlers/pull/4927) | Awaiting maintainer review | 255 | 2026-09-28 (other) | 0 |
+|  |  | [#5114](https://github.com/zigpy/zha-device-handlers/pull/5114) | Awaiting maintainer review | 187 | 2026-10-01 (other) | 0 |
+|  |  | [#5258](https://github.com/zigpy/zha-device-handlers/pull/5258) | Merge conflicts | 132 | 2026-08-17 (other) | 0 |
+| `SWV-ZFU` | Zigbee smart water valve | [#5258](https://github.com/zigpy/zha-device-handlers/pull/5258) | Merge conflicts | 132 | 2026-08-17 (other) | 0 |
+| `TP-WGZBA` | Zigbee thermostat panel | [#5201](https://github.com/zigpy/zha-device-handlers/pull/5201) | Awaiting maintainer review | 156 | 2026-12-20 (other) | 0 |
+| `TRV-ZBL` | Zigbee thermostatic radiator valve | [#6015](https://github.com/zigpy/zha-device-handlers/pull/6015) | Awaiting maintainer review | 11 | 2026-12-21 (author) | 0 |
+|  |  | [#5740](https://github.com/zigpy/zha-device-handlers/pull/5740) | Awaiting maintainer review | 40 | 2026-12-21 (other) | 0 |
+| `ZBMicro` | Zigbee USB repeater plug | [#5703](https://github.com/zigpy/zha-device-handlers/pull/5703) | Awaiting maintainer review | 45 | 2026-11-12 (other) | 0 |
 
 </details>
 
@@ -352,3 +358,7 @@ _Classification for 6a/6b is a heuristic: it checks whether the Zigbee2MQTT defi
 ## 9. License
 
 Code in this repository is licensed under **Apache-2.0** (see [LICENSE](LICENSE)). `dist/sonoff_pending_quirks.py` embeds quirk sources from pull requests to [zigpy/zha-device-handlers](https://github.com/zigpy/zha-device-handlers) (Apache-2.0), repackaged into a single module; attribution and modification notes are in [NOTICE](NOTICE).
+
+## 10. Origins and authorship
+
+This project started from a human question — *is there a single page showing the ZHA quirk status of every SONOFF device?* — and was built by an **AI agent** (Hermes Agent by Nous Research) in a conversation with its human maintainer (Giorgio, [@giofx](https://github.com/giofx)). The agent wrote the code, the data pipeline, the bundle and this README (regenerated daily); the human set the goal and the rules (English only, Apache-2.0, no secrets, private until ready) and reviewed and approved every change. Quirk sources and data belong to their upstream projects; see [NOTICE](NOTICE).
