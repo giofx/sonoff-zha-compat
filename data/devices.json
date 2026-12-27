@@ -1,6 +1,6 @@
 {
   "generated_at": "2026-12-27",
-  "last_checked_at": "2026-12-27T08:30:21Z",
+  "last_checked_at": "2026-12-27T12:45:36Z",
   "zha_quirks_version": "2.5.1",
   "zha_quirks_dev_commit": "e8729f67bce1",
   "summary": {
@@ -84,7 +84,7 @@
         {
           "number": 5033,
           "title": "Add SONOFF BASIC-ZB1GSP smart plug",
-          "updated_at": "2026-11-06",
+          "updated_at": "2026-12-27",
           "created_at": "2026-05-25",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/5033",
           "labels": [
