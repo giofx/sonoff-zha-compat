@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T12:47:09Z",
+  "generated_at": "2026-12-28T15:46:13Z",
   "zha_quirks_version": "2.5.1",
   "file": "dist/sonoff_pending_quirks.py",
   "models": {
@@ -13,19 +13,16 @@
       "pr": 5565
     },
     "MINI-ZB1GP": {
-      "pr": 5186
+      "pr": 5155
     },
     "MINI-ZB1GS": {
       "pr": 5186
     },
     "MINI-ZB1GSP": {
-      "pr": 5186
+      "pr": 5155
     },
     "MINI-ZBDIM": {
       "pr": 5759
-    },
-    "S61SZBTPB": {
-      "pr": 5298
     },
     "SNZB-02B": {
       "pr": 5783
@@ -153,13 +150,21 @@
       "status": "added"
     },
     {
+      "name": "pr5155_mini_zb1gp",
+      "pr": 5155,
+      "path": "zhaquirks/sonoff/mini_zb1gp.py",
+      "models": [
+        "MINI-ZB1GP",
+        "MINI-ZB1GSP"
+      ],
+      "status": "added"
+    },
+    {
       "name": "pr5186_mini_zb1_family",
       "pr": 5186,
       "path": "zhaquirks/sonoff/mini-zb1 family.py",
       "models": [
-        "MINI-ZB1GP",
-        "MINI-ZB1GS",
-        "MINI-ZB1GSP"
+        "MINI-ZB1GS"
       ],
       "status": "added"
     },
@@ -180,15 +185,6 @@
         "SWV-ZFU"
       ],
       "status": "modified"
-    },
-    {
-      "name": "pr5298_s61szbtpb",
-      "pr": 5298,
-      "path": "zhaquirks/sonoff/s61szbtpb.py",
-      "models": [
-        "S61SZBTPB"
-      ],
-      "status": "added"
     },
     {
       "name": "pr5340_snzb02ul",
@@ -290,5 +286,7 @@
       "status": "added"
     }
   ],
-  "missing": []
+  "missing": [
+    "S61SZBTPB"
+  ]
 }

@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-27",
-  "last_checked_at": "2026-12-27T12:45:36Z",
+  "generated_at": "2026-12-28",
+  "last_checked_at": "2026-12-28T15:44:32Z",
   "zha_quirks_version": "2.5.1",
   "zha_quirks_dev_commit": "e8729f67bce1",
   "summary": {
@@ -94,7 +94,7 @@
             "bot: needs maintainer"
           ],
           "why_open": "Awaiting maintainer review",
-          "days_open": 216,
+          "days_open": 217,
           "mergeable_state": "blocked",
           "draft": false,
           "author": "1775939187",
@@ -104,7 +104,7 @@
           "last_activity_at": "2026-05-25",
           "last_activity_by": "codecov[bot]",
           "last_activity_is_author": false,
-          "days_since_activity": 216
+          "days_since_activity": 217
         }
       ],
       "issues": []
@@ -326,7 +326,7 @@
             "bot-watch: fix"
           ],
           "why_open": "Awaiting maintainer review",
-          "days_open": 61,
+          "days_open": 62,
           "mergeable_state": "blocked",
           "draft": false,
           "author": "zigpy-review-bot",
@@ -336,7 +336,7 @@
           "last_activity_at": "2026-10-27",
           "last_activity_by": "codecov[bot]",
           "last_activity_is_author": false,
-          "days_since_activity": 61
+          "days_since_activity": 62
         }
       ],
       "issues": []
@@ -446,7 +446,7 @@
             "bot-watch: fix"
           ],
           "why_open": "Awaiting maintainer review",
-          "days_open": 61,
+          "days_open": 62,
           "mergeable_state": "blocked",
           "draft": false,
           "author": "zigpy-review-bot",
@@ -456,7 +456,7 @@
           "last_activity_at": "2026-10-27",
           "last_activity_by": "codecov[bot]",
           "last_activity_is_author": false,
-          "days_since_activity": 61
+          "days_since_activity": 62
         }
       ],
       "issues": []
@@ -565,6 +565,32 @@
       "gap_hints": null,
       "prs": [
         {
+          "number": 5155,
+          "title": "Add SONOFF MINI-ZB1GP + MINI-ZB1GSP quirk",
+          "updated_at": "2026-12-27",
+          "created_at": "2026-07-06",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/5155",
+          "labels": [
+            "new quirk",
+            "bot: nearly ready",
+            "bot: 2.0 migration done",
+            "bot: huge PR",
+            "bot: needs maintainer"
+          ],
+          "why_open": "Awaiting maintainer review",
+          "days_open": 175,
+          "mergeable_state": "blocked",
+          "draft": false,
+          "author": "040medien",
+          "comments": 77,
+          "approvals": 0,
+          "changes_requested": 0,
+          "last_activity_at": "2026-12-27",
+          "last_activity_by": "rcarvalhoxavier",
+          "last_activity_is_author": false,
+          "days_since_activity": 1
+        },
+        {
           "number": 5186,
           "title": "Add SONOFF MINI-ZB1GSP, MINI-ZB1GS and MINI-ZB1GP support",
           "updated_at": "2026-12-23",
@@ -578,7 +604,7 @@
             "bot: needs maintainer"
           ],
           "why_open": "Awaiting maintainer review",
-          "days_open": 160,
+          "days_open": 161,
           "mergeable_state": "blocked",
           "draft": false,
           "author": "1775939187",
@@ -588,33 +614,7 @@
           "last_activity_at": "2026-11-16",
           "last_activity_by": "GitMensch",
           "last_activity_is_author": false,
-          "days_since_activity": 41
-        },
-        {
-          "number": 5155,
-          "title": "Add SONOFF MINI-ZB1GP + MINI-ZB1GSP quirk",
-          "updated_at": "2026-12-18",
-          "created_at": "2026-07-06",
-          "url": "https://github.com/zigpy/zha-device-handlers/pull/5155",
-          "labels": [
-            "new quirk",
-            "bot: nearly ready",
-            "bot: 2.0 migration done",
-            "bot: huge PR",
-            "bot: needs maintainer"
-          ],
-          "why_open": "Awaiting maintainer review",
-          "days_open": 174,
-          "mergeable_state": "blocked",
-          "draft": false,
-          "author": "040medien",
-          "comments": 76,
-          "approvals": 0,
-          "changes_requested": 0,
-          "last_activity_at": "2026-12-16",
-          "last_activity_by": "bober2000",
-          "last_activity_is_author": false,
-          "days_since_activity": 11
+          "days_since_activity": 42
         }
       ],
       "issues": []
@@ -658,7 +658,7 @@
             "bot: needs maintainer"
           ],
           "why_open": "Awaiting maintainer review",
-          "days_open": 160,
+          "days_open": 161,
           "mergeable_state": "blocked",
           "draft": false,
           "author": "1775939187",
@@ -668,7 +668,7 @@
           "last_activity_at": "2026-11-16",
           "last_activity_by": "GitMensch",
           "last_activity_is_author": false,
-          "days_since_activity": 41
+          "days_since_activity": 42
         }
       ],
       "issues": []
@@ -714,6 +714,32 @@
       "gap_hints": null,
       "prs": [
         {
+          "number": 5155,
+          "title": "Add SONOFF MINI-ZB1GP + MINI-ZB1GSP quirk",
+          "updated_at": "2026-12-27",
+          "created_at": "2026-07-06",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/5155",
+          "labels": [
+            "new quirk",
+            "bot: nearly ready",
+            "bot: 2.0 migration done",
+            "bot: huge PR",
+            "bot: needs maintainer"
+          ],
+          "why_open": "Awaiting maintainer review",
+          "days_open": 175,
+          "mergeable_state": "blocked",
+          "draft": false,
+          "author": "040medien",
+          "comments": 77,
+          "approvals": 0,
+          "changes_requested": 0,
+          "last_activity_at": "2026-12-27",
+          "last_activity_by": "rcarvalhoxavier",
+          "last_activity_is_author": false,
+          "days_since_activity": 1
+        },
+        {
           "number": 5186,
           "title": "Add SONOFF MINI-ZB1GSP, MINI-ZB1GS and MINI-ZB1GP support",
           "updated_at": "2026-12-23",
@@ -727,7 +753,7 @@
             "bot: needs maintainer"
           ],
           "why_open": "Awaiting maintainer review",
-          "days_open": 160,
+          "days_open": 161,
           "mergeable_state": "blocked",
           "draft": false,
           "author": "1775939187",
@@ -737,33 +763,7 @@
           "last_activity_at": "2026-11-16",
           "last_activity_by": "GitMensch",
           "last_activity_is_author": false,
-          "days_since_activity": 41
-        },
-        {
-          "number": 5155,
-          "title": "Add SONOFF MINI-ZB1GP + MINI-ZB1GSP quirk",
-          "updated_at": "2026-12-18",
-          "created_at": "2026-07-06",
-          "url": "https://github.com/zigpy/zha-device-handlers/pull/5155",
-          "labels": [
-            "new quirk",
-            "bot: nearly ready",
-            "bot: 2.0 migration done",
-            "bot: huge PR",
-            "bot: needs maintainer"
-          ],
-          "why_open": "Awaiting maintainer review",
-          "days_open": 174,
-          "mergeable_state": "blocked",
-          "draft": false,
-          "author": "040medien",
-          "comments": 76,
-          "approvals": 0,
-          "changes_requested": 0,
-          "last_activity_at": "2026-12-16",
-          "last_activity_by": "bober2000",
-          "last_activity_is_author": false,
-          "days_since_activity": 11
+          "days_since_activity": 42
         }
       ],
       "issues": [
@@ -849,7 +849,7 @@
             "bot: small PR"
           ],
           "why_open": "Awaiting maintainer review",
-          "days_open": 5,
+          "days_open": 6,
           "mergeable_state": "blocked",
           "draft": false,
           "author": "jGleitz",
@@ -859,7 +859,7 @@
           "last_activity_at": "2026-12-22",
           "last_activity_by": "codecov[bot]",
           "last_activity_is_author": false,
-          "days_since_activity": 5
+          "days_since_activity": 6
         },
         {
           "number": 5651,
@@ -874,7 +874,7 @@
             "bot: needs maintainer"
           ],
           "why_open": "Awaiting maintainer review",
-          "days_open": 54,
+          "days_open": 55,
           "mergeable_state": "blocked",
           "draft": false,
           "author": "z-qj",
@@ -884,7 +884,7 @@
           "last_activity_at": "2026-11-03",
           "last_activity_by": "codecov[bot]",
           "last_activity_is_author": false,
-          "days_since_activity": 54
+          "days_since_activity": 55
         },
         {
           "number": 4903,
@@ -902,7 +902,7 @@
             "bot: needs maintainer"
           ],
           "why_open": "Awaiting maintainer review",
-          "days_open": 266,
+          "days_open": 267,
           "mergeable_state": "blocked",
           "draft": false,
           "author": "uschindler",
@@ -912,7 +912,7 @@
           "last_activity_at": "2026-07-06",
           "last_activity_by": "uschindler",
           "last_activity_is_author": true,
-          "days_since_activity": 174
+          "days_since_activity": 175
         }
       ],
       "issues": []
@@ -992,7 +992,7 @@
             "bot: needs maintainer"
           ],
           "why_open": "Approved — awaiting merge",
-          "days_open": 180,
+          "days_open": 181,
           "mergeable_state": "blocked",
           "draft": false,
           "author": "clemencov",
@@ -1002,7 +1002,7 @@
           "last_activity_at": "2026-12-23",
           "last_activity_by": "lysanntranvouez",
           "last_activity_is_author": false,
-          "days_since_activity": 4
+          "days_since_activity": 5
         }
       ],
       "issues": []
@@ -1056,7 +1056,7 @@
             "bot: needs maintainer"
           ],
           "why_open": "Awaiting maintainer review",
-          "days_open": 37,
+          "days_open": 38,
           "mergeable_state": "blocked",
           "draft": false,
           "author": "1775939187",
@@ -1066,7 +1066,7 @@
           "last_activity_at": "2026-12-19",
           "last_activity_by": "ThomasLohner",
           "last_activity_is_author": false,
-          "days_since_activity": 8
+          "days_since_activity": 9
         },
         {
           "number": 4492,
@@ -1082,7 +1082,7 @@
             "bot: needs maintainer"
           ],
           "why_open": "Awaiting maintainer review",
-          "days_open": 408,
+          "days_open": 409,
           "mergeable_state": "blocked",
           "draft": false,
           "author": "yanggx24",
@@ -1092,7 +1092,7 @@
           "last_activity_at": "2026-10-08",
           "last_activity_by": "amadorpozo",
           "last_activity_is_author": false,
-          "days_since_activity": 80
+          "days_since_activity": 81
         }
       ],
       "issues": [
@@ -1147,7 +1147,7 @@
             "bot: 2.0 migration done"
           ],
           "why_open": "Awaiting maintainer review",
-          "days_open": 32,
+          "days_open": 33,
           "mergeable_state": "blocked",
           "draft": false,
           "author": "EmbLyhong",
@@ -1157,7 +1157,7 @@
           "last_activity_at": "2026-11-25",
           "last_activity_by": "codecov[bot]",
           "last_activity_is_author": false,
-          "days_since_activity": 32
+          "days_since_activity": 33
         }
       ],
       "issues": []
@@ -1355,7 +1355,7 @@
             "bot: needs maintainer"
           ],
           "why_open": "Merge conflicts",
-          "days_open": 587,
+          "days_open": 588,
           "mergeable_state": "dirty",
           "draft": false,
           "author": "Gatsby-2024",
@@ -1365,7 +1365,7 @@
           "last_activity_at": "2026-09-30",
           "last_activity_by": "couto",
           "last_activity_is_author": false,
-          "days_since_activity": 88
+          "days_since_activity": 89
         },
         {
           "number": 5289,
@@ -1380,7 +1380,7 @@
             "bot: needs maintainer"
           ],
           "why_open": "Merge conflicts",
-          "days_open": 120,
+          "days_open": 121,
           "mergeable_state": "dirty",
           "draft": false,
           "author": "Havarius",
@@ -1390,7 +1390,7 @@
           "last_activity_at": "2026-08-29",
           "last_activity_by": "codecov[bot]",
           "last_activity_is_author": false,
-          "days_since_activity": 120
+          "days_since_activity": 121
         },
         {
           "number": 5068,
@@ -1407,7 +1407,7 @@
             "bot: needs maintainer"
           ],
           "why_open": "Merge conflicts",
-          "days_open": 202,
+          "days_open": 203,
           "mergeable_state": "dirty",
           "draft": false,
           "author": "1775939187",
@@ -1417,7 +1417,7 @@
           "last_activity_at": "2026-06-08",
           "last_activity_by": "codecov[bot]",
           "last_activity_is_author": false,
-          "days_since_activity": 202
+          "days_since_activity": 203
         }
       ],
       "issues": []
@@ -1477,7 +1477,7 @@
             "bot: needs maintainer"
           ],
           "why_open": "Merge conflicts",
-          "days_open": 587,
+          "days_open": 588,
           "mergeable_state": "dirty",
           "draft": false,
           "author": "Gatsby-2024",
@@ -1487,7 +1487,7 @@
           "last_activity_at": "2026-09-30",
           "last_activity_by": "couto",
           "last_activity_is_author": false,
-          "days_since_activity": 88
+          "days_since_activity": 89
         },
         {
           "number": 5069,
@@ -1503,7 +1503,7 @@
             "bot: 2.0 migration needed"
           ],
           "why_open": "Merge conflicts",
-          "days_open": 202,
+          "days_open": 203,
           "mergeable_state": "dirty",
           "draft": false,
           "author": "1775939187",
@@ -1513,7 +1513,7 @@
           "last_activity_at": "2026-06-08",
           "last_activity_by": "codecov[bot]",
           "last_activity_is_author": false,
-          "days_since_activity": 202
+          "days_since_activity": 203
         }
       ],
       "issues": []
@@ -1556,8 +1556,8 @@
       "prs": [
         {
           "number": 5298,
-          "title": "Add SONOFF S61SZBTPB quirk",
-          "updated_at": "2026-11-25",
+          "title": "Add SONOFF S61SZBTPB, S71SZBTPF-O and WS01ZBTPF-E quirks",
+          "updated_at": "2026-12-28",
           "created_at": "2026-09-03",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/5298",
           "labels": [
@@ -1566,7 +1566,7 @@
             "bot: 2.0 migration done"
           ],
           "why_open": "Awaiting maintainer review",
-          "days_open": 115,
+          "days_open": 116,
           "mergeable_state": "blocked",
           "draft": false,
           "author": "EmbLyhong",
@@ -1576,7 +1576,7 @@
           "last_activity_at": "2026-09-03",
           "last_activity_by": "codecov[bot]",
           "last_activity_is_author": false,
-          "days_since_activity": 115
+          "days_since_activity": 116
         }
       ],
       "issues": []
@@ -1679,7 +1679,7 @@
             "bot-watch: fix"
           ],
           "why_open": "Awaiting maintainer review",
-          "days_open": 24,
+          "days_open": 25,
           "mergeable_state": "blocked",
           "draft": false,
           "author": "zigpy-review-bot",
@@ -1689,7 +1689,7 @@
           "last_activity_at": "2026-12-03",
           "last_activity_by": "codecov[bot]",
           "last_activity_is_author": false,
-          "days_since_activity": 24
+          "days_since_activity": 25
         }
       ],
       "issues": []
@@ -1782,6 +1782,32 @@
       "gap_hints": null,
       "prs": [
         {
+          "number": 5783,
+          "title": "Add Sonoff SNZB-02B support",
+          "updated_at": "2026-12-28",
+          "created_at": "2026-11-22",
+          "url": "https://github.com/zigpy/zha-device-handlers/pull/5783",
+          "labels": [
+            "new quirk",
+            "smash",
+            "bot: ready",
+            "bot: 2.0 migration done",
+            "bot: needs maintainer"
+          ],
+          "why_open": "Awaiting maintainer review",
+          "days_open": 36,
+          "mergeable_state": "blocked",
+          "draft": false,
+          "author": "soosp",
+          "comments": 1,
+          "approvals": 0,
+          "changes_requested": 0,
+          "last_activity_at": "2026-11-22",
+          "last_activity_by": "codecov[bot]",
+          "last_activity_is_author": false,
+          "days_since_activity": 36
+        },
+        {
           "number": 5340,
           "title": "Add Sonoff SNZB-02B and SNZB-02UL temperature and humidity sensors",
           "updated_at": "2026-12-12",
@@ -1795,7 +1821,7 @@
             "bot: needs maintainer"
           ],
           "why_open": "Merge conflicts",
-          "days_open": 104,
+          "days_open": 105,
           "mergeable_state": "dirty",
           "draft": false,
           "author": "Qiu-A-Qiu",
@@ -1805,33 +1831,7 @@
           "last_activity_at": "2026-12-12",
           "last_activity_by": "muccitod",
           "last_activity_is_author": false,
-          "days_since_activity": 15
-        },
-        {
-          "number": 5783,
-          "title": "Add Sonoff SNZB-02B support",
-          "updated_at": "2026-11-27",
-          "created_at": "2026-11-22",
-          "url": "https://github.com/zigpy/zha-device-handlers/pull/5783",
-          "labels": [
-            "new quirk",
-            "smash",
-            "bot: ready",
-            "bot: 2.0 migration done",
-            "bot: needs maintainer"
-          ],
-          "why_open": "Awaiting maintainer review",
-          "days_open": 35,
-          "mergeable_state": "blocked",
-          "draft": false,
-          "author": "soosp",
-          "comments": 1,
-          "approvals": 0,
-          "changes_requested": 0,
-          "last_activity_at": "2026-11-22",
-          "last_activity_by": "codecov[bot]",
-          "last_activity_is_author": false,
-          "days_since_activity": 35
+          "days_since_activity": 16
         }
       ],
       "issues": []
@@ -1929,7 +1929,7 @@
             "bot: needs maintainer"
           ],
           "why_open": "Awaiting maintainer review",
-          "days_open": 128,
+          "days_open": 129,
           "mergeable_state": "blocked",
           "draft": false,
           "author": "viys",
@@ -1939,7 +1939,7 @@
           "last_activity_at": "2026-11-30",
           "last_activity_by": "domfe",
           "last_activity_is_author": false,
-          "days_since_activity": 27
+          "days_since_activity": 28
         }
       ],
       "issues": [
@@ -2028,7 +2028,7 @@
             "bot-watch: review"
           ],
           "why_open": "Awaiting maintainer review",
-          "days_open": 18,
+          "days_open": 19,
           "mergeable_state": "blocked",
           "draft": false,
           "author": "3jam3",
@@ -2038,7 +2038,7 @@
           "last_activity_at": "2026-12-10",
           "last_activity_by": "3jam3",
           "last_activity_is_author": true,
-          "days_since_activity": 17
+          "days_since_activity": 18
         },
         {
           "number": 4263,
@@ -2056,7 +2056,7 @@
             "bot: needs maintainer"
           ],
           "why_open": "Awaiting maintainer review",
-          "days_open": 500,
+          "days_open": 501,
           "mergeable_state": "blocked",
           "draft": false,
           "author": "laity-w-sudo",
@@ -2066,7 +2066,7 @@
           "last_activity_at": "2026-11-19",
           "last_activity_by": "L1512191",
           "last_activity_is_author": false,
-          "days_since_activity": 38
+          "days_since_activity": 39
         }
       ],
       "issues": []
@@ -2115,7 +2115,7 @@
             "bot: needs maintainer"
           ],
           "why_open": "Awaiting maintainer review",
-          "days_open": 500,
+          "days_open": 501,
           "mergeable_state": "blocked",
           "draft": false,
           "author": "laity-w-sudo",
@@ -2125,7 +2125,7 @@
           "last_activity_at": "2026-11-19",
           "last_activity_by": "L1512191",
           "last_activity_is_author": false,
-          "days_since_activity": 38
+          "days_since_activity": 39
         }
       ],
       "issues": []
@@ -2180,7 +2180,7 @@
             "bot: needs maintainer"
           ],
           "why_open": "Merge conflicts",
-          "days_open": 104,
+          "days_open": 105,
           "mergeable_state": "dirty",
           "draft": false,
           "author": "Qiu-A-Qiu",
@@ -2190,7 +2190,7 @@
           "last_activity_at": "2026-12-12",
           "last_activity_by": "muccitod",
           "last_activity_is_author": false,
-          "days_since_activity": 15
+          "days_since_activity": 16
         }
       ],
       "issues": []
@@ -2333,7 +2333,7 @@
             "bot: needs maintainer"
           ],
           "why_open": "Awaiting maintainer review",
-          "days_open": 328,
+          "days_open": 329,
           "mergeable_state": "blocked",
           "draft": false,
           "author": "viys",
@@ -2343,7 +2343,7 @@
           "last_activity_at": "2026-12-16",
           "last_activity_by": "3jam3",
           "last_activity_is_author": false,
-          "days_since_activity": 11
+          "days_since_activity": 12
         }
       ],
       "issues": [
@@ -2480,7 +2480,7 @@
             "bot: needs maintainer"
           ],
           "why_open": "Awaiting maintainer review",
-          "days_open": 181,
+          "days_open": 182,
           "mergeable_state": "blocked",
           "draft": false,
           "author": "phipz",
@@ -2490,7 +2490,7 @@
           "last_activity_at": "2026-11-09",
           "last_activity_by": "jabla",
           "last_activity_is_author": false,
-          "days_since_activity": 48
+          "days_since_activity": 49
         },
         {
           "number": 5690,
@@ -2505,7 +2505,7 @@
             "bot: needs maintainer"
           ],
           "why_open": "Awaiting maintainer review",
-          "days_open": 48,
+          "days_open": 49,
           "mergeable_state": "blocked",
           "draft": false,
           "author": "jabla",
@@ -2515,7 +2515,7 @@
           "last_activity_at": "2026-12-12",
           "last_activity_by": "ahatzz11",
           "last_activity_is_author": false,
-          "days_since_activity": 15
+          "days_since_activity": 16
         },
         {
           "number": 4263,
@@ -2533,7 +2533,7 @@
             "bot: needs maintainer"
           ],
           "why_open": "Awaiting maintainer review",
-          "days_open": 500,
+          "days_open": 501,
           "mergeable_state": "blocked",
           "draft": false,
           "author": "laity-w-sudo",
@@ -2543,7 +2543,7 @@
           "last_activity_at": "2026-11-19",
           "last_activity_by": "L1512191",
           "last_activity_is_author": false,
-          "days_since_activity": 38
+          "days_since_activity": 39
         }
       ],
       "issues": []
@@ -2634,7 +2634,7 @@
             "bot-watch: fix"
           ],
           "why_open": "Draft",
-          "days_open": 59,
+          "days_open": 60,
           "mergeable_state": "blocked",
           "draft": true,
           "author": "zigpy-review-bot",
@@ -2644,7 +2644,7 @@
           "last_activity_at": "2026-10-29",
           "last_activity_by": "codecov[bot]",
           "last_activity_is_author": false,
-          "days_since_activity": 59
+          "days_since_activity": 60
         },
         {
           "number": 5620,
@@ -2660,7 +2660,7 @@
             "bot-watch: fix"
           ],
           "why_open": "Awaiting maintainer review",
-          "days_open": 59,
+          "days_open": 60,
           "mergeable_state": "blocked",
           "draft": false,
           "author": "zigpy-review-bot",
@@ -2670,7 +2670,7 @@
           "last_activity_at": "2026-11-13",
           "last_activity_by": "zigpy-review-bot",
           "last_activity_is_author": true,
-          "days_since_activity": 44
+          "days_since_activity": 45
         }
       ],
       "issues": [
@@ -2752,7 +2752,7 @@
             "bot: 2.0 migration done"
           ],
           "why_open": "Awaiting maintainer review",
-          "days_open": 264,
+          "days_open": 265,
           "mergeable_state": "blocked",
           "draft": false,
           "author": "Oniums",
@@ -2762,7 +2762,7 @@
           "last_activity_at": "2026-10-24",
           "last_activity_by": "Oniums",
           "last_activity_is_author": true,
-          "days_since_activity": 64
+          "days_since_activity": 65
         }
       ],
       "issues": []
@@ -2808,7 +2808,7 @@
             "bot: needs maintainer"
           ],
           "why_open": "Awaiting maintainer review",
-          "days_open": 178,
+          "days_open": 179,
           "mergeable_state": "blocked",
           "draft": false,
           "author": "Oniums",
@@ -2818,7 +2818,7 @@
           "last_activity_at": "2026-11-16",
           "last_activity_by": "dimkin-eu",
           "last_activity_is_author": false,
-          "days_since_activity": 41
+          "days_since_activity": 42
         }
       ],
       "issues": [
@@ -2859,7 +2859,7 @@
             "bot-watch: review"
           ],
           "why_open": "Awaiting maintainer review",
-          "days_open": 14,
+          "days_open": 15,
           "mergeable_state": "blocked",
           "draft": false,
           "author": "3jam3",
@@ -2869,7 +2869,7 @@
           "last_activity_at": "2026-12-14",
           "last_activity_by": "3jam3",
           "last_activity_is_author": true,
-          "days_since_activity": 13
+          "days_since_activity": 14
         }
       ],
       "issues": []
@@ -2919,7 +2919,7 @@
         {
           "number": 5418,
           "title": "Add SONOFF SNZT-03P motion sensor quirk",
-          "updated_at": "2026-10-08",
+          "updated_at": "2026-12-28",
           "created_at": "2026-10-08",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/5418",
           "labels": [
@@ -2929,7 +2929,7 @@
             "bot: needs maintainer"
           ],
           "why_open": "Awaiting maintainer review",
-          "days_open": 80,
+          "days_open": 81,
           "mergeable_state": "blocked",
           "draft": false,
           "author": "Oniums",
@@ -2939,7 +2939,7 @@
           "last_activity_at": "2026-10-08",
           "last_activity_by": "codecov[bot]",
           "last_activity_is_author": false,
-          "days_since_activity": 80
+          "days_since_activity": 81
         }
       ],
       "issues": []
@@ -2974,7 +2974,7 @@
             "bot: small PR"
           ],
           "why_open": "Awaiting maintainer review",
-          "days_open": 80,
+          "days_open": 81,
           "mergeable_state": "blocked",
           "draft": false,
           "author": "Oniums",
@@ -2984,7 +2984,7 @@
           "last_activity_at": "2026-10-08",
           "last_activity_by": "codecov[bot]",
           "last_activity_is_author": false,
-          "days_since_activity": 80
+          "days_since_activity": 81
         }
       ],
       "issues": []
@@ -3145,7 +3145,7 @@
             "bot: needs maintainer"
           ],
           "why_open": "Awaiting maintainer review",
-          "days_open": 188,
+          "days_open": 189,
           "mergeable_state": "blocked",
           "draft": false,
           "author": "yezi289",
@@ -3155,7 +3155,7 @@
           "last_activity_at": "2026-07-30",
           "last_activity_by": "yezi289",
           "last_activity_is_author": true,
-          "days_since_activity": 150
+          "days_since_activity": 151
         }
       ],
       "issues": []
@@ -3269,7 +3269,7 @@
             "bot: needs maintainer"
           ],
           "why_open": "Awaiting maintainer review",
-          "days_open": 255,
+          "days_open": 256,
           "mergeable_state": "blocked",
           "draft": false,
           "author": "FraserKillip",
@@ -3279,7 +3279,7 @@
           "last_activity_at": "2026-09-28",
           "last_activity_by": "lboue",
           "last_activity_is_author": false,
-          "days_since_activity": 90
+          "days_since_activity": 91
         },
         {
           "number": 5114,
@@ -3295,7 +3295,7 @@
             "bot: needs maintainer"
           ],
           "why_open": "Awaiting maintainer review",
-          "days_open": 187,
+          "days_open": 188,
           "mergeable_state": "blocked",
           "draft": false,
           "author": "laity-w-sudo",
@@ -3305,7 +3305,7 @@
           "last_activity_at": "2026-10-01",
           "last_activity_by": "RecklessMaker",
           "last_activity_is_author": false,
-          "days_since_activity": 87
+          "days_since_activity": 88
         },
         {
           "number": 5258,
@@ -3320,7 +3320,7 @@
             "bot: needs maintainer"
           ],
           "why_open": "Merge conflicts",
-          "days_open": 132,
+          "days_open": 133,
           "mergeable_state": "dirty",
           "draft": false,
           "author": "joel",
@@ -3330,7 +3330,7 @@
           "last_activity_at": "2026-08-17",
           "last_activity_by": "codecov[bot]",
           "last_activity_is_author": false,
-          "days_since_activity": 132
+          "days_since_activity": 133
         }
       ],
       "issues": [
@@ -3409,7 +3409,7 @@
             "bot: needs maintainer"
           ],
           "why_open": "Merge conflicts",
-          "days_open": 132,
+          "days_open": 133,
           "mergeable_state": "dirty",
           "draft": false,
           "author": "joel",
@@ -3419,7 +3419,7 @@
           "last_activity_at": "2026-08-17",
           "last_activity_by": "codecov[bot]",
           "last_activity_is_author": false,
-          "days_since_activity": 132
+          "days_since_activity": 133
         }
       ],
       "issues": []
@@ -3603,7 +3603,7 @@
             "bot: needs maintainer"
           ],
           "why_open": "Awaiting maintainer review",
-          "days_open": 156,
+          "days_open": 157,
           "mergeable_state": "blocked",
           "draft": false,
           "author": "viys",
@@ -3613,7 +3613,7 @@
           "last_activity_at": "2026-12-20",
           "last_activity_by": "jeverley",
           "last_activity_is_author": false,
-          "days_since_activity": 7
+          "days_since_activity": 8
         }
       ],
       "issues": [
@@ -3718,7 +3718,7 @@
             "bot-watch: review"
           ],
           "why_open": "Awaiting maintainer review",
-          "days_open": 11,
+          "days_open": 12,
           "mergeable_state": "blocked",
           "draft": false,
           "author": "3jam3",
@@ -3728,7 +3728,7 @@
           "last_activity_at": "2026-12-21",
           "last_activity_by": "3jam3",
           "last_activity_is_author": true,
-          "days_since_activity": 6
+          "days_since_activity": 7
         },
         {
           "number": 5740,
@@ -3744,7 +3744,7 @@
             "bot: needs maintainer"
           ],
           "why_open": "Awaiting maintainer review",
-          "days_open": 40,
+          "days_open": 41,
           "mergeable_state": "blocked",
           "draft": false,
           "author": "xiaoliu0001",
@@ -3754,7 +3754,7 @@
           "last_activity_at": "2026-12-21",
           "last_activity_by": "3jam3",
           "last_activity_is_author": false,
-          "days_since_activity": 6
+          "days_since_activity": 7
         }
       ],
       "issues": []
@@ -3831,7 +3831,7 @@
             "bot: needs maintainer"
           ],
           "why_open": "Awaiting maintainer review",
-          "days_open": 142,
+          "days_open": 143,
           "mergeable_state": "blocked",
           "draft": false,
           "author": "QuAnnan2019",
@@ -3841,7 +3841,7 @@
           "last_activity_at": "2026-12-21",
           "last_activity_by": "3jam3",
           "last_activity_is_author": false,
-          "days_since_activity": 6
+          "days_since_activity": 7
         },
         {
           "number": 5667,
@@ -3856,7 +3856,7 @@
             "bot: needs maintainer"
           ],
           "why_open": "Awaiting maintainer review",
-          "days_open": 51,
+          "days_open": 52,
           "mergeable_state": "blocked",
           "draft": false,
           "author": "march42",
@@ -3866,7 +3866,7 @@
           "last_activity_at": "2026-11-28",
           "last_activity_by": "march42",
           "last_activity_is_author": true,
-          "days_since_activity": 29
+          "days_since_activity": 30
         }
       ],
       "issues": []
@@ -3988,7 +3988,7 @@
             "bot-watch: review"
           ],
           "why_open": "Draft",
-          "days_open": 23,
+          "days_open": 24,
           "mergeable_state": "blocked",
           "draft": true,
           "author": "armellarcier",
@@ -3998,7 +3998,7 @@
           "last_activity_at": "2026-12-05",
           "last_activity_by": "armellarcier",
           "last_activity_is_author": true,
-          "days_since_activity": 22
+          "days_since_activity": 23
         },
         {
           "number": 5906,
@@ -4013,7 +4013,7 @@
             "bot-watch: review"
           ],
           "why_open": "Approved — awaiting merge",
-          "days_open": 22,
+          "days_open": 23,
           "mergeable_state": "blocked",
           "draft": false,
           "author": "armellarcier",
@@ -4023,7 +4023,7 @@
           "last_activity_at": "2026-12-05",
           "last_activity_by": "codecov[bot]",
           "last_activity_is_author": false,
-          "days_since_activity": 22
+          "days_since_activity": 23
         },
         {
           "number": 5868,
@@ -4039,7 +4039,7 @@
             "bot-watch: fix"
           ],
           "why_open": "Draft",
-          "days_open": 27,
+          "days_open": 28,
           "mergeable_state": "blocked",
           "draft": true,
           "author": "zigpy-review-bot",
@@ -4049,7 +4049,7 @@
           "last_activity_at": "2026-11-30",
           "last_activity_by": "codecov[bot]",
           "last_activity_is_author": false,
-          "days_since_activity": 27
+          "days_since_activity": 28
         },
         {
           "number": 5667,
@@ -4064,7 +4064,7 @@
             "bot: needs maintainer"
           ],
           "why_open": "Awaiting maintainer review",
-          "days_open": 51,
+          "days_open": 52,
           "mergeable_state": "blocked",
           "draft": false,
           "author": "march42",
@@ -4074,7 +4074,7 @@
           "last_activity_at": "2026-11-28",
           "last_activity_by": "march42",
           "last_activity_is_author": true,
-          "days_since_activity": 29
+          "days_since_activity": 30
         },
         {
           "number": 4792,
@@ -4087,7 +4087,7 @@
             "bot: unclear"
           ],
           "why_open": "Draft",
-          "days_open": 303,
+          "days_open": 304,
           "mergeable_state": "dirty",
           "draft": true,
           "author": "TheJulianJES",
@@ -4097,7 +4097,7 @@
           "last_activity_at": "2026-03-04",
           "last_activity_by": "TheJulianJES",
           "last_activity_is_author": true,
-          "days_since_activity": 298
+          "days_since_activity": 299
         }
       ],
       "issues": [
@@ -4490,7 +4490,7 @@
             "bot: needs maintainer"
           ],
           "why_open": "Awaiting maintainer review",
-          "days_open": 45,
+          "days_open": 46,
           "mergeable_state": "blocked",
           "draft": false,
           "author": "z-qj",
@@ -4500,7 +4500,7 @@
           "last_activity_at": "2026-11-13",
           "last_activity_by": "z-qj",
           "last_activity_is_author": true,
-          "days_since_activity": 44
+          "days_since_activity": 45
         },
         {
           "number": 5780,
@@ -4515,7 +4515,7 @@
             "bot: needs maintainer"
           ],
           "why_open": "Awaiting maintainer review",
-          "days_open": 35,
+          "days_open": 36,
           "mergeable_state": "blocked",
           "draft": false,
           "author": "soosp",
@@ -4525,7 +4525,7 @@
           "last_activity_at": "2026-11-22",
           "last_activity_by": "codecov[bot]",
           "last_activity_is_author": false,
-          "days_since_activity": 35
+          "days_since_activity": 36
         }
       ],
       "issues": [
@@ -4606,7 +4606,7 @@
             "bot: needs maintainer"
           ],
           "why_open": "Changes requested",
-          "days_open": 108,
+          "days_open": 109,
           "mergeable_state": "blocked",
           "draft": false,
           "author": "z-qj",
@@ -4616,7 +4616,7 @@
           "last_activity_at": "2026-11-16",
           "last_activity_by": "z-qj",
           "last_activity_is_author": true,
-          "days_since_activity": 41
+          "days_since_activity": 42
         },
         {
           "number": 5135,
@@ -4631,7 +4631,7 @@
             "bot: needs maintainer"
           ],
           "why_open": "Approved — awaiting merge",
-          "days_open": 180,
+          "days_open": 181,
           "mergeable_state": "blocked",
           "draft": false,
           "author": "clemencov",
@@ -4641,7 +4641,7 @@
           "last_activity_at": "2026-12-23",
           "last_activity_by": "lysanntranvouez",
           "last_activity_is_author": false,
-          "days_since_activity": 4
+          "days_since_activity": 5
         },
         {
           "number": 4903,
@@ -4659,7 +4659,7 @@
             "bot: needs maintainer"
           ],
           "why_open": "Awaiting maintainer review",
-          "days_open": 266,
+          "days_open": 267,
           "mergeable_state": "blocked",
           "draft": false,
           "author": "uschindler",
@@ -4669,7 +4669,7 @@
           "last_activity_at": "2026-07-06",
           "last_activity_by": "uschindler",
           "last_activity_is_author": true,
-          "days_since_activity": 174
+          "days_since_activity": 175
         }
       ],
       "issues": []
@@ -4715,7 +4715,7 @@
             "bot: 2.0 migration done"
           ],
           "why_open": "Awaiting maintainer review",
-          "days_open": 45,
+          "days_open": 46,
           "mergeable_state": "blocked",
           "draft": false,
           "author": "jabla",
@@ -4725,7 +4725,7 @@
           "last_activity_at": "2026-11-12",
           "last_activity_by": "codecov[bot]",
           "last_activity_is_author": false,
-          "days_since_activity": 45
+          "days_since_activity": 46
         }
       ],
       "issues": []
