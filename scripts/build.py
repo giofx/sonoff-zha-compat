@@ -824,7 +824,7 @@ def main() -> int:
              "the Home Assistant `requirements_all.txt` of each monthly release (to map zha-quirks → HA release), "
              "and open PRs/issues from GitHub (with review and comment activity), then regenerates this README, "
              "`CHANGELOG.md` and `data/*.json`.")
-    L.append("- [`.github/workflows/update.yml`](.github/workflows/update.yml) runs it every day at 06:00 UTC "
+    L.append("- [`.github/workflows/update.yml`](.github/workflows/update.yml) runs it every day at 06:17 UTC "
              "(and on demand) and commits the refreshed snapshot (timestamp included).")
     L.append("- [`data/last_check.json`](data/last_check.json) holds the last successful check "
              "(UTC timestamp, zha-quirks version, dev commit).")

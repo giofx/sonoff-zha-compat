@@ -335,7 +335,7 @@ _Classification for 6a/6b is a heuristic: it checks whether the Zigbee2MQTT defi
 ## 7. How it works
 
 - [scripts/build.py](scripts/build.py) pulls zha-quirks (PyPI + dev), the SONOFF catalog from zigbee-herdsman-converters, the eWeLink CUBE capability JSON, the Z2M device docs (`Exposes`), the Home Assistant `requirements_all.txt` of each monthly release (to map zha-quirks → HA release), and open PRs/issues from GitHub (with review and comment activity), then regenerates this README, `CHANGELOG.md` and `data/*.json`.
-- [`.github/workflows/update.yml`](.github/workflows/update.yml) runs it every day at 06:00 UTC (and on demand) and commits the refreshed snapshot (timestamp included).
+- [`.github/workflows/update.yml`](.github/workflows/update.yml) runs it every day at 06:17 UTC (and on demand) and commits the refreshed snapshot (timestamp included).
 - [`data/last_check.json`](data/last_check.json) holds the last successful check (UTC timestamp, zha-quirks version, dev commit).
 - [`AGENTS.md`](AGENTS.md) explains scope, architecture and how to extend the tracker (other vendors, more sources).
 - Contributions: see [CONTRIBUTING.md](CONTRIBUTING.md) — README, CHANGELOG, `data/` and `dist/` are generated, so use the issue forms (missing model, incorrect data) or change `scripts/` instead of editing generated files.
