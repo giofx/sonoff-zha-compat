@@ -1,12 +1,12 @@
 {
-  "last_checked_at": "2026-12-30T08:17:36Z",
-  "zha_quirks_version": "2.5.1",
-  "ha_release_shipping_it": "2026.12.0",
-  "zha_quirks_dev_commit": "48fb608137ce",
+  "last_checked_at": "2026-12-30T14:30:59Z",
+  "zha_quirks_version": "2.6.0",
+  "ha_release_shipping_it": null,
+  "zha_quirks_dev_commit": "2aac296847aa",
   "zigpy_ota_index": "2026.12.1",
   "firmware_models": 36,
   "firmware_versions": 65,
   "firmware_pending": 8,
-  "open_prs": 52,
+  "open_prs": 50,
   "open_issues": 25
 }

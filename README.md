@@ -2,7 +2,7 @@
 
 ![last check](dist/badge-last-check.svg) ![ZHA quirks](dist/badge-merged.svg) ![PR only](dist/badge-pr-only.svg) ![license](dist/badge-license.svg)
 
-**Last check:** 2026-12-30 08:17 UTC · zha-quirks `2.5.1` (ships with HA `2026.12.0`) · dev branch `48fb608137ce` · 52 open PRs · 25 open issues  
+**Last check:** 2026-12-30 14:30 UTC · zha-quirks `2.6.0` · dev branch `2aac296847aa` · 50 open PRs · 25 open issues  
 The tracker runs daily via GitHub Actions; the timestamp is stored in [`data/last_check.json`](data/last_check.json) and in `data/devices.json` (`last_checked_at`), so you can always tell how fresh the data is. Changes over time are in [CHANGELOG.md](CHANGELOG.md).
 
 ## Why this project exists
@@ -18,7 +18,7 @@ _Built by an AI agent: this repository is created and maintained by an AI agent 
 - **31** models ship a native quirk in ZHA.
 - **25** models exist only as open PRs (usable as custom quirks).
 - **37** models known to Zigbee2MQTT have neither quirk nor PR: 27 are standard ZCL (no quirk needed), 4 look manufacturer-specific (would need a quirk), 6 are dongles/routers.
-- **12** supported models still have open PRs for missing features/fixes.
+- **11** supported models still have open PRs for missing features/fixes.
 - **43** models have a capability list from eWeLink CUBE OS and **69** have exposes from Zigbee2MQTT; **20** have a reference capability mentioned by an open PR/issue (section 5).
 - **36** models have firmware in the ZHA default OTA channels (zigpy-ota `stable` + SONOFF official): **65** versions tracked, **8** queued on zigpy-ota (section 6).
 - No quirk does **not** mean incompatible.
@@ -39,7 +39,7 @@ _Built by an AI agent: this repository is created and maintained by an AI agent 
 | `MINI-ZBRBS` | Zigbee smart roller shutter switch | 1.1.0 (2026-03-25) | 2026.4.0 | #5802 |
 | `S60ZBTPF` | Zigbee smart plug | 1.0.1 (2026-03-04) | 2026.3.0 | #4075, #5289, #5068 |
 | `S60ZBTPG` | Zigbee smart plug | 1.0.1 (2026-03-04) | 2026.3.0 | #4075, #5069 |
-| `SNZB-01M` | Four-way wireless button | 1.1.1 (2026-04-01) | 2026.4.0 | #5889 |
+| `SNZB-01M` | Four-way wireless button | 1.1.1 (2026-04-01) | 2026.4.0 | — |
 | `SNZB-01P` | Wireless button | 0.0.108 (2023-12-20) | 2024.1.0 | — |
 | `SNZB-02D` | Temperature and humidity sensor with screen | 0.0.135 (2025-03-26) | 2025.4.0 | — |
 | `SNZB-02DR2` | Temperature and humidity sensor with display and relay control | 1.0.0 (2026-02-25) | 2026.3.0 | #5271 |
@@ -60,7 +60,7 @@ _Built by an AI agent: this repository is created and maintained by an AI agent 
 | `ZBM5-3C-120` | Zigbee Smart three-channel wall switch (type 80/86) | 1.1.0 (2026-03-25) | 2026.4.0 | — |
 | `ZBM5-3C-80/86` | Zigbee Smart three-channel wall switch (type 80/86) | 1.1.0 (2026-03-25) | 2026.4.0 | — |
 | `ZBMINIL2` | Zigbee smart switch (no neutral) | 2.3.0 (2026-09-29) | 2026.10.0 | #5704, #5780 |
-| `ZBMINIR2` | Zigbee smart switch | 0.0.125 (2024-11-27) | 2024.12.0 | #5317, #4903, #5135 |
+| `ZBMINIR2` | Zigbee smart switch | 0.0.125 (2024-11-27) | 2024.12.0 | #5135, #5317, #4903 |
 
 </details>
 
@@ -114,7 +114,7 @@ _Built by an AI agent: this repository is created and maintained by an AI agent 
 _Open PRs that add missing functionality or fix behaviour on models ZHA already supports._
 
 <details>
-<summary>Show feature-gap PRs — 12 models</summary>
+<summary>Show feature-gap PRs — 11 models</summary>
 
 **`MINI-ZB2GS`**
 
@@ -139,10 +139,6 @@ _Open PRs that add missing functionality or fix behaviour on models ZHA already 
 
 - [#4075](https://github.com/zigpy/zha-device-handlers/pull/4075) — Add overload protection settings for Sonoff S60ZBTPF and S60ZBTPG (Merge conflicts)
 - [#5069](https://github.com/zigpy/zha-device-handlers/pull/5069) — Add dedicated SONOFF S60ZBTPG smart plug quirk with overload protection (Merge conflicts)
-
-**`SNZB-01M`**
-
-- [#5889](https://github.com/zigpy/zha-device-handlers/pull/5889) — Add the hold to the SONOFF SNZB-01M button event entities (Awaiting maintainer review)
 
 **`SNZB-02DR2`**
 
@@ -173,13 +169,12 @@ _Open PRs that add missing functionality or fix behaviour on models ZHA already 
 
 **`ZBMINIR2`**
 
+- [#5135](https://github.com/zigpy/zha-device-handlers/pull/5135) — Add inching support for Sonoff ZBMINIR2 / MINI-ZBD (Approved — awaiting merge)
 - [#5317](https://github.com/zigpy/zha-device-handlers/pull/5317) — Add inching, power-on delay and action events for Sonoff ZBMINIR2 (Changes requested)
 - [#4903](https://github.com/zigpy/zha-device-handlers/pull/4903) — Add button event entities to Sonoff ZBMINIR2 and MINI-ZB2GS, disable "Opening" sensor by default (Awaiting maintainer review)
-- [#5135](https://github.com/zigpy/zha-device-handlers/pull/5135) — Add inching support for Sonoff ZBMINIR2 / MINI-ZBD (Approved — awaiting merge)
 
 **Family-wide PRs (not tied to one model)**
 
-- `ZBM5 (family)` — [#5149](https://github.com/zigpy/zha-device-handlers/pull/5149) — Add network LED for Sonoff ZBM5 switches (Awaiting maintainer review)
 - `ZBM5 (family)` — [#5891](https://github.com/zigpy/zha-device-handlers/pull/5891) — Add fast click switch and double/long press triggers to SONOFF ZBM5 (Merge conflicts)
 - `SWV (family)` — [#5378](https://github.com/zigpy/zha-device-handlers/pull/5378) — Add timed watering support for Sonoff SWV (Awaiting maintainer review)
 - `SWV (family)` — [#5114](https://github.com/zigpy/zha-device-handlers/pull/5114) — Add SONOFF SWV smart water valve (SWV-ZFE/ZFU/ZNE/ZNU) (Awaiting maintainer review)
