@@ -1,8 +1,8 @@
 {
-  "last_checked_at": "2026-12-29T13:43:06Z",
+  "last_checked_at": "2026-12-30T06:15:26Z",
   "zha_quirks_version": "2.5.1",
   "ha_release_shipping_it": "2026.12.0",
-  "zha_quirks_dev_commit": "9f321e02adf4",
+  "zha_quirks_dev_commit": "48fb608137ce",
   "open_prs": 52,
-  "open_issues": 26
+  "open_issues": 25
 }
