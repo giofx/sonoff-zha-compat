@@ -7,5 +7,5 @@ Release notes are quoted from the index / submission PR.
 
 ## 2026-12-30 — firmware
 
-- **Baseline**: 36 models with firmware in the ZHA OTA channels, 65 versions tracked, 10 queued on zigpy-ota (table in README section 6, full history in `data/firmware.json`).
+- **Baseline**: 36 models with firmware in the ZHA OTA channels, 65 versions tracked, 8 queued on zigpy-ota (table in README section 6, full history in `data/firmware.json`).
 
