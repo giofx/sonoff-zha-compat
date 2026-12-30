@@ -2,7 +2,7 @@
 
 ![last check](dist/badge-last-check.svg) ![ZHA quirks](dist/badge-merged.svg) ![PR only](dist/badge-pr-only.svg) ![license](dist/badge-license.svg)
 
-**Last check:** 2026-12-30 08:14 UTC · zha-quirks `2.5.1` (ships with HA `2026.12.0`) · dev branch `48fb608137ce` · 52 open PRs · 25 open issues  
+**Last check:** 2026-12-30 08:17 UTC · zha-quirks `2.5.1` (ships with HA `2026.12.0`) · dev branch `48fb608137ce` · 52 open PRs · 25 open issues  
 The tracker runs daily via GitHub Actions; the timestamp is stored in [`data/last_check.json`](data/last_check.json) and in `data/devices.json` (`last_checked_at`), so you can always tell how fresh the data is. Changes over time are in [CHANGELOG.md](CHANGELOG.md).
 
 ## Why this project exists
@@ -392,7 +392,7 @@ _Classification for 7a/7b is a heuristic: it checks whether the Zigbee2MQTT defi
 
 ## 9. Single-file bundle for pending quirks
 
-[`dist/sonoff_pending_quirks.py`](dist/sonoff_pending_quirks.py) packs the quirk sources of all PR-only models into one file (23 quirks, 24 models, generated 2026-12-29). Copy it into ZHA's `custom_quirks_path`, reload ZHA, done.
+[`dist/sonoff_pending_quirks.py`](dist/sonoff_pending_quirks.py) packs the quirk sources of all PR-only models into one file (23 quirks, 24 models, generated 2026-12-30). Copy it into ZHA's `custom_quirks_path`, reload ZHA, done.
 - Built from the best open PR per model (non-draft, non-conflicting, newest). Manifest: `dist/bundle_manifest.json`.
 - Each quirk runs in its own module namespace: the PR sources reuse class names (`SonoffCluster`, ...).
 - A quirk that fails to load is logged and skipped instead of breaking the bundle (e.g. PR #5110, SWV-ZF2, fails on zha-quirks 2.5.x).
