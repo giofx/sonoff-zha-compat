@@ -63,6 +63,8 @@ Not done yet / ideas: see "How to extend".
 | `LICENSE`, `NOTICE` | Apache-2.0 + attribution for the quirk sources embedded in the bundle |
 | `docs/ha_auto_pull.md` | how to auto-pull the bundle into HA (`shell_command` + automation, reload only on change) |
 | `CONTRIBUTING.md`, `.github/ISSUE_TEMPLATE/*.yml` | where to open what: issue forms (missing model, incorrect data) + upstream contact links |
+| `data/firmware.json` | OTA firmware per model from the two indexes ZHA reads by default: versions, notes, dates, queued submissions |
+| `FIRMWARE_CHANGELOG.md` | generated changelog of new firmware versions appearing in those indexes |
 | `.github/workflows/update.yml` | daily cron 06:17 UTC + `workflow_dispatch`, commits the result |
 
 ## Data model (`data/devices.json`)
@@ -98,6 +100,32 @@ Not done yet / ideas: see "How to extend".
 }
 ```
 
+## Firmware data (`data/firmware.json`)
+
+Sources: the two OTA indexes that zigpy 2.5.x configures by default for ZHA —
+zigpy-ota `stable` (version file `release/version/stable.json` → `zigpy_v2` URL, JSON
+with `model_names`/`release_notes`/`release_url`) and SONOFF's own
+`zigbee-ota.sonoff.tech/releases/upgrade.json` (`model_id`, version, no notes/dates).
+Both are filtered on manufacturer id 4742.
+
+```
+{ "checked_at", "sources": {zigpy_ota: {channel, index_version, entries}, sonoff_official: {entries}},
+  "summary": {models, versions, pending},
+  "models": { "TRVZB": { "latest": "1.4.9",
+      "releases": [{version, version_hex, image_type, file_size, sources[], notes,
+                    release_url, released, first_seen}],
+      "pending": [{version, title, url, number, opened}] } } }
+```
+
+- `released` = merge date of the zigpy-ota submission PR (fetched once and cached in
+  the file); `first_seen` = first snapshot that saw it (`released` stays null for
+  SONOFF-official-only releases: that index has no dates).
+- `pending` = open zigpy-ota PRs whose title names a model; pruned to the newest
+  version above `latest`. Only the `stable` channel is tracked (beta/dev ignored).
+- Model names: zigpy-ota `model_names` → notes regex `updates the Sonoff (…)` →
+  `image_type` lookup; then `FW_ALIASES` maps firmware names to tracker models
+  (e.g. `SNZB-02LWD`→`SNZB-02LD`, `ZBM5-1C-80`→`ZBM5-1C-80/86`).
+
 ## Pipeline (scripts/build.py)
 
 1. `zhaquirks_release()` — PyPI JSON → wheel → regex over `zhaquirks/**.py`.
@@ -132,7 +160,11 @@ Not done yet / ideas: see "How to extend".
    Cached in-process (`_HA_CACHE`, `_ZHA_PYPI_CACHE`).
 9. `z2m_exposes(models)` — fetches `zigbee2mqtt.io/docs/devices/<model>.md` (8 threads)
    and reads `### Name (type)` headings under `## Exposes` (69/91 models have docs).
-10. Render: README sections, CHANGELOG diff vs previous `devices.json`, JSON files,
+10. `firmware_indexes()` + `build_firmware_state()` + `firmware_pending()` +
+    `update_firmware_changelog()` — OTA firmware (section 6, `data/firmware.json`,
+    `FIRMWARE_CHANGELOG.md`); see the firmware data section above. Dates are cached in
+    `data/firmware.json` so PR merge dates are fetched only once per release.
+11. Render: README sections, CHANGELOG diff vs previous `devices.json`, JSON files,
     SVG badges (`dist/badge-*.svg`). Family pseudo-models (`ZBM5 (family)`,
     `SWV (family)`) are popped out of the model map into `family_prs` and rendered
     as "Family-wide PRs" under feature gaps, not as PR-only models.
@@ -167,8 +199,8 @@ GITHUB_TOKEN=$(gh auth token) python3 scripts/build_bundle.py  # dist/ single-fi
 python3 scripts/backfill_first_seen.py                         # only when new models appear
 ```
 
-- A second run on the same day must produce `changelog: 0 new lines` and no diff
-  except `last_checked_at` in the JSON files. If CHANGELOG grows on a no-op run,
+- A second run on the same day must produce `changelog: 0 new lines`,
+  `firmware changelog: 0 new lines` and no diff except `last_checked_at` in the JSON files. If CHANGELOG grows on a no-op run,
   the diff logic in `update_changelog()` regressed.
 - The Action needs `permissions: contents: write` and uses `secrets.GITHUB_TOKEN`.
 - Sanity numbers to eyeball after a run: `OK merged=… pr_only=… none=…` and the
@@ -208,6 +240,10 @@ python3 scripts/backfill_first_seen.py                         # only when new m
   Last known failure: #5110 (SWV-ZF2) — custom ZCL type missing `zcl_type`.
 - API budget: ~2 calls per open PR. With 53 PRs that's ~110 calls/run, safe for the
   1000/h repo-scoped `GITHUB_TOKEN`; if PR count grows past ~400, batch or cache.
+- Firmware notes exist only for zigpy-ota entries (28/28 SONOFF); SONOFF-official
+  entries carry version only (no notes, no date). Firmware tracking is on `stable` only
+  and does not include the Z2M (Koenkk) index — ZHA only sees it if the user adds it as
+  an `extra_providers` entry.
 
 ## How to extend
 

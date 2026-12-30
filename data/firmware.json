@@ -1,0 +1,1128 @@
+{
+  "models": {
+    "ZBMINIR2": {
+      "latest": "1.0.8",
+      "releases": [
+        {
+          "version": "1.0.2",
+          "version_hex": "0x00001002",
+          "image_type": 8,
+          "file_size": 275788,
+          "sources": [
+            "sonoff-official"
+          ],
+          "notes": null,
+          "release_url": null,
+          "released": null,
+          "first_seen": "2026-12-30"
+        },
+        {
+          "version": "1.0.8",
+          "version_hex": "0x00001008",
+          "image_type": 8,
+          "file_size": 277180,
+          "sources": [
+            "sonoff-official",
+            "zigpy-ota"
+          ],
+          "notes": "This updates the Sonoff ZBMINIR2 to firmware version 1.0.8.\n\n**Changes**\n- Add binding support (only available when detached relay mode is enabled)",
+          "release_url": "https://github.com/zigpy/zigpy-ota/pull/181",
+          "released": "2026-06-17",
+          "first_seen": "2026-12-30"
+        }
+      ],
+      "pending": [
+        {
+          "version": "1.1.1",
+          "title": "Add Sonoff ZBMINIR2 v1.1.1",
+          "url": "https://github.com/zigpy/zigpy-ota/pull/421",
+          "number": 421,
+          "opened": "2026-11-27"
+        }
+      ]
+    },
+    "S60ZBTPF": {
+      "latest": "2.1.3",
+      "releases": [
+        {
+          "version": "2.0.2",
+          "version_hex": "0x00002002",
+          "image_type": 11,
+          "file_size": 147232,
+          "sources": [
+            "zigpy-ota"
+          ],
+          "notes": "This updates the Sonoff Plug S60ZBTPF/S60ZBTPG to firmware version 2.0.2.\n\n**Changes**\n- Improves on/off state reporting during overload conditions to ensure accurate device state",
+          "release_url": "https://github.com/zigpy/zigpy-ota/pull/26",
+          "released": "2026-03-04",
+          "first_seen": "2026-12-30"
+        },
+        {
+          "version": "2.0.3",
+          "version_hex": "0x00002003",
+          "image_type": 11,
+          "file_size": 147808,
+          "sources": [
+            "zigpy-ota"
+          ],
+          "notes": "This updates the Sonoff Plug S60ZBTPF/S60ZBTPG to firmware version 2.0.3.\n\n**Changes**\n- Fix power, current, and voltage attributes freezing at their last value when the plug is turned off\n- Fix the `instantaneous_demand` attribute incorrectly being reported as supported\n- Improve energy reporting reliability with safeguards for today, yesterday, monthly, and total energy accumulation\n- Improve robustness of energy statistic updates in edge-case scenarios",
+          "release_url": "https://github.com/zigpy/zigpy-ota/pull/165",
+          "released": "2026-06-15",
+          "first_seen": "2026-12-30"
+        },
+        {
+          "version": "2.0.5",
+          "version_hex": "0x00002005",
+          "image_type": 11,
+          "file_size": 147872,
+          "sources": [
+            "zigpy-ota"
+          ],
+          "notes": "This updates the Sonoff Plug S60ZBTPF/S60ZBTPG to firmware version 2.0.5.\n\n**Changes**\n- Add support for energy reporting accuracy down to 0.001 kWh",
+          "release_url": "https://github.com/zigpy/zigpy-ota/pull/199",
+          "released": "2026-07-23",
+          "first_seen": "2026-12-30"
+        },
+        {
+          "version": "2.0.6",
+          "version_hex": "0x00002006",
+          "image_type": 11,
+          "file_size": 148592,
+          "sources": [
+            "zigpy-ota"
+          ],
+          "notes": "This updates the Sonoff Plug S60ZBTPF/S60ZBTPG to firmware version 2.0.6.\n\n**Changes**\n- Fix the plug incorrectly reporting residual power consumption when no load is connected",
+          "release_url": "https://github.com/zigpy/zigpy-ota/pull/255",
+          "released": "2026-09-14",
+          "first_seen": "2026-12-30"
+        },
+        {
+          "version": "2.1.3",
+          "version_hex": "0x00002103",
+          "image_type": 11,
+          "file_size": 148864,
+          "sources": [
+            "zigpy-ota"
+          ],
+          "notes": "This updates the Sonoff Plug S60ZBTPF/S60ZBTPG to firmware version 2.1.3.\n\n**Changes**\n- Fix incorrect voltage, power, and energy metering values for loads below 110 W",
+          "release_url": "https://github.com/zigpy/zigpy-ota/pull/364",
+          "released": "2026-10-14",
+          "first_seen": "2026-12-30"
+        }
+      ]
+    },
+    "S60ZBTPG": {
+      "latest": "2.1.3",
+      "releases": [
+        {
+          "version": "2.0.2",
+          "version_hex": "0x00002002",
+          "image_type": 11,
+          "file_size": 147232,
+          "sources": [
+            "zigpy-ota"
+          ],
+          "notes": "This updates the Sonoff Plug S60ZBTPF/S60ZBTPG to firmware version 2.0.2.\n\n**Changes**\n- Improves on/off state reporting during overload conditions to ensure accurate device state",
+          "release_url": "https://github.com/zigpy/zigpy-ota/pull/26",
+          "released": "2026-03-04",
+          "first_seen": "2026-12-30"
+        },
+        {
+          "version": "2.0.3",
+          "version_hex": "0x00002003",
+          "image_type": 11,
+          "file_size": 147808,
+          "sources": [
+            "zigpy-ota"
+          ],
+          "notes": "This updates the Sonoff Plug S60ZBTPF/S60ZBTPG to firmware version 2.0.3.\n\n**Changes**\n- Fix power, current, and voltage attributes freezing at their last value when the plug is turned off\n- Fix the `instantaneous_demand` attribute incorrectly being reported as supported\n- Improve energy reporting reliability with safeguards for today, yesterday, monthly, and total energy accumulation\n- Improve robustness of energy statistic updates in edge-case scenarios",
+          "release_url": "https://github.com/zigpy/zigpy-ota/pull/165",
+          "released": "2026-06-15",
+          "first_seen": "2026-12-30"
+        },
+        {
+          "version": "2.0.5",
+          "version_hex": "0x00002005",
+          "image_type": 11,
+          "file_size": 147872,
+          "sources": [
+            "zigpy-ota"
+          ],
+          "notes": "This updates the Sonoff Plug S60ZBTPF/S60ZBTPG to firmware version 2.0.5.\n\n**Changes**\n- Add support for energy reporting accuracy down to 0.001 kWh",
+          "release_url": "https://github.com/zigpy/zigpy-ota/pull/199",
+          "released": "2026-07-23",
+          "first_seen": "2026-12-30"
+        },
+        {
+          "version": "2.0.6",
+          "version_hex": "0x00002006",
+          "image_type": 11,
+          "file_size": 148592,
+          "sources": [
+            "zigpy-ota"
+          ],
+          "notes": "This updates the Sonoff Plug S60ZBTPF/S60ZBTPG to firmware version 2.0.6.\n\n**Changes**\n- Fix the plug incorrectly reporting residual power consumption when no load is connected",
+          "release_url": "https://github.com/zigpy/zigpy-ota/pull/255",
+          "released": "2026-09-14",
+          "first_seen": "2026-12-30"
+        },
+        {
+          "version": "2.1.3",
+          "version_hex": "0x00002103",
+          "image_type": 11,
+          "file_size": 148864,
+          "sources": [
+            "zigpy-ota"
+          ],
+          "notes": "This updates the Sonoff Plug S60ZBTPF/S60ZBTPG to firmware version 2.1.3.\n\n**Changes**\n- Fix incorrect voltage, power, and energy metering values for loads below 110 W",
+          "release_url": "https://github.com/zigpy/zigpy-ota/pull/364",
+          "released": "2026-10-14",
+          "first_seen": "2026-12-30"
+        }
+      ]
+    },
+    "MINI-ZB2GS": {
+      "latest": "1.0.7",
+      "releases": [
+        {
+          "version": "1.0.7",
+          "version_hex": "0x00001007",
+          "image_type": 68,
+          "file_size": 297974,
+          "sources": [
+            "zigpy-ota"
+          ],
+          "notes": "This updates the Sonoff MINI-ZB2GS to firmware version 1.0.7.\n\n**Changes**\n- Add programmable step sequences, which let an external switch cycle the two relays through up to four preset on/off combinations\n- Change the external switch pairing trigger: toggle the external switch 10 times after 2 minutes of Zigbee disconnection",
+          "release_url": "https://github.com/zigpy/zigpy-ota/pull/179",
+          "released": "2026-06-17",
+          "first_seen": "2026-12-30"
+        }
+      ],
+      "pending": [
+        {
+          "version": "1.1.2",
+          "title": "Add Sonoff MINI-ZB2GS v1.1.2",
+          "url": "https://github.com/zigpy/zigpy-ota/pull/389",
+          "number": 389,
+          "opened": "2026-10-30"
+        }
+      ]
+    },
+    "MINI-ZBDIM": {
+      "latest": "1.0.7",
+      "releases": [
+        {
+          "version": "1.0.5",
+          "version_hex": "0x00001005",
+          "image_type": 69,
+          "file_size": 236032,
+          "sources": [
+            "zigpy-ota"
+          ],
+          "notes": "This updates the Sonoff MINI-ZBDIM to firmware version 1.0.5.\n\n**Bug fixes**\n- Fix a failure when setting the calibration method\n\n**New features**\n- Add a manual calibration mode to set the minimum and maximum brightness directly, replacing the previous minimum brightness setting\n- Add long-press dimming for single-rebound (momentary) external buttons, and long-press brightness adjustment for double- and triple-rebound buttons\n\n**Changes**\n- Change the NTC temperature threshold to 115°C\n- Change the default dimming rate and transition time for the external switch",
+          "release_url": "https://github.com/zigpy/zigpy-ota/pull/28",
+          "released": "2026-03-04",
+          "first_seen": "2026-12-30"
+        },
+        {
+          "version": "1.0.7",
+          "version_hex": "0x00001007",
+          "image_type": 69,
+          "file_size": 252504,
+          "sources": [
+            "zigpy-ota"
+          ],
+          "notes": "This updates the Sonoff MINI-ZBDIM to firmware version 1.0.7.\n\n**Changes**\n- Improve the turn-on response time\n- Add switching to single momentary switch mode by triple-clicking the device button\n- Add support for the `Groups` cluster and the `On With Timed Off` command\n- Add switching from auto calibration to manual calibration by pressing the external switch once during auto calibration; the brightness stays at its current level\n  - In manual calibration, the brightness can be adjusted across the full dimming range with the external switch or an app\n  - To save the maximum brightness, set the light to the desired level and double-click the device button (the light breathes twice to confirm)\n  - Save the minimum brightness the same way",
+          "release_url": "https://github.com/zigpy/zigpy-ota/pull/416",
+          "released": "2026-11-24",
+          "first_seen": "2026-12-30"
+        }
+      ]
+    },
+    "MINI-ZB1GSP": {
+      "latest": "1.2.7",
+      "releases": [
+        {
+          "version": "1.0.3",
+          "version_hex": "0x00001003",
+          "image_type": 70,
+          "file_size": 335742,
+          "sources": [
+            "sonoff-official"
+          ],
+          "notes": null,
+          "release_url": null,
+          "released": null,
+          "first_seen": "2026-12-30"
+        },
+        {
+          "version": "1.1.2",
+          "version_hex": "0x00001102",
+          "image_type": 70,
+          "file_size": 329538,
+          "sources": [
+            "zigpy-ota"
+          ],
+          "notes": "This updates the Sonoff MINI-ZB1GSP to firmware version 1.1.2.\n\n**Bug fixes**\n- Fix synchronization issues between BLE and Zigbee\n- Fix storage and calculation issues with electricity consumption and price\n\n**New features**\n- Add inching switch and scene threshold report\n- Add voltage frequency attribute",
+          "release_url": "https://github.com/zigpy/zigpy-ota/pull/169",
+          "released": "2026-06-15",
+          "first_seen": "2026-12-30"
+        },
+        {
+          "version": "1.2.7",
+          "version_hex": "0x00001207",
+          "image_type": 70,
+          "file_size": 335698,
+          "sources": [
+            "zigpy-ota"
+          ],
+          "notes": "This updates the Sonoff MINI-ZB1GSP to firmware version 1.2.7.\n\n**Bug fixes**\n- Fix the device responding to group commands for a group it is not a member of\n- Fix the external switch not controlling bound devices in detached relay mode while the gateway is offline\n- Fix inverted switch status in follow mode\n- Fix inching setting changes made over Bluetooth not being synced to the gateway right away\n- Fix a rare loss of hourly energy consumption data\n- Fix the external switch type reverting to a factory test mode instead of edge mode after a factory reset\n- Fix LED indicator display issues during power-up and calibration\n\n**New features**\n- Add support for normally open (NO) and normally closed (NC) momentary external switches\n- Add a backup storage partition for license data to prevent data loss",
+          "release_url": "https://github.com/zigpy/zigpy-ota/pull/382",
+          "released": "2026-11-12",
+          "first_seen": "2026-12-30"
+        }
+      ]
+    },
+    "MINI-ZB1GP": {
+      "latest": "1.2.7",
+      "releases": [
+        {
+          "version": "1.0.7",
+          "version_hex": "0x00001007",
+          "image_type": 71,
+          "file_size": 323934,
+          "sources": [
+            "sonoff-official"
+          ],
+          "notes": null,
+          "release_url": null,
+          "released": null,
+          "first_seen": "2026-12-30"
+        },
+        {
+          "version": "1.1.2",
+          "version_hex": "0x00001102",
+          "image_type": 71,
+          "file_size": 323774,
+          "sources": [
+            "zigpy-ota"
+          ],
+          "notes": "This updates the Sonoff MINI-ZB1GP to firmware version 1.1.2.\n\n**Bug fixes**\n- Fix synchronization issues between BLE and Zigbee\n- Fix storage and calculation issues with electricity consumption and price\n\n**New features**\n- Add scene threshold report\n- Add voltage frequency attribute",
+          "release_url": "https://github.com/zigpy/zigpy-ota/pull/173",
+          "released": "2026-06-15",
+          "first_seen": "2026-12-30"
+        },
+        {
+          "version": "1.2.7",
+          "version_hex": "0x00001207",
+          "image_type": 71,
+          "file_size": 329266,
+          "sources": [
+            "zigpy-ota"
+          ],
+          "notes": "This updates the Sonoff MINI-ZB1GP to firmware version 1.2.7.\n\n**Changes**\n- Change the Zigbee device type to Meter Interface (`0x0053`)\n- Improve data storage reliability and fix a rare loss of hourly energy consumption data",
+          "release_url": "https://github.com/zigpy/zigpy-ota/pull/392",
+          "released": "2026-11-12",
+          "first_seen": "2026-12-30"
+        }
+      ]
+    },
+    "BASIC-ZB1GSP": {
+      "latest": "1.3.3",
+      "releases": [
+        {
+          "version": "1.0.5",
+          "version_hex": "0x00001005",
+          "image_type": 73,
+          "file_size": 154512,
+          "sources": [
+            "zigpy-ota"
+          ],
+          "notes": "This updates the Sonoff BASIC-ZB1GSP to firmware version 1.0.5.",
+          "release_url": "https://github.com/zigpy/zigpy-ota/pull/193",
+          "released": "2026-07-03",
+          "first_seen": "2026-12-30"
+        },
+        {
+          "version": "1.3.3",
+          "version_hex": "0x00001303",
+          "image_type": 73,
+          "file_size": 177616,
+          "sources": [
+            "zigpy-ota"
+          ],
+          "notes": "This updates the Sonoff BASIC-ZB1GSP to firmware version 1.3.3.\n\n**Changes**\n- Add exported (reverse) energy measurement\n- Expand on-device energy data storage to up to 6 months of hourly, 12 months of daily, and 12 months of monthly data\n- Add the option to delete historical energy data\n- Improve energy data storage reliability",
+          "release_url": "https://github.com/zigpy/zigpy-ota/pull/348",
+          "released": "2026-11-12",
+          "first_seen": "2026-12-30"
+        }
+      ],
+      "pending": [
+        {
+          "version": "1.3.4",
+          "title": "Add Sonoff BASIC-ZB1GSP v1.3.4",
+          "url": "https://github.com/zigpy/zigpy-ota/pull/424",
+          "number": 424,
+          "opened": "2026-11-30"
+        }
+      ]
+    },
+    "TRV-ZBT": {
+      "latest": "1.1.3",
+      "releases": [
+        {
+          "version": "1.1.0",
+          "version_hex": "0x00001100",
+          "image_type": 900,
+          "file_size": 289792,
+          "sources": [
+            "zigpy-ota"
+          ],
+          "notes": "This updates the Sonoff TRV-ZBT to firmware version 1.1.0.\n\n**Changes**\n- Fix several known issues\n- Improve device stability and reliability",
+          "release_url": "https://github.com/zigpy/zigpy-ota/pull/258",
+          "released": "2026-10-14",
+          "first_seen": "2026-12-30"
+        },
+        {
+          "version": "1.1.3",
+          "version_hex": "0x00001103",
+          "image_type": 900,
+          "file_size": 295856,
+          "sources": [
+            "zigpy-ota"
+          ],
+          "notes": "This updates the Sonoff TRV-ZBT to firmware version 1.1.3.\n\n**Changes**\n- Improve Zigbee reconnection to reduce waiting times after prolonged disconnections\n- Improve error recovery to enhance device stability",
+          "release_url": "https://github.com/zigpy/zigpy-ota/pull/391",
+          "released": "2026-11-12",
+          "first_seen": "2026-12-30"
+        }
+      ],
+      "pending": [
+        {
+          "version": "1.1.6",
+          "title": "Add Sonoff TRV-ZBT v1.1.6",
+          "url": "https://github.com/zigpy/zigpy-ota/pull/449",
+          "number": 449,
+          "opened": "2026-12-17"
+        }
+      ]
+    },
+    "SNZB-02LD": {
+      "latest": "1.1.1",
+      "releases": [
+        {
+          "version": "1.1.0",
+          "version_hex": "0x00001100",
+          "image_type": 2061,
+          "file_size": 167888,
+          "sources": [
+            "sonoff-official"
+          ],
+          "notes": null,
+          "release_url": null,
+          "released": null,
+          "first_seen": "2026-12-30"
+        },
+        {
+          "version": "1.1.1",
+          "version_hex": "0x00001101",
+          "image_type": 2061,
+          "file_size": 168368,
+          "sources": [
+            "zigpy-ota"
+          ],
+          "notes": "This updates the Sonoff SNZB-02WD/SNZB-02LD to firmware version 1.1.1.\n\n**Changes**\n- Improve temperature measurement accuracy, and humidity measurement accuracy on the SNZB-02WD\n- Fix known issues to improve stability and performance",
+          "release_url": "https://github.com/zigpy/zigpy-ota/pull/375",
+          "released": "2026-11-12",
+          "first_seen": "2026-12-30"
+        }
+      ]
+    },
+    "SNZB-02WD": {
+      "latest": "1.1.1",
+      "releases": [
+        {
+          "version": "1.1.0",
+          "version_hex": "0x00001100",
+          "image_type": 2061,
+          "file_size": 167888,
+          "sources": [
+            "sonoff-official"
+          ],
+          "notes": null,
+          "release_url": null,
+          "released": null,
+          "first_seen": "2026-12-30"
+        },
+        {
+          "version": "1.1.1",
+          "version_hex": "0x00001101",
+          "image_type": 2061,
+          "file_size": 168368,
+          "sources": [
+            "zigpy-ota"
+          ],
+          "notes": "This updates the Sonoff SNZB-02WD/SNZB-02LD to firmware version 1.1.1.\n\n**Changes**\n- Improve temperature measurement accuracy, and humidity measurement accuracy on the SNZB-02WD\n- Fix known issues to improve stability and performance",
+          "release_url": "https://github.com/zigpy/zigpy-ota/pull/375",
+          "released": "2026-11-12",
+          "first_seen": "2026-12-30"
+        }
+      ]
+    },
+    "SNZB-01M": {
+      "latest": "1.1.0",
+      "releases": [
+        {
+          "version": "1.1.0",
+          "version_hex": "0x00001100",
+          "image_type": 2062,
+          "file_size": 193632,
+          "sources": [
+            "zigpy-ota"
+          ],
+          "notes": "This updates the Sonoff SNZB-01M Smart Scene Button to firmware version 1.1.0.\n\n**Changes**\n- Improved binding functionality: each button now supports both on/off control and brightness adjustment\n  - This is enabled by adding the `OnOff` cluster to endpoints 2, 3, and 4 (previously only available on endpoint 1)\n- Performance improvements",
+          "release_url": "https://github.com/zigpy/zigpy-ota/pull/51",
+          "released": "2026-03-31",
+          "first_seen": "2026-12-30"
+        }
+      ],
+      "pending": [
+        {
+          "version": "1.1.1",
+          "title": "Add SONOFF SNZB-01M Smart Scene Button v1.1.1",
+          "url": "https://github.com/zigpy/zigpy-ota/pull/474",
+          "number": 474,
+          "opened": "2026-12-28"
+        }
+      ]
+    },
+    "SNZB-02DR2": {
+      "latest": "1.0.5",
+      "releases": [
+        {
+          "version": "1.0.3",
+          "version_hex": "0x00001003",
+          "image_type": 2064,
+          "file_size": 212336,
+          "sources": [
+            "sonoff-official"
+          ],
+          "notes": null,
+          "release_url": null,
+          "released": null,
+          "first_seen": "2026-12-30"
+        },
+        {
+          "version": "1.0.5",
+          "version_hex": "0x00001005",
+          "image_type": 2064,
+          "file_size": 212400,
+          "sources": [
+            "zigpy-ota"
+          ],
+          "notes": "This updates the Sonoff SNZB-02DR2 to firmware version 1.0.5.\n\n**Changes**\n- Add support for two remote temperature and humidity data sources\n- Fix several known issues to improve stability\n\n**Note:** Remote temperature and humidity sources configured before this update need to be configured again.",
+          "release_url": "https://github.com/zigpy/zigpy-ota/pull/260",
+          "released": "2026-11-12",
+          "first_seen": "2026-12-30"
+        }
+      ]
+    },
+    "SNZB-06P24": {
+      "latest": "1.0.4",
+      "releases": [
+        {
+          "version": "1.0.4",
+          "version_hex": "0x00001004",
+          "image_type": 2066,
+          "file_size": 244304,
+          "sources": [
+            "zigpy-ota"
+          ],
+          "notes": "This updates the Sonoff Human Presence Sensor SNZB-06P24 to firmware version 1.0.4.\n\n**Changes**\n- Improve sensitivity adjustment and refine how sensitivity levels map to trigger thresholds\n- Improve the spatial learning algorithm to reduce false triggers\n- Change the default detection interval from 1 minute to 2 minutes",
+          "release_url": "https://github.com/zigpy/zigpy-ota/pull/251",
+          "released": "2026-11-12",
+          "first_seen": "2026-12-30"
+        }
+      ]
+    },
+    "SNZB-09P": {
+      "latest": "1.2.0",
+      "releases": [
+        {
+          "version": "1.2.0",
+          "version_hex": "0x00001200",
+          "image_type": 2069,
+          "file_size": 110592,
+          "sources": [
+            "zigpy-ota"
+          ],
+          "notes": "This updates the Sonoff SNZB-09P SenseGuard Indoor Siren to firmware version 1.2.0.\n\n**Changes**\n- Add five chime sounds (Doorbell, Classic Clock, Electronic Clock, Bright, and Soft), for 15 selectable sounds in total\n- Add support for querying the current alarm status\n- Improve alarm state synchronization when a stop command is received while the alarm is already idle",
+          "release_url": "https://github.com/zigpy/zigpy-ota/pull/372",
+          "released": "2026-11-12",
+          "first_seen": "2026-12-30"
+        }
+      ]
+    },
+    "SNZB-02B": {
+      "latest": "1.0.7",
+      "releases": [
+        {
+          "version": "1.0.7",
+          "version_hex": "0x00001007",
+          "image_type": 2071,
+          "file_size": 107344,
+          "sources": [
+            "zigpy-ota"
+          ],
+          "notes": "This updates the Sonoff SNZB-02B temperature and humidity sensor to firmware version 1.0.7.\n\n**Changes**\n- Optimize power consumption to extend battery life\n- Improve device stability",
+          "release_url": "https://github.com/zigpy/zigpy-ota/pull/380",
+          "released": "2026-10-26",
+          "first_seen": "2026-12-30"
+        }
+      ]
+    },
+    "TRVZB": {
+      "latest": "1.4.9",
+      "releases": [
+        {
+          "version": "1.3.0",
+          "version_hex": "0x00001300",
+          "image_type": 8199,
+          "file_size": 329856,
+          "sources": [
+            "sonoff-official"
+          ],
+          "notes": null,
+          "release_url": null,
+          "released": null,
+          "first_seen": "2026-12-30"
+        },
+        {
+          "version": "1.4.0",
+          "version_hex": "0x00001400",
+          "image_type": 8199,
+          "file_size": 332084,
+          "sources": [
+            "sonoff-official"
+          ],
+          "notes": null,
+          "release_url": null,
+          "released": null,
+          "first_seen": "2026-12-30"
+        },
+        {
+          "version": "1.4.1",
+          "version_hex": "0x00001401",
+          "image_type": 8199,
+          "file_size": 332092,
+          "sources": [
+            "sonoff-official"
+          ],
+          "notes": null,
+          "release_url": null,
+          "released": null,
+          "first_seen": "2026-12-30"
+        },
+        {
+          "version": "1.4.4",
+          "version_hex": "0x00001404",
+          "image_type": 8199,
+          "file_size": 332220,
+          "sources": [
+            "zigpy-ota"
+          ],
+          "notes": "This updates the Sonoff TRVZB to firmware version 1.4.4.\n\n**Changes**\n- Add Adaptive Mode, which minimizes temperature fluctuations by adjusting the valve opening based on temperature changes and the target temperature\n- Improve stability and fix minor issues\n\n**Note:** Enabling Adaptive Mode automatically disables the valve opening degree and temperature control accuracy settings.",
+          "release_url": "https://github.com/zigpy/zigpy-ota/pull/24",
+          "released": "2026-03-04",
+          "first_seen": "2026-12-30"
+        },
+        {
+          "version": "1.4.9",
+          "version_hex": "0x00001409",
+          "image_type": 8199,
+          "file_size": 332220,
+          "sources": [
+            "zigpy-ota"
+          ],
+          "notes": "This updates the Sonoff TRVZB to firmware version 1.4.9.\n\n**Changes**\n- Fix an outdated MCU firmware version on some devices, which mainly affected temperature control\n- Fix heating switching on or off at temperatures that did not match the configured temperature control accuracy\n- Fix the valve only switching between fully open and fully closed in Adaptive Mode",
+          "release_url": "https://github.com/zigpy/zigpy-ota/pull/418",
+          "released": "2026-11-24",
+          "first_seen": "2026-12-30"
+        }
+      ]
+    },
+    "SWV-ZFE": {
+      "latest": "1.1.0",
+      "releases": [
+        {
+          "version": "1.1.0",
+          "version_hex": "0x00001100",
+          "image_type": 8204,
+          "file_size": 180496,
+          "sources": [
+            "zigpy-ota"
+          ],
+          "notes": "This updates the Sonoff SNZB-SWV1C smart water valve (Hydro ONE and Hydro ONE Lite: SWV-ZFE, SWV-ZFU, SWV-ZNE, SWV-ZNU) to firmware version 1.1.0.\n\n**Bug fixes**\n- Fix several RTC and battery reporting issues\n- Improve Bluetooth connection reliability by automatically disconnecting after prolonged inactivity\n\n**New features**\n- Add support for setting the water flow unit (liter, US gallon, or imperial gallon) on valves with a flow meter",
+          "release_url": "https://github.com/zigpy/zigpy-ota/pull/223",
+          "released": "2026-08-10",
+          "first_seen": "2026-12-30"
+        }
+      ]
+    },
+    "SWV-ZFU": {
+      "latest": "1.1.0",
+      "releases": [
+        {
+          "version": "1.1.0",
+          "version_hex": "0x00001100",
+          "image_type": 8204,
+          "file_size": 180496,
+          "sources": [
+            "zigpy-ota"
+          ],
+          "notes": "This updates the Sonoff SNZB-SWV1C smart water valve (Hydro ONE and Hydro ONE Lite: SWV-ZFE, SWV-ZFU, SWV-ZNE, SWV-ZNU) to firmware version 1.1.0.\n\n**Bug fixes**\n- Fix several RTC and battery reporting issues\n- Improve Bluetooth connection reliability by automatically disconnecting after prolonged inactivity\n\n**New features**\n- Add support for setting the water flow unit (liter, US gallon, or imperial gallon) on valves with a flow meter",
+          "release_url": "https://github.com/zigpy/zigpy-ota/pull/223",
+          "released": "2026-08-10",
+          "first_seen": "2026-12-30"
+        }
+      ]
+    },
+    "SWV-ZNE": {
+      "latest": "1.1.0",
+      "releases": [
+        {
+          "version": "1.1.0",
+          "version_hex": "0x00001100",
+          "image_type": 8204,
+          "file_size": 180496,
+          "sources": [
+            "zigpy-ota"
+          ],
+          "notes": "This updates the Sonoff SNZB-SWV1C smart water valve (Hydro ONE and Hydro ONE Lite: SWV-ZFE, SWV-ZFU, SWV-ZNE, SWV-ZNU) to firmware version 1.1.0.\n\n**Bug fixes**\n- Fix several RTC and battery reporting issues\n- Improve Bluetooth connection reliability by automatically disconnecting after prolonged inactivity\n\n**New features**\n- Add support for setting the water flow unit (liter, US gallon, or imperial gallon) on valves with a flow meter",
+          "release_url": "https://github.com/zigpy/zigpy-ota/pull/223",
+          "released": "2026-08-10",
+          "first_seen": "2026-12-30"
+        }
+      ]
+    },
+    "SWV-ZNU": {
+      "latest": "1.1.0",
+      "releases": [
+        {
+          "version": "1.1.0",
+          "version_hex": "0x00001100",
+          "image_type": 8204,
+          "file_size": 180496,
+          "sources": [
+            "zigpy-ota"
+          ],
+          "notes": "This updates the Sonoff SNZB-SWV1C smart water valve (Hydro ONE and Hydro ONE Lite: SWV-ZFE, SWV-ZFU, SWV-ZNE, SWV-ZNU) to firmware version 1.1.0.\n\n**Bug fixes**\n- Fix several RTC and battery reporting issues\n- Improve Bluetooth connection reliability by automatically disconnecting after prolonged inactivity\n\n**New features**\n- Add support for setting the water flow unit (liter, US gallon, or imperial gallon) on valves with a flow meter",
+          "release_url": "https://github.com/zigpy/zigpy-ota/pull/223",
+          "released": "2026-08-10",
+          "first_seen": "2026-12-30"
+        }
+      ]
+    },
+    "TP-WGZBA": {
+      "latest": "1.0.5",
+      "releases": [
+        {
+          "version": "1.0.5",
+          "version_hex": "0x00001005",
+          "image_type": 8206,
+          "file_size": 237248,
+          "sources": [
+            "zigpy-ota"
+          ],
+          "notes": "This updates the Sonoff TP-WGZBA thermostat to firmware version 1.0.5.\n\n**Changes**\n- Fix the setpoint falling back to 5 °C (the frost protection temperature) at midnight when a weekly schedule is active\n- Improve temperature compensation so the reported temperature no longer jumps by 0.5–1.6 °C when the heating relay switches",
+          "release_url": "https://github.com/zigpy/zigpy-ota/pull/377",
+          "released": "2026-10-15",
+          "first_seen": "2026-12-30"
+        }
+      ],
+      "pending": [
+        {
+          "version": "1.0.8",
+          "title": "Add SONOFF TP-WGZBA v1.0.8",
+          "url": "https://github.com/zigpy/zigpy-ota/pull/426",
+          "number": 426,
+          "opened": "2026-11-30"
+        }
+      ]
+    },
+    "SWV-ZF2": {
+      "latest": "1.0.9",
+      "releases": [
+        {
+          "version": "1.0.9",
+          "version_hex": "0x00001009",
+          "image_type": 8460,
+          "file_size": 181584,
+          "sources": [
+            "zigpy-ota"
+          ],
+          "notes": "This updates the Sonoff SNZB-SWV2C dual-channel smart water valve (Hydro DUO: SWV-ZF2, SWV-ZF2E, SWV-ZF2U) to firmware version 1.0.9.\n\n**Bug fixes**\n- Fix several RTC and battery reporting issues\n- Improve Bluetooth connection reliability by automatically disconnecting after prolonged inactivity\n\n**New features**\n- Add support for setting the water flow unit (liter, US gallon, or imperial gallon)",
+          "release_url": "https://github.com/zigpy/zigpy-ota/pull/234",
+          "released": "2026-08-10",
+          "first_seen": "2026-12-30"
+        }
+      ]
+    },
+    "ZBMINI-L": {
+      "latest": "1.1.1",
+      "releases": [
+        {
+          "version": "1.1.1",
+          "version_hex": "0x00001101",
+          "image_type": 1,
+          "file_size": 131086,
+          "sources": [
+            "sonoff-official"
+          ],
+          "notes": null,
+          "release_url": null,
+          "released": null,
+          "first_seen": "2026-12-30"
+        }
+      ]
+    },
+    "ZBMINIL2": {
+      "latest": "1.0.14",
+      "releases": [
+        {
+          "version": "1.0.14",
+          "version_hex": "0x0000100E",
+          "image_type": 4,
+          "file_size": 259018,
+          "sources": [
+            "sonoff-official"
+          ],
+          "notes": null,
+          "release_url": null,
+          "released": null,
+          "first_seen": "2026-12-30"
+        }
+      ]
+    },
+    "SNZB-06P": {
+      "latest": "1.0.5",
+      "releases": [
+        {
+          "version": "1.0.5",
+          "version_hex": "0x00001005",
+          "image_type": 2060,
+          "file_size": 258206,
+          "sources": [
+            "sonoff-official"
+          ],
+          "notes": null,
+          "release_url": null,
+          "released": null,
+          "first_seen": "2026-12-30"
+        }
+      ]
+    },
+    "SNZB-05P": {
+      "latest": "1.0.2",
+      "releases": [
+        {
+          "version": "1.0.2",
+          "version_hex": "0x00001002",
+          "image_type": 2059,
+          "file_size": 267632,
+          "sources": [
+            "sonoff-official"
+          ],
+          "notes": null,
+          "release_url": null,
+          "released": null,
+          "first_seen": "2026-12-30"
+        }
+      ]
+    },
+    "ZBMicro": {
+      "latest": "1.0.5",
+      "releases": [
+        {
+          "version": "1.0.5",
+          "version_hex": "0x00001005",
+          "image_type": 7,
+          "file_size": 269220,
+          "sources": [
+            "sonoff-official"
+          ],
+          "notes": null,
+          "release_url": null,
+          "released": null,
+          "first_seen": "2026-12-30"
+        }
+      ]
+    },
+    "SNZB-02D": {
+      "latest": "2.3.0",
+      "releases": [
+        {
+          "version": "2.3.0",
+          "version_hex": "0x00002300",
+          "image_type": 2053,
+          "file_size": 264118,
+          "sources": [
+            "sonoff-official"
+          ],
+          "notes": null,
+          "release_url": null,
+          "released": null,
+          "first_seen": "2026-12-30"
+        }
+      ]
+    },
+    "ZBM5-2C-120": {
+      "latest": "1.0.6",
+      "releases": [
+        {
+          "version": "1.0.4",
+          "version_hex": "0x00001004",
+          "image_type": 9,
+          "file_size": 273908,
+          "sources": [
+            "sonoff-official"
+          ],
+          "notes": null,
+          "release_url": null,
+          "released": null,
+          "first_seen": "2026-12-30"
+        },
+        {
+          "version": "1.0.6",
+          "version_hex": "0x00001006",
+          "image_type": 10,
+          "file_size": 295468,
+          "sources": [
+            "sonoff-official"
+          ],
+          "notes": null,
+          "release_url": null,
+          "released": null,
+          "first_seen": "2026-12-30"
+        }
+      ]
+    },
+    "ZBM5-1C-120": {
+      "latest": "1.0.6",
+      "releases": [
+        {
+          "version": "1.0.4",
+          "version_hex": "0x00001004",
+          "image_type": 10,
+          "file_size": 294932,
+          "sources": [
+            "sonoff-official"
+          ],
+          "notes": null,
+          "release_url": null,
+          "released": null,
+          "first_seen": "2026-12-30"
+        },
+        {
+          "version": "1.0.6",
+          "version_hex": "0x00001006",
+          "image_type": 10,
+          "file_size": 295468,
+          "sources": [
+            "sonoff-official"
+          ],
+          "notes": null,
+          "release_url": null,
+          "released": null,
+          "first_seen": "2026-12-30"
+        }
+      ]
+    },
+    "ZBM5-3C-120": {
+      "latest": "1.0.6",
+      "releases": [
+        {
+          "version": "1.0.4",
+          "version_hex": "0x00001004",
+          "image_type": 10,
+          "file_size": 294932,
+          "sources": [
+            "sonoff-official"
+          ],
+          "notes": null,
+          "release_url": null,
+          "released": null,
+          "first_seen": "2026-12-30"
+        },
+        {
+          "version": "1.0.6",
+          "version_hex": "0x00001006",
+          "image_type": 10,
+          "file_size": 295468,
+          "sources": [
+            "sonoff-official"
+          ],
+          "notes": null,
+          "release_url": null,
+          "released": null,
+          "first_seen": "2026-12-30"
+        }
+      ]
+    },
+    "ZBM5-1C-80/86": {
+      "latest": "1.0.6",
+      "releases": [
+        {
+          "version": "1.0.4",
+          "version_hex": "0x00001004",
+          "image_type": 10,
+          "file_size": 294932,
+          "sources": [
+            "sonoff-official"
+          ],
+          "notes": null,
+          "release_url": null,
+          "released": null,
+          "first_seen": "2026-12-30"
+        },
+        {
+          "version": "1.0.6",
+          "version_hex": "0x00001006",
+          "image_type": 10,
+          "file_size": 295468,
+          "sources": [
+            "sonoff-official"
+          ],
+          "notes": null,
+          "release_url": null,
+          "released": null,
+          "first_seen": "2026-12-30"
+        }
+      ]
+    },
+    "ZBM5-2C-80/86": {
+      "latest": "1.0.6",
+      "releases": [
+        {
+          "version": "1.0.4",
+          "version_hex": "0x00001004",
+          "image_type": 10,
+          "file_size": 294932,
+          "sources": [
+            "sonoff-official"
+          ],
+          "notes": null,
+          "release_url": null,
+          "released": null,
+          "first_seen": "2026-12-30"
+        },
+        {
+          "version": "1.0.6",
+          "version_hex": "0x00001006",
+          "image_type": 10,
+          "file_size": 295468,
+          "sources": [
+            "sonoff-official"
+          ],
+          "notes": null,
+          "release_url": null,
+          "released": null,
+          "first_seen": "2026-12-30"
+        }
+      ]
+    },
+    "ZBM5-3C-80/86": {
+      "latest": "1.0.6",
+      "releases": [
+        {
+          "version": "1.0.4",
+          "version_hex": "0x00001004",
+          "image_type": 10,
+          "file_size": 294932,
+          "sources": [
+            "sonoff-official"
+          ],
+          "notes": null,
+          "release_url": null,
+          "released": null,
+          "first_seen": "2026-12-30"
+        },
+        {
+          "version": "1.0.6",
+          "version_hex": "0x00001006",
+          "image_type": 10,
+          "file_size": 295468,
+          "sources": [
+            "sonoff-official"
+          ],
+          "notes": null,
+          "release_url": null,
+          "released": null,
+          "first_seen": "2026-12-30"
+        }
+      ]
+    },
+    "SNZB-02P": {
+      "latest": "2.2.0",
+      "releases": [
+        {
+          "version": "2.2.0",
+          "version_hex": "0x00002200",
+          "image_type": 2055,
+          "file_size": 260018,
+          "sources": [
+            "sonoff-official"
+          ],
+          "notes": null,
+          "release_url": null,
+          "released": null,
+          "first_seen": "2026-12-30"
+        }
+      ]
+    },
+    "SNZB-01P": {
+      "latest": null,
+      "releases": [],
+      "pending": [
+        {
+          "version": "2.2.2",
+          "title": "Add SONOFF SNZB-01P Zigbee Wireless Switch v2.2.2",
+          "url": "https://github.com/zigpy/zigpy-ota/pull/469",
+          "number": 469,
+          "opened": "2026-12-24"
+        }
+      ]
+    },
+    "MINI-ZBRBS": {
+      "latest": null,
+      "releases": [],
+      "pending": [
+        {
+          "version": "1.2.2",
+          "title": "Add Sonoff MINI-ZBRBS v1.2.2",
+          "url": "https://github.com/zigpy/zigpy-ota/pull/452",
+          "number": 452,
+          "opened": "2026-12-18"
+        }
+      ]
+    }
+  },
+  "checked_at": "2026-12-30T08:14:54Z",
+  "sources": {
+    "zigpy_ota": {
+      "channel": "stable",
+      "index_version": "2026.12.1",
+      "url": "https://github.com/zigpy/zigpy-ota/releases/download/2026.12.1/zigpy_v2_ota.json",
+      "entries": 138
+    },
+    "sonoff_official": {
+      "url": "https://zigbee-ota.sonoff.tech/releases/upgrade.json",
+      "entries": 45
+    }
+  },
+  "summary": {
+    "models": 36,
+    "versions": 65,
+    "pending": 8
+  }
+}

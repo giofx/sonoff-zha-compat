@@ -28,8 +28,9 @@ conflicts with it.
 - No secrets, no tokens committed. The scripts read `GITHUB_TOKEN` from the environment
   (`gh auth token` locally).
 - Data must stay derived from public sources: zha-quirks (PyPI + dev branch), Zigbee2MQTT
-  (zigbee-herdsman-converters and zigbee2mqtt.io docs), the eWeLink CUBE OS capability JSON and
-  the GitHub API.
+  (zigbee-herdsman-converters and zigbee2mqtt.io docs), the eWeLink CUBE OS capability JSON,
+  the OTA firmware indexes ZHA reads (zigpy-ota `stable`, SONOFF `upgrade.json`) and the
+  GitHub API.
 - Keep the generated framing of the README intact: the "Why this project exists" section and the
   AI-agent authorship note are part of the project, and live in `scripts/build.py`.
 
