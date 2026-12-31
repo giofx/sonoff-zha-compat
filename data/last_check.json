@@ -1,5 +1,5 @@
 {
-  "last_checked_at": "2026-12-30T14:30:59Z",
+  "last_checked_at": "2026-12-31T06:16:08Z",
   "zha_quirks_version": "2.6.0",
   "ha_release_shipping_it": null,
   "zha_quirks_dev_commit": "2aac296847aa",
@@ -7,6 +7,6 @@
   "firmware_models": 36,
   "firmware_versions": 65,
   "firmware_pending": 8,
-  "open_prs": 50,
+  "open_prs": 51,
   "open_issues": 25
 }
