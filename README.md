@@ -2,7 +2,7 @@
 
 ![last check](dist/badge-last-check.svg) ![ZHA quirks](dist/badge-merged.svg) ![PR only](dist/badge-pr-only.svg) ![license](dist/badge-license.svg)
 
-**Last check:** 2027-01-01 06:15 UTC · zha-quirks `2.6.0` · dev branch `2aac296847aa` · 51 open PRs · 25 open issues  
+**Last check:** 2027-01-01 15:08 UTC · zha-quirks `2.6.0` · dev branch `2aac296847aa` · 51 open PRs · 25 open issues  
 The tracker runs daily via GitHub Actions; the timestamp is stored in [`data/last_check.json`](data/last_check.json) and in `data/devices.json` (`last_checked_at`), so you can always tell how fresh the data is. Changes over time are in [CHANGELOG.md](CHANGELOG.md).
 
 ## Why this project exists
@@ -250,15 +250,15 @@ _Two independent references for what a model can do: eWeLink's CUBE OS database 
 | `MINI-ZB2GS-L` | merged | — | Action, Switch (l1 endpoint), Switch (l2 endpoint), Power-on behavior (enum, l1 endpoint), Power-on behavior (enum, l2 endpoint), External trigger mode (enum, l1 endpoint), External trigger mode (enum, l2 endpoint), Detach relay mode … (+4 more) | — |
 | `MINI-ZBD` | merged | — | Switch, Power-on behavior, Network indicator, Turbo mode, Delayed power on state, Delayed power on time, Detach relay mode, External trigger mode … (+2 more) | `Inching control set` → #5135 |
 | `MINI-ZBDIM` | pr | — | Light, Power-on behavior, Current, Voltage, Power, Delayed power on state, Delayed power on time, Inching control set … (+9 more) | `Dimmer transition time` → #4492, #5759 |
-| `MINI-ZBRBS` | merged | — | Cover, Motor travel calibration action, Motor travel calibration status, Moving, External trigger mode, Single switch mode | `Single switch mode` → #5802 |
+| `MINI-ZBRBS` | merged | — | Cover, Motor travel calibration action, Motor travel calibration status, Moving, External trigger mode, Motor reversal, Manual calibration compensation, Manual calibration compensation time … (+1 more) | `Single switch mode` → #5802 |
 | `MS01` | none | battery, lqi, motion, rssi | Identify, Battery, Occupancy, Battery low | — |
 | `MSO1` | none | battery, lqi, motion, rssi | — | — |
 | `NSPanelP-Router` | none | lqi, rssi | — | — |
 | `S26R2ZB` | none | lqi, power, rssi | Switch | — |
 | `S31 Lite zb` | none | lqi, power, rssi | — | — |
 | `S40LITE` | none | lqi, power, rssi | — | — |
-| `S60ZBTPF` | merged | lqi, power, rssi, startup | Energy, Switch, Power-on behavior, Network indicator, Current, Voltage, Power, Energy yesterday … (+5 more) | `Energy` → #5289; `Network indicator` → #5289; `Energy yesterday` → #5289; `Energy today` → #5289; `Energy this month` → #5289; `Overload protection` → #4075, #5068, #5289 |
-| `S60ZBTPG` | merged | lqi, power, rssi, startup | Energy, Switch, Power-on behavior, Network indicator, Current, Voltage, Power, Energy yesterday … (+5 more) | `Overload protection` → #4075, #5069 |
+| `S60ZBTPF` | merged | lqi, power, rssi, startup | Energy, Switch, Power-on behavior, Child lock, Network indicator, Current, Voltage, Power … (+6 more) | `Energy` → #5289; `Network indicator` → #5289; `Energy yesterday` → #5289; `Energy today` → #5289; `Energy this month` → #5289; `Overload protection` → #4075, #5068, #5289 |
+| `S60ZBTPG` | merged | lqi, power, rssi, startup | Energy, Switch, Power-on behavior, Child lock, Network indicator, Current, Voltage, Power … (+6 more) | `Overload protection` → #4075, #5069 |
 | `S61SZBTPB` | pr | — | Switch, Power-on behavior, Network indicator, Power, Current, Voltage, Total energy consumption, Energy today … (+14 more) | — |
 | `SA-028-1` | none | lqi, power, rssi, startup | — | — |
 | `SA-029-1` | none | lqi, power, rssi, startup | — | — |
@@ -272,7 +272,7 @@ _Two independent references for what a model can do: eWeLink's CUBE OS database 
 | `SNZB-02LD` | merged | battery, identify, lqi, rssi, temperature | Battery, Temperature, Temperature units, Temperature calibration | — |
 | `SNZB-02M` | pr | — | Battery, Temperature, Humidity, Pressure, Dew point, Vpd, Temperature calibration, Humidity calibration … (+1 more) | `Pressure` → #5955; `Pressure calibration` → #5955 |
 | `SNZB-02P` | pr | battery, humidity, identify, lqi, rssi, temperature, thermostat-mode-detect/humidity, thermostat-mode-detect/temperature | Battery, Temperature, Humidity, Temperature calibration, Humidity calibration | — |
-| `SNZB-02UL` | pr | — | Battery, Temperature, Humidity, Dew point, Vpd, Remote sensors state, Remote temperature, Remote humidity … (+10 more) | `Remote sensors state` → #5340 |
+| `SNZB-02UL` | pr | — | Battery, Voltage, Temperature, Humidity, Dew point, Vpd, Remote sensors state, Remote temperature … (+11 more) | `Remote sensors state` → #5340 |
 | `SNZB-02WD` | merged | battery, humidity, identify, lqi, rssi, temperature | Battery, Voltage, Temperature, Humidity, Temperature units, Temperature calibration, Humidity calibration | — |
 | `SNZB-03` | none | battery, lqi, motion, rssi | Battery, Voltage, Occupancy, Battery low | — |
 | `SNZB-03P` | merged | battery, identify, illumination-level, lqi, motion, rssi | Occupancy, Motion timeout, Illumination, Battery, Voltage | — |
@@ -295,17 +295,17 @@ _Two independent references for what a model can do: eWeLink's CUBE OS database 
 | `SWV-ZNE` | none | — | Battery, Switch, Child lock, Irrigation duration, Irrigation plan settings, Irrigation plan report, Irrigation plan remove, Irrigation schedule status … (+9 more) | — |
 | `SWV-ZNU` | none | — | Battery, Switch, Child lock, Irrigation duration, Irrigation plan settings, Irrigation plan report, Irrigation plan remove, Irrigation schedule status … (+9 more) | — |
 | `TH01` | none | battery, contact, humidity, lqi, rssi, temperature | Battery, Temperature, Humidity, Voltage | — |
-| `TP-WGZBA` | pr | — | Climate, Child lock, Open window, Open window detected, Frost protection temperature, Schedule active group, Schedule group to edit, Weekly schedule sunday … (+32 more) | — |
-| `TRV-ZBL` | pr | — | Climate, Battery, Fault status, Screen orientation, Child lock, Open window, Frost protection temperature, Temperature sensor … (+29 more) | `Valve opening limit voltage` → #5740; `Valve closing limit voltage` → #5740; `Valve motor running voltage` → #5740; `Heating valve position` → #5740; `Idle valve position` → #5740; `Low battery valve state` → #5740; `Valve travel calibration` → #5740 |
-| `TRV-ZBT` | merged | — | Climate, Battery, Fault status, Screen direction, Child lock, Open window, Frost protection temperature, Temperature sensor … (+33 more) | — |
+| `TP-WGZBA` | pr | — | Climate, Child lock, Open window, Open window detected, Frost protection temperature, Schedule active group, Schedule group to edit, Weekly schedule sunday … (+43 more) | — |
+| `TRV-ZBL` | pr | — | Climate, Battery, Fault status, Screen orientation, Child lock, Open window, Frost protection temperature, Temperature sensor … (+51 more) | `Valve opening limit voltage` → #5740; `Valve closing limit voltage` → #5740; `Valve motor running voltage` → #5740; `Heating valve position` → #5740; `Idle valve position` → #5740; `Low battery valve state` → #5740; `Valve travel calibration` → #5740; `Valve opening` → #5740; `Valve direct control` → #5740; `Valve direct control duration` → #5740; `Valve direct control opening` → #5740 |
+| `TRV-ZBT` | merged | — | Climate, Battery, Voltage, Fault status, Screen direction, Child lock, Open window, Frost protection temperature … (+35 more) | — |
 | `TRVZB` | merged | battery, child-lock, lqi, power-percentage/close, power-percentage/open, rssi, temperature, thermostat-remote-source/bind-status, thermostat-remote-source/temp, thermostat-target-setpoint/auto-mode, thermostat-target-setpoint/eco-mode, thermostat-target-setpoint/manual-mode, thermostat/adaptive-recovery-status, thermostat/thermostat-mode, window-detection | Climate, Battery, Timer mode target temp, Temporary mode duration, Temporary mode, Child lock, Open window, Frost protection temperature … (+19 more) | `thermostat/adaptive-recovery-status` → #5866, #5868; `Valve opening limit voltage` → #4792, #5839; `Valve closing limit voltage` → #4792, #5839; `Valve motor running voltage` → #5839; `Valve opening degree` → #5839; `Valve closing degree` → #5839; `Weekly schedule sunday` → #5900; `Weekly schedule monday` → #5900; `Weekly schedule tuesday` → #5900; `Weekly schedule wednesday` → #5900; `Weekly schedule thursday` → #5900; `Weekly schedule friday` → #5900; `Weekly schedule saturday` → #5900 |
 | `WB-01` | none | battery, lqi, press, rssi | — | — |
 | `WB01` | merged | battery, humidity, lqi, press, rssi, temperature | — | — |
 | `Z111PL0H-1JX` | none | lqi, power, rssi, startup | Switch | — |
 | `ZBCurtain` | none | battery, lqi, motor-clb, motor-control, motor-reverse, percentage, rssi | Cover, Battery | — |
-| `ZBM5-1C-120` | merged | external, fault, lqi, network-led, power, relay-separate, rssi, startup, wire | Switch, Power-on behavior, Device work mode, Network indicator, Detach relay mode, Action | — |
-| `ZBM5-2C-120` | merged | fault, lqi, network-led, rssi, toggle-external/1, toggle-external/2, toggle-relay-separate, toggle-startup/1, toggle-startup/2, toggle-startup/l1, toggle-startup/l2, toggle/1, toggle/2, toggle/l1, toggle/l2, wire | Switch (l1 endpoint), Switch (l2 endpoint), Power-on behavior (enum, l1 endpoint), Power-on behavior (enum, l2 endpoint), Device work mode, Network indicator, Detach relay mode, Action | — |
-| `ZBM5-3C-120` | merged | fault, lqi, network-led, rssi, toggle-external/1, toggle-external/2, toggle-external/3, toggle-relay-separate, toggle-startup/1, toggle-startup/2, toggle-startup/3, toggle-startup/l1, toggle-startup/l2, toggle-startup/l3, toggle/1, toggle/2, toggle/3, toggle/l1, toggle/l2, toggle/l3, wire | Switch (l1 endpoint), Switch (l2 endpoint), Switch (l3 endpoint), Power-on behavior (enum, l1 endpoint), Power-on behavior (enum, l2 endpoint), Power-on behavior (enum, l3 endpoint), Device work mode, Network indicator … (+2 more) | — |
+| `ZBM5-1C-120` | merged | external, fault, lqi, network-led, power, relay-separate, rssi, startup, wire | Action, Single press only, Switch, Power-on behavior, Device work mode, Network indicator, Detach relay mode | — |
+| `ZBM5-2C-120` | merged | fault, lqi, network-led, rssi, toggle-external/1, toggle-external/2, toggle-relay-separate, toggle-startup/1, toggle-startup/2, toggle-startup/l1, toggle-startup/l2, toggle/1, toggle/2, toggle/l1, toggle/l2, wire | Action, Single press only l1, Single press only l2, Switch (l1 endpoint), Switch (l2 endpoint), Power-on behavior (enum, l1 endpoint), Power-on behavior (enum, l2 endpoint), Device work mode … (+2 more) | — |
+| `ZBM5-3C-120` | merged | fault, lqi, network-led, rssi, toggle-external/1, toggle-external/2, toggle-external/3, toggle-relay-separate, toggle-startup/1, toggle-startup/2, toggle-startup/3, toggle-startup/l1, toggle-startup/l2, toggle-startup/l3, toggle/1, toggle/2, toggle/3, toggle/l1, toggle/l2, toggle/l3, wire | Action, Single press only l1, Single press only l2, Single press only l3, Switch (l1 endpoint), Switch (l2 endpoint), Switch (l3 endpoint), Power-on behavior (enum, l1 endpoint) … (+5 more) | — |
 | `ZBMINI-L` | none | lqi, power, rssi, startup | Switch, Power-on behavior | — |
 | `ZBMINIL2` | merged | lqi, power, rssi, startup | Switch, Power-on behavior, External trigger mode | `External trigger mode` → #5704, #5780 |
 | `ZBMINIR2` | merged | inching, lqi, network-led, power, press, rssi, startup, switch-mode, transmit-power@boolean | Switch, Power-on behavior, Network indicator, Turbo mode, Delayed power on state, Delayed power on time, Detach relay mode, External trigger mode … (+2 more) | `inching` → #5135, #5317; `Inching control set` → #5135, #5317; `Action` → #5317 |
@@ -391,7 +391,7 @@ _Classification for 7a/7b is a heuristic: it checks whether the Zigbee2MQTT defi
 
 ## 9. Single-file bundle for pending quirks
 
-[`dist/sonoff_pending_quirks.py`](dist/sonoff_pending_quirks.py) packs the quirk sources of all PR-only models into one file (23 quirks, 24 models, generated 2026-12-31). Copy it into ZHA's `custom_quirks_path`, reload ZHA, done.
+[`dist/sonoff_pending_quirks.py`](dist/sonoff_pending_quirks.py) packs the quirk sources of all PR-only models into one file (23 quirks, 24 models, generated 2027-01-01). Copy it into ZHA's `custom_quirks_path`, reload ZHA, done.
 - Built from the best open PR per model (non-draft, non-conflicting, newest). Manifest: `dist/bundle_manifest.json`.
 - Each quirk runs in its own module namespace: the PR sources reuse class names (`SonoffCluster`, ...).
 - A quirk that fails to load is logged and skipped instead of breaking the bundle (e.g. PR #5110, SWV-ZF2, fails on zha-quirks 2.5.x).

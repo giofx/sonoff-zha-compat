@@ -1107,7 +1107,7 @@
       ]
     }
   },
-  "checked_at": "2027-01-01T06:15:52Z",
+  "checked_at": "2027-01-01T15:08:56Z",
   "sources": {
     "zigpy_ota": {
       "channel": "stable",

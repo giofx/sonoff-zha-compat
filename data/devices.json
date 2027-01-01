@@ -1,6 +1,6 @@
 {
   "generated_at": "2027-01-01",
-  "last_checked_at": "2027-01-01T06:15:52Z",
+  "last_checked_at": "2027-01-01T15:08:56Z",
   "zha_quirks_version": "2.6.0",
   "zha_quirks_dev_commit": "2aac296847aa",
   "summary": {
@@ -567,7 +567,7 @@
         {
           "number": 5155,
           "title": "Add SONOFF MINI-ZB1GP + MINI-ZB1GSP quirk",
-          "updated_at": "2026-12-30",
+          "updated_at": "2027-01-01",
           "created_at": "2026-07-06",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/5155",
           "labels": [
@@ -716,7 +716,7 @@
         {
           "number": 5155,
           "title": "Add SONOFF MINI-ZB1GP + MINI-ZB1GSP quirk",
-          "updated_at": "2026-12-30",
+          "updated_at": "2027-01-01",
           "created_at": "2026-07-06",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/5155",
           "labels": [
@@ -1095,6 +1095,9 @@
         "Motor travel calibration status",
         "Moving",
         "External trigger mode",
+        "Motor reversal",
+        "Manual calibration compensation",
+        "Manual calibration compensation time",
         "Single switch mode"
       ],
       "gap_hints": {
@@ -1274,6 +1277,7 @@
         "Energy",
         "Switch",
         "Power-on behavior",
+        "Child lock",
         "Network indicator",
         "Current",
         "Voltage",
@@ -1412,6 +1416,7 @@
         "Energy",
         "Switch",
         "Power-on behavior",
+        "Child lock",
         "Network indicator",
         "Current",
         "Voltage",
@@ -2107,6 +2112,7 @@
       "cube_capabilities": null,
       "z2m_exposes": [
         "Battery",
+        "Voltage",
         "Temperature",
         "Humidity",
         "Dew point",
@@ -3532,16 +3538,27 @@
         "External temperature",
         "Minimum heating start threshold",
         "Maximum heating stop threshold",
+        "Valve anti-sticking",
+        "Valve anti-sticking day",
+        "Valve anti-sticking start time",
+        "Valve anti-sticking duration",
+        "Holiday mode",
+        "Holiday begin time",
+        "Holiday end time",
+        "Holiday mode target temperature",
         "Hydronic underfloor heating relay output",
         "Boiler dry contact output",
         "NTC temperature",
         "NTC sensor status",
         "NTC overheat protection",
         "NTC overheat protection temperature",
-        "Radar detection",
+        "Radar detection switch",
+        "Occupancy hold time",
         "Radar sensitivity",
         "Radar do not disturb",
         "Radar do not disturb period",
+        "Occupancy",
+        "Screen temperature display",
         "Standby brightness",
         "Active brightness",
         "Night mode",
@@ -3615,6 +3632,17 @@
         "Frost protection temperature",
         "Temperature sensor",
         "External temperature",
+        "External temperature input 1",
+        "External temperature input 1 state",
+        "External temperature input 2",
+        "External temperature input 2 state",
+        "External temperature input 3",
+        "External temperature input 3 state",
+        "External temperature input 4",
+        "External temperature input 4 state",
+        "External temperature input 5",
+        "External temperature input 5 state",
+        "Device work mode",
         "Idle steps",
         "Closing steps",
         "Valve opening limit voltage",
@@ -3628,8 +3656,8 @@
         "Temporary mode duration",
         "Temporary mode target temperature",
         "Low battery valve state",
-        "Schedule active group",
-        "Schedule group to edit",
+        "Weekly schedule active group",
+        "Weekly schedule edit group",
         "Weekly schedule sunday",
         "Weekly schedule monday",
         "Weekly schedule tuesday",
@@ -3642,6 +3670,17 @@
         "Open window detected",
         "Heat percentage hour",
         "Valve travel calibration",
+        "Valve opening",
+        "Night mode",
+        "Night mode period",
+        "Holiday mode",
+        "Holiday begin time",
+        "Holiday end time",
+        "Holiday mode heating behavior",
+        "Holiday mode target temperature",
+        "Valve direct control",
+        "Valve direct control duration",
+        "Valve direct control opening",
         "Motor travel calibration status"
       ],
       "gap_hints": {
@@ -3664,6 +3703,18 @@
           "#5740"
         ],
         "Valve travel calibration": [
+          "#5740"
+        ],
+        "Valve opening": [
+          "#5740"
+        ],
+        "Valve direct control": [
+          "#5740"
+        ],
+        "Valve direct control duration": [
+          "#5740"
+        ],
+        "Valve direct control opening": [
           "#5740"
         ]
       },
@@ -3740,6 +3791,7 @@
       "z2m_exposes": [
         "Climate",
         "Battery",
+        "Voltage",
         "Fault status",
         "Screen direction",
         "Child lock",
@@ -3760,8 +3812,8 @@
         "Temporary mode duration",
         "Temporary mode target temperature",
         "Low battery valve state",
-        "Schedule active group",
-        "Schedule group to edit",
+        "Weekly schedule active group",
+        "Weekly schedule edit group",
         "Weekly schedule sunday",
         "Weekly schedule monday",
         "Weekly schedule tuesday",
@@ -3774,6 +3826,7 @@
         "Open window detected",
         "Heat percentage hour",
         "Valve travel calibration",
+        "Valve opening",
         "Motor travel calibration status",
         "Bluetooth pairing",
         "Bluetooth pairing status",
@@ -4229,12 +4282,13 @@
         "wire"
       ],
       "z2m_exposes": [
+        "Action",
+        "Single press only",
         "Switch",
         "Power-on behavior",
         "Device work mode",
         "Network indicator",
-        "Detach relay mode",
-        "Action"
+        "Detach relay mode"
       ],
       "gap_hints": null,
       "prs": [],
@@ -4289,14 +4343,16 @@
         "wire"
       ],
       "z2m_exposes": [
+        "Action",
+        "Single press only l1",
+        "Single press only l2",
         "Switch (l1 endpoint)",
         "Switch (l2 endpoint)",
         "Power-on behavior (enum, l1 endpoint)",
         "Power-on behavior (enum, l2 endpoint)",
         "Device work mode",
         "Network indicator",
-        "Detach relay mode",
-        "Action"
+        "Detach relay mode"
       ],
       "gap_hints": null,
       "prs": [],
@@ -4356,6 +4412,10 @@
         "wire"
       ],
       "z2m_exposes": [
+        "Action",
+        "Single press only l1",
+        "Single press only l2",
+        "Single press only l3",
         "Switch (l1 endpoint)",
         "Switch (l2 endpoint)",
         "Switch (l3 endpoint)",
@@ -4364,8 +4424,7 @@
         "Power-on behavior (enum, l3 endpoint)",
         "Device work mode",
         "Network indicator",
-        "Detach relay mode",
-        "Action"
+        "Detach relay mode"
       ],
       "gap_hints": null,
       "prs": [],
