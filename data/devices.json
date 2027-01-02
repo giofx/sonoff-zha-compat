@@ -1,6 +1,6 @@
 {
   "generated_at": "2027-01-02",
-  "last_checked_at": "2027-01-02T06:16:12Z",
+  "last_checked_at": "2027-01-02T13:53:42Z",
   "zha_quirks_version": "2.6.0",
   "zha_quirks_dev_commit": "2aac296847aa",
   "summary": {
@@ -2712,7 +2712,7 @@
         {
           "number": 4907,
           "title": "Add Sonoff SNZB-06P24 presence sensor",
-          "updated_at": "2026-12-08",
+          "updated_at": "2027-01-02",
           "created_at": "2026-04-07",
           "url": "https://github.com/zigpy/zha-device-handlers/pull/4907",
           "labels": [
